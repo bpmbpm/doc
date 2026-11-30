@@ -6,3 +6,5 @@
 - [Лазерные пушки и автоматические турели](https://habr.com/ru/companies/ruvds/articles/1098280/)
 
 
+### also
+- https://github.com/bpmbpm/doc/blob/main/philosophy/soldier.md

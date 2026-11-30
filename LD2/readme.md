@@ -24,3 +24,5 @@ yandex.cloud
 - [Мир есть текст. Почему LLM попали прямо в операционную систему цивилизации](https://habr.com/ru/articles/1112254/) В дискуссиях об искусственном интеллекте мы спорим о том, понимает ли машина смысл, обладает ли сознанием и можно ли считать её мышление настоящим. Но есть другой, не менее интересный вопрос: почему машина, обученная на текстах, оказалась способна писать программы, проектировать технические системы и помогать в управлении компаниями?
   - Два мира
   - [NOMOS AND PHUSIS IN DEMOCRITUS AND PLATO](https://www.cambridge.org/core/journals/social-philosophy-and-policy/article/abs/nomos-and-phusis-in-democritus-and-plato/AEB8A592514FDC52E337CCC3F07D7B0A)
+    - https://dic.academic.ru/dic.nsf/enc_philosophy/4596/%D0%9D%D0%9E%D0%9C%D0%9E%D0%A1
+    - ПЛАТОНОВСКОЕ ФИЛОСОФСКОЕ ОБЩЕСТВО 250 стр. https://pinvestigations.ru/admin/postPDF.aspx?isid=15

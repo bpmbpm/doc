@@ -7,7 +7,7 @@
 ### RAG
 - [RAG (Retrieval Augmented Generation) — простое и понятное объяснение](https://habr.com/ru/articles/779526/) 
 - [Прокачиваем RAG: тестируем техники и считаем их эффективность. Часть 1](https://habr.com/ru/articles/946888/)
-
+- [RAG-системы. Часть I: краткое введение в RAG и выбор модели векторизации](https://habr.com/ru/companies/itglobalcom/articles/1114482/)
 ### RAG ARC
 - [Не просто RAG: Строим MCP-сервер на Node.js, чтобы дать LLM «архитектурное зрение»](https://habr.com/ru/articles/948002/)
 

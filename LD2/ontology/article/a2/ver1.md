@@ -1,3 +1,7 @@
+## info
+- https://classinform.ru/profstandarty/06.056-spetcialist-po-upravleniiu-dannymi-i-informatcionnymi-obektami.html СПЕЦИАЛИСТ ПО УПРАВЛЕНИЮ ДАННЫМИ И ИНФОРМАЦИОННЫМИ ОБЪЕКТАМИ
+- "управление достоверностью" онтология Глеб Кузнецов
+ 
 ## 1
 Раскажи про   
 Место онтологии:

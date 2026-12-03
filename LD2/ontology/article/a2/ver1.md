@@ -96,9 +96,9 @@ OBO Foundry рекомендует использовать верхнеуров
 
 Поэтому можно сказать:
 
-\[
+\\
 \text{Онтология} = \text{спецификация сущего в рамках концептуализации}.
-\]
+\\
 
 В философии это выражается вопросом: «Что есть?» [plato.stanford](https://plato.stanford.edu/ENTRiES/plato-metaphysics/)
 В инженерии знаний — определением Грубера: «Что предполагается существующим в области интереса и какие отношения между этим имеют место?» [nopiedra.wordpress](https://nopiedra.wordpress.com/wp-content/uploads/2008/05/gruber93toward.pdf)

@@ -51,3 +51,54 @@ function saveHtmlWithValues() {
 3. Если страница открывается по `file://`, скачивание файла тоже работает без ограничений.
 
 Если кнопка «Сохранить» у вас уже есть и что-то делает другое (например, шлёт данные на сервер), покажите её код — подскажу, как встроить сохранение в неё.
+
+## 1.1
+Правильно подметили — в моём коде была недоработка именно для `textarea`. Дело в том, что у области ввода текст хранится **не в атрибуте**, а внутри тега как обычный текст между `<textarea>` и `</textarea>`. Поэтому `setAttribute('value', ...)` на ней ничего не даёт: при повторном открытии файла поле окажется пустым. Нужно записывать значение через `textContent`.
+
+Замените скрипт на исправленный вариант:
+
+```html
+<script>
+function saveHtmlWithValues() {
+  const clone = document.documentElement.cloneNode(true);
+
+  // Текстовые поля (value живёт в атрибуте)
+  clone.querySelectorAll('input').forEach(el => {
+    if (el.type === 'checkbox' || el.type === 'radio') {
+      if (el.checked) el.setAttribute('checked', '');
+      else el.removeAttribute('checked');
+    } else {
+      el.setAttribute('value', el.value);
+    }
+  });
+
+  // Textarea (value живёт внутри тега, поэтому пишем текстом)
+  clone.querySelectorAll('textarea').forEach(el => {
+    el.textContent = el.value;
+  });
+
+  // Выпадающие списки
+  clone.querySelectorAll('select').forEach(sel => {
+    sel.querySelectorAll('option').forEach(o => o.removeAttribute('selected'));
+    const opt = sel.options[sel.selectedIndex];
+    if (opt) opt.setAttribute('selected', '');
+  });
+
+  const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+  const blob = new Blob([html], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'страница-с-данными.html';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+</script>
+```
+
+Что изменилось по сути:
+
+- `textarea` теперь обрабатывается отдельно: её содержимое записывается как `el.textContent = el.value`, то есть текст попадает **внутрь** тега — в сохранённом файле это будет выглядеть как `<textarea>введённый текст</textarea>`, и при открытии поле заполнится.
+- Текстовые `input` остались как были — там как раз нужен атрибут `value`.
+- Обёртка `<p><textarea ...>` на работу не влияет: клонируется весь документ целиком, так что textarea внутри `<p>` сохранится вместе с абзацем.
+
+Кнопку менять не нужно — она вызывает ту же функцию. Если после замены всё равно пусто, напишите, какой именно это `textarea` (например, есть ли у него что-то необычное вроде `readonly` или он подгружается скриптом) — разберёмся.

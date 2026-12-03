@@ -874,3 +874,343 @@ BFO различает сущности, которые существуют к�
 - Temporal existence и предикат PRE: [https://www.loa.istc.cnr.it/wp-content/uploads/2020/02/FoundationalChoicesBorgoMasoloPUB.pdf](https://www.loa.istc.cnr.it/wp-content/uploads/2020/02/FoundationalChoicesBorgoMasoloPUB.pdf)   
 - The Literary Theme Ontology for Media Annotation and Information Retrieval: [https://arxiv.org/html/1905.00522v2](https://arxiv.org/html/1905.00522v2) [arxiv](https://arxiv.org/html/1905.00522v2)
   
+## 1.3
+
+# BFO, DOLCE, DL и экзистенциальный импорт
+
+BFO и DOLCE по-разному относятся к вымыслу: BFO ориентирован на описание реальности и обычно не включает единорогов, спрайтов и другие заведомо нереальные сущности, тогда как DOLCE допускает моделирование возможных, воображаемых и дискурсивных сущностей. В дескрипционной логике разделение «быть представленным в модели» и «существовать в актуальном мире» можно выразить через явный предикат существования и отдельные классы модусов бытия. [journals.sagepub](https://journals.sagepub.com/doi/10.3233/AO-220262?icid=int.sj-full-text.similar-articles.4)
+
+## BFO и DOLCE: вымысел
+
+| Аспект | BFO | DOLCE |
+|---|---|---|
+| Философская установка | Онтологический реализм: онтология описывает реальность | Описательная онтология: допускает более широкую область объектов |
+| Основное различение | Continuant и occurrent | Endurant, perdurant, quality, abstract |
+| Отношение к вымыслу | Обычно исключает заведомо нереальные сущности | Допускает возможные, воображаемые и дискурсивные сущности |
+| Вымышленный персонаж | Не является физическим continuant; моделируется через реальные произведения, тексты и акты создания | Может быть представлен как воображаемая или возможная сущность |
+| Пример | «Шерлок Холмс» — не материальная сущность; реальны текст, автор, акт создания и культурная практика | «Шерлок Холмс» может быть воображаемым объектом в модели |
+| Сильная сторона | Строгая научная онтология, биомедицина, экспериментальные данные | Гуманитарные данные, нарративы, культурное наследие, моделирование дискурса |
+
+BFO исходит из онтологического реализма: цель онтологии — описывать реальность. Поэтому BFO интересуют лишь те сущности, для существования которых есть достаточные основания, например эмпирико-научные; единороги, спрайты и отсутствующие пальцы в этот предмет не входят. [journals.sagepub](https://journals.sagepub.com/doi/10.3233/AO-220262?icid=int.sj-full-text.similar-articles.4)
+
+DOLCE, напротив, опирается на possibilистскую установку: область квантификации содержит все возможные сущности независимо от их актуального существования. В DOLCE+DnS Ultralite Anything определяется как «реальное, возможное или воображаемое», о чём моделирующий хочет говорить для некоторой цели. [hal](https://hal.science/hal-04383614/document)
+
+```text
+BFO
+├── Реальность
+│   ├── Continuant
+│   │   └── Организм, здание, организация
+│   └── Occurrent
+│       └── Болезнь, лечение, процесс
+│
+└── Вымысел
+    └── Не является самостоятельным предметом BFO;
+        моделируется через реальные тексты, акты и практики
+
+DOLCE
+├── Endurant
+│   └── Человек, организация, объект
+├── Perdurant
+│   └── Процесс, событие
+├── Quality
+│   └── Цвет, масса, температура
+├── Abstract
+│   └── Число, множество, концепт
+│
+└── Воображаемое / возможное
+    ├── Персонаж
+    ├── Мифологическое существо
+    └── Возможный объект
+```
+
+## Как моделировать Холмса
+
+В BFO-ориентированной базе знаний корректнее моделировать не самого Шерлока Холмса как физическую сущность, а реальные носители и процессы, через которые он существует культурно:
+
+```text
+Шерлок Холмс
+├── Не является материальной сущностью BFO
+├── Создан Артуром Конан Дойлом
+├── Представлен в тексте «Этюд в багровых тонах»
+├── Поддерживается публикациями и читательской практикой
+└── Является предметом нарративного и культурного анализа
+```
+
+В DOLCE-ориентированной базе знаний можно прямо представить Холмса как воображаемую или возможную сущность:
+
+```text
+Шерлок Холмс
+├── Является воображаемой сущностью
+├── Принадлежит фикциональному миру Конан Дойла
+├── Создан автором
+├── Имеет свойства внутри нарратива
+└── Не присутствует физически в актуальном мире
+```
+
+Таким образом, BFO скорее спрашивает: «Что реально существует и как оно устроено?» DOLCE скорее допускает: «О каких сущностях мы говорим, даже если они не актуально существуют?»
+
+## DL-формула: бытие и экзистенция
+
+В стандартной дескрипционной логике каждый индивид, названный в ABox, уже принадлежит области интерпретации. Поэтому для различения «быть в модели» и «существовать в актуальном мире» вводят отдельный предикат существования, например `Exists`.
+
+Пусть:
+
+- `SherlockHolmes` — индивид;
+- `FictionalCharacter` — класс вымышленных персонажей;
+- `PhysicalObject` — класс физических объектов;
+- `Exists` — унарный предикат актуального существования;
+- `PresentAt(t)` — предикат присутствия в момент времени t.
+
+Тогда базовое разделение можно записать так:
+
+```text
+FictionalCharacter ⊑ ¬PhysicalObject
+
+FictionalCharacter(SherlockHolmes)
+
+¬Exists(SherlockHolmes)
+
+¬PresentAt(SherlockHolmes, t_now)
+```
+
+Чтение:
+
+```text
+Всякий вымышленный персонаж не является физическим объектом.
+Шерлок Холмс является вымышленным персонажем.
+Шерлок Холмс не существует актуально.
+Шерлок Холмс не присутствует в текущий момент времени.
+```
+
+Однако такая запись уже выходит за пределы классической DL с обычной семантикой: в ней `Exists` — дополнительный предикат, а не встроенный квантор. В free description logic существование специально вводится как предикат объекта или индивида: `E!` явно объявляет, существует ли объект, обозначаемый термином, в предметной области. 
+
+Более строгая формула:
+
+```text
+FictionalCharacter ⊑ ¬PhysicalObject
+
+FictionalCharacter(x) → ¬Exists(x)
+
+FictionalCharacter(SherlockHolmes)
+
+∴ ¬Exists(SherlockHolmes)
+```
+
+Здесь важно: `¬Exists(x)` означает не «x не представлен в базе знаний», а «x не существует в актуальном мире». Сам индивид `SherlockHolmes` при этом остаётся в модели.
+
+## Разделение через модусы бытия
+
+Практичнее ввести не один предикат `Exists`, а несколько предикатов или отношений:
+
+```text
+InModel(x)
+Actual(x)
+Physical(x)
+CulturalArtifact(x)
+Fictional(x)
+PossibleIn(w, x)
+PresentAt(x, t)
+```
+
+Тогда для Шерлока Холмса:
+
+```text
+InModel(SherlockHolmes)
+
+Fictional(SherlockHolmes)
+
+CulturalArtifact(SherlockHolmes)
+
+¬Physical(SherlockHolmes)
+
+¬Actual(SherlockHolmes)
+
+¬PresentAt(SherlockHolmes, t_now)
+
+PossibleIn(w, SherlockHolmes)
+```
+
+Формула для вымышленного персонажа:
+
+```text
+Fictional(x) → CulturalArtifact(x)
+
+Fictional(x) → ¬Physical(x)
+
+Fictional(x) → ¬Actual(x)
+
+Fictional(x) → ∃w PossibleIn(w, x)
+```
+
+Последняя формула означает: если x — вымышленный персонаж, то существует хотя бы один возможный мир w, в котором x возможен. Это соответствует возможностной трактовке вымышленных сущностей, но не является обязательной для всех онтологий.
+
+## Как avoid экзистенциальный импорт
+
+В Semantic Web **экзистенциальный импорт** обычно не устраняют полностью: он остаётся в логической семантике кванторов и ограничений. Но OWL избегает двух более сильных допущений: уникальности имён и закрытости мира. [w3](https://www.w3.org/TR/owl-ref/)
+
+| Допущение | Есть ли в OWL | Что это означает |
+|---|---|---|
+| Уникальность имён | Нет | Два разных IRI могут обозначать один и тот же индивид |
+| Закрытый мир | Нет | Отсутствие факта не означает его ложность |
+| Открытый мир | Да | Недостающая информация не считается противоречием |
+| Экзистенциальный импорт | Присутствует в ограничениях | `someValuesFrom` требует хотя бы одного значения свойства |
+
+OWL не предполагает, что разные имена обязательно обозначают разные индивиды. Это отсутствие допущения уникальности имён особенно важно для Semantic Web, где разные организации могут независимо создать разные идентификаторы для одного и того же объекта. [w3](https://www.w3.org/TR/owl-ref/)
+
+OWL также принимает открытое допущение мира: если факт не указан, это не значит, что он ложен. Например, если в онтологии не сказано, что Шерлок Холмс не является физическим объектом, reasoning не сделает такого вывод автоматически; нужно добавить явную аксиому несовместимости классов. [w3](https://www.w3.org/TR/owl-guide/)
+
+## Экзистенциальный импорт в OWL
+
+Экзистенциальный импорт в OWL возникает прежде всего через ограничения вида `someValuesFrom`. W3C прямо сравнивает это ограничение с экзистенциальным квантором логики предикатов: для каждого экземпляра класса должен существовать хотя бы один объект или значение, удовлетворяющее ограничению. [w3](http://w3.org//TR/2002/WD-owl-ref-20020729/)
+
+```turtle
+ex:Человек rdf:type owl:Class ;
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty ex:имеетРодителя ;
+        owl:someValuesFrom ex:Человек
+    ] .
+```
+
+Эта аксиома означает:
+
+```text
+Каждый человек имеет хотя бы одного родителя, который является человеком.
+```
+
+То есть она содержит экзистенциальное утверждение:
+
+```text
+Для каждого x, если x — человек,
+то существует y, такой что y — человек и x имеетРодителя y.
+```
+
+Это не «экзистенциальный импорт имени», а экзистенциальное обязательство, заложенное в ограничении. Поэтому при проектировании онтологии нельзя бездумно писать `someValuesFrom`: такое ограничение может породить нежелательные следствия о существовании связанных сущностей.
+
+## Как не создать ложное существование
+
+Для вымышленного персонажа опасна, например, такая аксиома:
+
+```turtle
+ex:Персонаж rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty ex:имеетТело ;
+    owl:someValuesFrom ex:ФизическоеТело
+] .
+```
+
+Она означает:
+
+```text
+Каждый персонаж имеет хотя бы одно физическое тело.
+```
+
+Для Шерлока Холмса это создаст нежелательное следствие: reasoning будет требовать существования физического тела в модели.
+
+Корректнее разделить классы:
+
+```turtle
+ex:ЛитературныйПерсонаж rdf:type owl:Class .
+
+ex:ФизическийОбъект rdf:type owl:Class .
+
+ex:ЛитературныйПерсонаж owl:disjointWith ex:ФизическийОбъект .
+```
+
+И моделировать нарративные свойства через отношение к фикциональному миру:
+
+```turtle
+ex:ШерлокХолмс ex:существуетВ ex:МирКонанДойла .
+
+ex:МирКонанДойла rdf:type ex:ФикциональныйМир .
+```
+
+Тогда не утверждается, что Холмс физически существует; утверждается, что он существует **в определённом нарративном контексте**.
+
+## Практическая DL-схема
+
+```text
+Классы:
+  Thing
+  ActualEntity
+  PhysicalObject
+  AbstractArtifact
+  FictionalCharacter
+  FictionalWorld
+
+Аксиомы TBox:
+  FictionalCharacter ⊑ AbstractArtifact
+  FictionalCharacter ⊓ PhysicalObject ⊑ Nothing
+  FictionalCharacter ⊓ ActualEntity ⊑ Nothing
+
+Роли:
+  existsIn
+  created
+  appearsIn
+  possibleIn
+
+Аксиомы RBox:
+  created ≡ created⁻¹
+  appearsIn ≡ hasCharacter⁻¹
+
+ABox:
+  FictionalCharacter(SherlockHolmes)
+  existsIn(SherlockHolmes, DoyleWorld)
+  created(SherlockHolmes, ArthurConanDoyle)
+  appearsIn(SherlockHolmes, AStudyInScarlet)
+```
+
+Из этого следует:
+
+```text
+AbstractArtifact(SherlockHolmes)
+¬PhysicalObject(SherlockHolmes)
+¬ActualEntity(SherlockHolmes)
+```
+
+Но не следует:
+
+```text
+¬InModel(SherlockHolmes)
+```
+
+Потому что Шерлок Холмс представлен в модели, хотя и не является актуальной физической сущностью.
+
+## Главное различение
+
+```text
+InModel(x)
+— x представлен в базе знаний.
+
+Actual(x)
+— x существует в актуальном мире.
+
+Physical(x)
+— x является физическим объектом.
+
+Fictional(x)
+— x принадлежит нарративному или культурному контексту.
+
+PossibleIn(w, x)
+— x возможен в мире w.
+
+PresentAt(x, t)
+— x присутствует в момент t.
+```
+
+BFO обычно работает с `Actual`, `Physical`, `PresentAt` и реальными `Continuant`/`Occurrent`; DOLCE допускает более широкую область, включая воображаемое и возможное. OWL не отменяет экзистенциальный импорт в ограничениях, но позволяет аккуратно моделировать вымысел через отдельные классы, контексты, фикциональные миры и явные аксиомы несовместимости. [journals.sagepub](https://journals.sagepub.com/doi/10.3233/AO-220262?icid=int.sj-full-text.similar-articles.4)
+
+## Источники
+
+- BFO: Basic Formal Ontology: [https://journals.sagepub.com/doi/10.3233/AO-220262?icid=int.sj-full-text.similar-articles.4](https://journals.sagepub.com/doi/10.3233/AO-220262?icid=int.sj-full-text.similar-articles.4) [journals.sagepub](https://journals.sagepub.com/doi/10.3233/AO-220262?icid=int.sj-full-text.similar-articles.4)
+- On Classifying Material Entities in Basic Formal Ontology: [https://ontology.buffalo.edu/smith/articles/Material_Entities.pdf](https://ontology.buffalo.edu/smith/articles/Material_Entities.pdf) [ontology.buffalo](https://ontology.buffalo.edu/smith/articles/Material_Entities.pdf)
+- DOLCE: A descriptive ontology for linguistic and cognitive engineering: [https://hal.science/hal-04383614/document](https://hal.science/hal-04383614/document) [hal](https://hal.science/hal-04383614/document)
+- DOLCE+DnS Ultralite: http://www.ontologydesignpatterns.org/ont/dul//DUL.owl [ontologydesignpatterns](http://www.ontologydesignpatterns.org/ont/dul//DUL.owl)
+- DOLCE+DnS Ultralite, определение Anything: [https://akswnc7.informatik.uni-leipzig.de/dstreitmatter/archivo/ontologydesignpatterns.org/ont--dul--DUL--owl/2021.04.08-030256/ont--dul--DUL--owl_type=generatedDocu.html](https://akswnc7.informatik.uni-leipzig.de/dstreitmatter/archivo/ontologydesignpatterns.org/ont--dul--DUL--owl/2021.04.08-030256/ont--dul--DUL--owl_type=generatedDocu.html) [akswnc7.informatik.uni-leipzig](https://akswnc7.informatik.uni-leipzig.de/dstreitmatter/archivo/ontologydesignpatterns.org/ont--dul--DUL--owl/2021.04.08-030256/ont--dul--DUL--owl_type=generatedDocu.html)
+- OWL Web Ontology Language Reference: [https://www.w3.org/TR/owl-ref/](https://www.w3.org/TR/owl-ref/) [w3](https://www.w3.org/TR/owl-ref/)
+- OWL Web Ontology Language Guide: [https://www.w3.org/TR/owl-guide/](https://www.w3.org/TR/owl-guide/) [w3](https://www.w3.org/TR/owl-guide/)
+- OWL Primer: [https://www.w3.org/2007/OWL/wiki/Primer](https://www.w3.org/2007/OWL/wiki/Primer) [w3](https://www.w3.org/2007/OWL/wiki/Primer)
+- OWL Syntax: [https://www.w3.org/TR/owl-syntax/original.html](https://www.w3.org/TR/owl-syntax/original.html) [w3](https://www.w3.org/TR/owl-syntax/original.html)
+- OWL Web Ontology Language 1.0 Reference, someValuesFrom: http://w3.org//TR/2002/WD-owl-ref-20020729/ [w3](http://w3.org//TR/2002/WD-owl-ref-20020729/)
+- Free Description Logic for Ontologists: [https://ceur-ws.org/Vol-2708/foust6.pdf](https://ceur-ws.org/Vol-2708/foust6.pdf)
+  

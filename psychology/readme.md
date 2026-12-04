@@ -49,4 +49,4 @@ https://github.com/bpmbpm/doc/tree/main/EA/ORG
 ## 4
 справедливость
 - [Математики доказали, что мир несправедлив](https://habr.com/ru/articles/1115680/)
-- ссылки на справедливость
+- ссылки на справедливость https://github.com/bpmbpm/doc/tree/main/politic/social

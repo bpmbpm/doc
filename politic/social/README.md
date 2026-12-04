@@ -46,3 +46,7 @@ habr
 ### 2
 - [Диалектика общественного развития: откуда и куда мы идем?](https://habr.com/ru/articles/960876/)
 - [Как младенец с погремушкой объясняет крах государств](https://habr.com/ru/articles/1002012/)
+
+### also
+fairness
+- https://github.com/bpmbpm/doc/blob/main/psychology/readme.md

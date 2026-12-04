@@ -1,6 +1,6 @@
 ### DSL
 - [Вариант реализации DSL (domain-specific language) с помощью макросов](https://habr.com/ru/companies/timeweb/articles/719332/)
-
+- [DSL в программировании: что это такое, примеры и руководство по созданию](https://sky.pro/wiki/javascript/dsl-v-programmirovanii-chto-eto-primery-i-kak-sozdat)
 ### Parser
 - [Парсер‑комбинаторы «с нуля»](https://habr.com/ru/articles/1016632/)
 - [RFC 69.69: Протокол SOS (Sex Over SMS), спецификация](https://habr.com/ru/articles/1017720/)

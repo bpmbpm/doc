@@ -225,19 +225,19 @@ V_Z = L = k·S < V_breakdown (порог революции)
 7. «Monetary economics from econophysics perspective» (ResearchGate; критика сохранения денег): https://www.researchgate.net/publication/306257972_Monetary_economics_from_econophysics_perspective
 8. Yee, «Econophysics: making sense of a chimera» (PhilArchive, критический разбор): https://philpapers.org/archive/YEEEMS.pdf
 
-**Ключевые заимствованные тезисы (сводно из предыдущих ответов):**
-9. Pluchino, Biondo, Rapisarda, «Talent vs Luck»: https://arxiv.org/pdf/1802.07068
-10. Kahneman & Deaton (2010): https://www.princeton.edu/~deaton/downloads/deaton_kahneman_high_income_improves_evaluation_August2010.pdf
-11. Пикетти, «Капитал в XXI веке» (фрагмент r > g): https://www.litres.ru/book/tomas-piketti/kapital-v-xxi-veke-69018757/chitat-onlayn/?page=4
-12. Boghosian, «Неизбежное казино» (конденсация богатства): https://spkurdyumov.ru/uploads/2020/02/neizbezhnoe-kazino.pdf
-13. Robeyns, лимитаризм — The Atlantic: https://www.theatlantic.com/family/archive/2024/04/ingrid-robeyns-limitarianism-makes-case-capping-wealth/677925/
-14. Piketty, Saez & Stantcheva, «Optimal Taxation of Top Labor Incomes»: https://www.homepages.ucl.ac.uk/~uctp39a/PikettySaezStantchevaAEJ2014.pdf
-15. Ostry, Berg, Tsangarides, МВФ (перераспределение и рост): https://www.imf.org/external/russian/pubs/ft/fandd/2014/09/pdf/ostry.pdf
-16. Стоики о деньгах (B17): https://www.b17.ru/article/766788/
-17. Толстой, «Так что же нам делать?»: https://tolstoy.ru/creativity/publicism/971/
-18. Салмин, «Лимитаризм: утопия или реальная альтернатива»: http://politeia.ru/files/salmins_premium/18_third_1.pdf
-19. UBS Billionaire Ambitions 2023 (Frank Media): https://frankmedia.ru/147866
-20. Реальное время, «Как повышали производительность труда в СССР»: https://realnoevremya.ru/articles/200969-kak-povyshali-proizvoditelnost-truda-v-sssr-i-rabotaet-li-eto-seychas
+**Ключевые заимствованные тезисы (сводно из предыдущих ответов):**  
+9. Pluchino, Biondo, Rapisarda, «Talent vs Luck»: https://arxiv.org/pdf/1802.07068  
+10. Kahneman & Deaton (2010): https://www.princeton.edu/~deaton/downloads/deaton_kahneman_high_income_improves_evaluation_August2010.pdf  
+11. Пикетти, «Капитал в XXI веке» (фрагмент r > g): https://www.litres.ru/book/tomas-piketti/kapital-v-xxi-veke-69018757/chitat-onlayn/?page=4  
+12. Boghosian, «Неизбежное казино» (конденсация богатства): https://spkurdyumov.ru/uploads/2020/02/neizbezhnoe-kazino.pdf  
+13. Robeyns, лимитаризм — The Atlantic: https://www.theatlantic.com/family/archive/2024/04/ingrid-robeyns-limitarianism-makes-case-capping-wealth/677925/  
+14. Piketty, Saez & Stantcheva, «Optimal Taxation of Top Labor Incomes»: https://www.homepages.ucl.ac.uk/~uctp39a/PikettySaezStantchevaAEJ2014.pdf  
+15. Ostry, Berg, Tsangarides, МВФ (перераспределение и рост): https://www.imf.org/external/russian/pubs/ft/fandd/2014/09/pdf/ostry.pdf  
+16. Стоики о деньгах (B17): https://www.b17.ru/article/766788/  
+17. Толстой, «Так что же нам делать?»: https://tolstoy.ru/creativity/publicism/971/  
+18. Салмин, «Лимитаризм: утопия или реальная альтернатива»: http://politeia.ru/files/salmins_premium/18_third_1.pdf  
+19. UBS Billionaire Ambitions 2023 (Frank Media): https://frankmedia.ru/147866  
+20. Реальное время, «Как повышали производительность труда в СССР»: https://realnoevremya.ru/articles/200969-kak-povyshali-proizvoditelnost-truda-v-sssr-i-rabotaet-li-eto-seychas  
 
 Логичный следующий шаг — собрать схему в falstad по шагу 5: конденсатор + усилитель с обратной связью + стабилитрон на расчётном L + разрядник, и сравнить траектории «напряжённости» с регулятором и без. Могу подготовить список элементов и номиналов для этой схемы под вашу постановку.
 

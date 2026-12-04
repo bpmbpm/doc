@@ -138,7 +138,7 @@ $$
 
 ## Список источников (markdown)
 
-**Теория полезности:**
+**Теория полезности:**  
 1. Санкт-Петербургский парадокс — БРЭ: https://bre.ruwiki.ru/wiki/Санкт-Петербургский_парадокс
 2. Бернулли и предельная полезность (Хабр, 2026): https://habr.com/ru/articles/984046/
 3. Замечание о Санкт-Петербургском парадоксе (PDF): https://www.econorus.org/repec/journl/2018-38-48-53.pdf
@@ -146,30 +146,30 @@ $$
 5. Джевонс, Маршалл и закон насыщенных потребностей (PDF): https://izvuz_on.pnzgu.ru/files/izvuz_on.pnzgu.ru/12412.pdf
 6. Закон предельной полезности у Бентама (PDF): https://vestnik.pstu.ru/get/_res/fs/file.pdf/5980/
 
-**Эмпирика дохода и счастья:**
-7. Kahneman & Deaton, «High income improves evaluation of life but not emotional well-being» (2010): https://www.princeton.edu/~deaton/downloads/deaton_kahneman_high_income_improves_evaluation_August2010.pdf
-8. Killingsworth, Kahneman & Mellers (2023) — ScienceDaily: https://www.sciencedaily.com/releases/2023/03/230306163006.htm
-9. Плато ~200 тыс. долл. (арXiv, 2024): https://arxiv.org/html/2401.05347
-10. Парадокс Истерлина в России (КиберЛенинка): https://cyberleninka.ru/article/n/paradoks-isterlina-v-rossii
-11. Экономика счастья (НиБ/ПоЛесУ PDF): https://rep.polessu.by/bitstream/123456789/36316/1/Ekonomika_schastia.pdf
-12. Экономика счастья — НИУ ВШЭ: https://economics.hse.ru/ecjourn/news/928195066.html
-13. Гедонистическая беговая дорожка — Wikipedia: https://en.wikipedia.org/wiki/Hedonic_treadmill
-14. Diener, Lucas, Scollon, «Beyond the Hedonic Treadmill» (2006): https://labs.psychology.illinois.edu/~ediener/Documents/Diener-Lucas-Scollon_2006.pdf
+**Эмпирика дохода и счастья:**  
+7. Kahneman & Deaton, «High income improves evaluation of life but not emotional well-being» (2010): https://www.princeton.edu/~deaton/downloads/deaton_kahneman_high_income_improves_evaluation_August2010.pdf  
+8. Killingsworth, Kahneman & Mellers (2023) — ScienceDaily: https://www.sciencedaily.com/releases/2023/03/230306163006.htm  
+9. Плато ~200 тыс. долл. (арXiv, 2024): https://arxiv.org/html/2401.05347  
+10. Парадокс Истерлина в России (КиберЛенинка): https://cyberleninka.ru/article/n/paradoks-isterlina-v-rossii  
+11. Экономика счастья (НиБ/ПоЛесУ PDF): https://rep.polessu.by/bitstream/123456789/36316/1/Ekonomika_schastia.pdf  
+12. Экономика счастья — НИУ ВШЭ: https://economics.hse.ru/ecjourn/news/928195066.html  
+13. Гедонистическая беговая дорожка — Wikipedia: https://en.wikipedia.org/wiki/Hedonic_treadmill  
+14. Diener, Lucas, Scollon, «Beyond the Hedonic Treadmill» (2006): https://labs.psychology.illinois.edu/~ediener/Documents/Diener-Lucas-Scollon_2006.pdf  
 
-**Классика экономической мысли:**
-15. Кейнс, «Economic Possibilities for our Grandchildren» (1930): https://economicsnetwork.ac.uk/archive/keynes_persuasion/Economic_Possibilities_for_our_Grandchildren.htm
-16. Гэлбрейт, «Общество изобилия» — The Affluent Society (Wikipedia): https://en.wikipedia.org/wiki/The_Affluent_Society
-17. Гэлбрейт, «Общество изобилия» (рус. пер., PDF): https://inir.ru/wp-content/uploads/2018/02/Кеннет-Гэлбрейт-Общество-изобилия-Современная-экономическая-мысль-2018.pdf
-18. Hirsch, «Positional goods» — Wikipedia: https://en.wikipedia.org/wiki/Positional_good
-19. Tynan, «What is a positional good? Recovering Hirsch's insights» (PhilArchive): https://philarchive.org/archive/TYSWIA
-20. Аристотель о хрематистике («Коммерсантъ»): https://www.kommersant.ru/doc/9110964
+**Классика экономической мысли:**  
+15. Кейнс, «Economic Possibilities for our Grandchildren» (1930): https://economicsnetwork.ac.uk/archive/keynes_persuasion/Economic_Possibilities_for_our_Grandchildren.htm  
+16. Гэлбрейт, «Общество изобилия» — The Affluent Society (Wikipedia): https://en.wikipedia.org/wiki/The_Affluent_Society  
+17. Гэлбрейт, «Общество изобилия» (рус. пер., PDF): https://inir.ru/wp-content/uploads/2018/02/Кеннет-Гэлбрейт-Общество-изобилия-Современная-экономическая-мысль-2018.pdf  
+18. Hirsch, «Positional goods» — Wikipedia: https://en.wikipedia.org/wiki/Positional_good  
+19. Tynan, «What is a positional good? Recovering Hirsch's insights» (PhilArchive): https://philarchive.org/archive/TYSWIA  
+20. Аристотель о хрематистике («Коммерсантъ»): https://www.kommersant.ru/doc/9110964  
 
-**Этика предела и лимитаризм:**
-21. Толстой, «Так что же нам делать?» (1886): https://tolstoy.ru/creativity/publicism/971/
-22. Robeyns, «Limitarianism makes the case for capping wealth» — The Atlantic (2024): https://www.theatlantic.com/family/archive/2024/04/ingrid-robeyns-limitarianism-makes-case-capping-wealth/677925/
-23. Limitarianism: Upper Limits and Minimal Thresholds (ResearchGate): https://www.researchgate.net/publication/378800697_Limitarianism_Upper_Limits_and_Minimal_Thresholds
-24. Проект Fair Limits, Утрехтский университет: https://www.uu.nl/sites/default/files/gw-fair_limits.pdf
-25. Нозик, «Анархия, государство и утопия» — Wikipedia: https://en.wikipedia.org/wiki/Anarchy,_State,_and_Utopia
-26. Piketty, Saez & Stantcheva, «Optimal Taxation of Top Labor Incomes» (AEJ, 2014): https://www.homepages.ucl.ac.uk/~uctp39a/PikettySaezStantchevaAEJ2014.pdf
+**Этика предела и лимитаризм:**  
+21. Толстой, «Так что же нам делать?» (1886): https://tolstoy.ru/creativity/publicism/971/  
+22. Robeyns, «Limitarianism makes the case for capping wealth» — The Atlantic (2024): https://www.theatlantic.com/family/archive/2024/04/ingrid-robeyns-limitarianism-makes-case-capping-wealth/677925/  
+23. Limitarianism: Upper Limits and Minimal Thresholds (ResearchGate): https://www.researchgate.net/publication/378800697_Limitarianism_Upper_Limits_and_Minimal_Thresholds  
+24. Проект Fair Limits, Утрехтский университет: https://www.uu.nl/sites/default/files/gw-fair_limits.pdf  
+25. Нозик, «Анархия, государство и утопия» — Wikipedia: https://en.wikipedia.org/wiki/Anarchy,_State,_and_Utopia  
+26. Piketty, Saez & Stantcheva, «Optimal Taxation of Top Labor Incomes» (AEJ, 2014): https://www.homepages.ucl.ac.uk/~uctp39a/PikettySaezStantchevaAEJ2014.pdf  
 
 Если хотите, следующим шагом можно собрать всё это в одну сводную таблицу «аналогия → какой аспект модели она обосновывает → источник» — получится готовая аргументационная карта для статьи или доклада.

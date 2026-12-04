@@ -225,6 +225,8 @@ V_Z = L = k·S < V_breakdown (порог революции)
 7. «Monetary economics from econophysics perspective» (ResearchGate; критика сохранения денег): https://www.researchgate.net/publication/306257972_Monetary_economics_from_econophysics_perspective
 8. Yee, «Econophysics: making sense of a chimera» (PhilArchive, критический разбор): https://philpapers.org/archive/YEEEMS.pdf
 
+Эконофизика — это междисциплинарное направление, которое применяет методы статистической физики к решению задач в экономике и финансе. Victor M. Yakovenko
+
 **Ключевые заимствованные тезисы (сводно из предыдущих ответов):**  
 9. Pluchino, Biondo, Rapisarda, «Talent vs Luck»: https://arxiv.org/pdf/1802.07068  
 10. Kahneman & Deaton (2010): https://www.princeton.edu/~deaton/downloads/deaton_kahneman_high_income_improves_evaluation_August2010.pdf  

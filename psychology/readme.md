@@ -46,7 +46,7 @@ https://github.com/bpmbpm/doc/tree/main/EA/ORG
 ## ai
 - https://github.com/bpmbpm/doc/blob/main/AI/agent1.md#3-psychology
 
-## 4
+## fairness
 справедливость
 - [Математики доказали, что мир несправедлив](https://habr.com/ru/articles/1115680/)
 - ссылки на справедливость

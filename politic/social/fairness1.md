@@ -181,7 +181,10 @@ $$
 миф: богатые - они и богатые, что такие умные. Миллиардеры все это заработали и поэтому, сколько бы богатств не имели, хоть весь мир - это "их по праву".
 
 Отличный запрос — именно против этого мифа за последние годы накопился целый арсенал исследований и аргументов. Поищу свежие данные, чтобы подкрепить каждый тезис.
-Миф держится на двух скрытых посылках: (а) размер состояния пропорционален заслугам («богатые умнее и трудолюбивее»); (б) раз заработал — имеет право на любые объёмы. Обе посылки разбиваются по отдельности, и это удобно для спора: достаточно опровергнуть одну.
+Миф держится на двух скрытых посылках: 
+- (а) размер состояния пропорционален заслугам («богатые умнее и трудолюбивее»);
+- (б) раз заработал — имеет право на любые объёмы.  
+Обе посылки разбиваются по отдельности, и это удобно для спора: достаточно опровергнуть одну.
 
 ## 1. На вершине побеждает не самый умный, а самый удачливый
 
@@ -237,28 +240,28 @@ $$
 6. ГПБ Инвестиции, «Удача и экономические результаты»: https://gazprombank.investments/blog/economics/economy-wealth-luck/
 7. РБК Про, «Просто повезло: какую роль играет удача в карьерном успехе»: https://pro.rbc.ru/demo/653a35b69a7947b88514cac9
 
-**Наследство:**
-8. UBS Billionaire Ambitions Report 2023 — Frank Media: https://frankmedia.ru/147866
-9. «Российская газета», «Капитал миллиардеров-наследников в мире оказался выше состояния заработавших самостоятельно»: https://rg.ru/2023/11/30/kapital-milliarderov-naslednikov-v-mire-okazalsia-vyshe-sostoianiia-zarabotavshih-samostoiatelno.html
-10. НТВ, «Число миллиардеров впервые превысило 3 тыс. человек» (2026): https://www.ntv.ru/novosti/3025486/
-11. Batchelder, «Leveling the Playing Field between Inheritors» (Hamilton Project, 2020): https://www.hamiltonproject.org/assets/files/Batchelder_LO_FINAL.pdf
-12. Saez, «Capital Taxation» (лекции,inheritance shares): https://eml.berkeley.edu/~saez/course/capitalincometax/capitalincometax-slides.pdf
-13. Царьград, «Self-made и унаследованное богатство» (DataPulse): https://dzen.ru/a/aODh3KNCZnqRb1AN
+**Наследство:**  
+8. UBS Billionaire Ambitions Report 2023 — Frank Media: https://frankmedia.ru/147866  
+9. «Российская газета», «Капитал миллиардеров-наследников в мире оказался выше состояния заработавших самостоятельно»: https://rg.ru/2023/11/30/kapital-milliarderov-naslednikov-v-mire-okazalsia-vyshe-sostoianiia-zarabotavshih-samostoiatelno.html  
+10. НТВ, «Число миллиардеров впервые превысило 3 тыс. человек» (2026): https://www.ntv.ru/novosti/3025486/  
+11. Batchelder, «Leveling the Playing Field between Inheritors» (Hamilton Project, 2020): https://www.hamiltonproject.org/assets/files/Batchelder_LO_FINAL.pdf  
+12. Saez, «Capital Taxation» (лекции,inheritance shares): https://eml.berkeley.edu/~saez/course/capitalincometax/capitalincometax-slides.pdf  
+13. Царьград, «Self-made и унаследованное богатство» (DataPulse): https://dzen.ru/a/aODh3KNCZnqRb1AN  
 
-**Рента и «заслуженность»:**
-14. Rent-seeking — Wikipedia: https://en.wikipedia.org/wiki/Rent-seeking
-15. Hudson M., «The Rentier Economy is a Free Lunch»: https://michael-hudson.com/2022/11/the-rentier-economy-is-a-free-lunch/
-16. Sanandaji T., «Piketty's Missing Entrepreneurs» (National Review): https://www.nationalreview.com/2014/11/pikettys-missing-entrepreneurs-tino-sanandaji/
-17.CESIS Working Paper (Forbes 400, наследство vs self-made): https://static.sys.kth.se/itm/wp/cesis/cesiswp398.pdf
+**Рента и «заслуженность»:**  
+14. Rent-seeking — Wikipedia: https://en.wikipedia.org/wiki/Rent-seeking  
+15. Hudson M., «The Rentier Economy is a Free Lunch»: https://michael-hudson.com/2022/11/the-rentier-economy-is-a-free-lunch/  
+16. Sanandaji T., «Piketty's Missing Entrepreneurs» (National Review): https://www.nationalreview.com/2014/11/pikettys-missing-entrepreneurs-tino-sanandaji/  
+17.CESIS Working Paper (Forbes 400, наследство vs self-made): https://static.sys.kth.se/itm/wp/cesis/cesiswp398.pdf  
 
-**Философия заслуг и удачи:**
-18. Лекции Ролза (разбор критики принципа desert): https://www.ocf.berkeley.edu/~ngkolodny/Su07Phil115H9.pdf
-19. Luck egalitarianism — Wikipedia: https://en.wikipedia.org/wiki/Luck_egalitarianism
-20. «Эгалитаризм удачи: два направления критики» — КиберЛенинка: https://cyberleninka.ru/article/n/egalitarizm-udachi-dva-napravleniya-kritiki
-21. Olsaretti и др., «Why not be a desertist?» (ResearchGate): https://www.researchgate.net/publication/325662100_Why_not_be_a_desertist_Three_arguments_for_desert_and_against_luck_egalitarianism
+**Философия заслуг и удачи:**  
+18. Лекции Ролза (разбор критики принципа desert): https://www.ocf.berkeley.edu/~ngkolodny/Su07Phil115H9.pdf  
+19. Luck egalitarianism — Wikipedia: https://en.wikipedia.org/wiki/Luck_egalitarianism  
+20. «Эгалитаризм удачи: два направления критики» — КиберЛенинка: https://cyberleninka.ru/article/n/egalitarizm-udachi-dva-napravleniya-kritiki  
+21. Olsaretti и др., «Why not be a desertist?» (ResearchGate): https://www.researchgate.net/publication/325662100_Why_not_be_a_desertist_Three_arguments_for_desert_and_against_luck_egalitarianism  
 
-**Баффет о наследстве:**
-22. АиФ, «Наследство на \$160 млрд»: https://aif.ru/society/people/nasledstvo-na-160-mlrd-kak-uorren-baffet-rasporyadilsya-svoim-sostoyaniem
+**Баффет о наследстве:**  
+22. АиФ, «Наследство на \$160 млрд»: https://aif.ru/society/people/nasledstvo-na-160-mlrd-kak-uorren-baffet-rasporyadilsya-svoim-sostoyaniem  
 
 Если хотите, могу дальше оформить это в виде «карты спора»: миф → посылка → контраргумент → источник — таблицей, готовой к использованию в дебатах или статье.
 

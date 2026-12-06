@@ -14,3 +14,6 @@
 
 ## also
 - https://github.com/bpmbpm/doc/tree/main/LD2/term
+- https://github.com/bpmbpm/onto/tree/main
+- https://github.com/bpmbpm/CHT/tree/main/ver1
+- https://github.com/bpmbpm/wiki-ld/blob/main/ver1/step1/start1.md 

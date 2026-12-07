@@ -3,6 +3,7 @@
 
 ## article
 - [Первый древнейший: в чём уникальность языка программирования LISP](https://habr.com/ru/companies/sberbank/articles/655509/)
+  - нам нужно определить класс, членом которого является функция main (функция, принадлежащая классу, называется методом):
 - https://skillbox.ru/media/code/lisp-sintaksis-svoye-oop-kompilyatory-dialekty-legendarnost-i-perspektivy/
   - Lisp — это конструктор для создания своих языков программирования.
   - Полезные ссылки

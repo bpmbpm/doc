@@ -9,7 +9,7 @@
 - LIPS Scheme — это реализация языка программирования на базе диалекта Scheme (семейства Lisp), написанная на JavaScript. Проект нацелен на полную совместимость со стандартом R7RS и предоставляет расширенные возможности для взаимодействия с JavaScript-окружением. Название — рекурсивный акроним: LIPS Is Pretty Simple («LIPS — это довольно просто»). 
 
 ## test
-- https://bpmbpm.github.io/doc/IT/programming/frontend/task1c_hello.html
+- https://bpmbpm.github.io/doc/IT/programming/frontend/index.html
 - https://bpmbpm.github.io/doc/IT/programming/frontend/task1c-hello.html
 - https://bpmbpm.github.io/doc/
   

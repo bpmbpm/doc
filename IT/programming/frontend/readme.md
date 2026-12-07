@@ -10,5 +10,6 @@
 
 ## test
 - https://bpmbpm.github.io/doc/IT/programming/frontend/task1c_hello.html
+- https://bpmbpm.github.io/doc/IT/programming/frontend/task1c-hello.html
 - https://bpmbpm.github.io/doc/
   

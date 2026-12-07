@@ -1,3 +1,8 @@
+## 1
+front-test
+
+также не работал. Поудалял проблемные: pages build and deployment - заработало
+
 1 Откуда взялось
 ```
 Liquid Exception: Liquid syntax error (line 41): Variable '{{ (() => { ... }' was not properly terminated with regexp: /\}\}/ in IT/programming/visual_programming_js/a2.md

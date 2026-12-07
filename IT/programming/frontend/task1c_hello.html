@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Hello LISP</title>
+<style>
+  body   { font-family: sans-serif; background: #e8ecf1; }
+  .panel { max-width: 560px; margin: 40px auto; background: #fff; border-radius: 10px;
+           padding: 18px; box-shadow: 0 6px 18px rgba(0,0,0,.15); }
+  pre    { background: #f4f6f8; padding: 10px; border-radius: 6px; font-size: 13px;
+           min-height: 80px; white-space: pre-wrap; }
+  input  { width: 100%; box-sizing: border-box; padding: 6px; font-family: monospace; }
+</style>
+</head>
+<body>
+<div class="panel">
+  <h3>Hello LISP</h3>
+  <pre id="out"></pre>
+  <input id="in" placeholder='(hello "мир")'>
+</div>
+
+<script>
+// Регистрируем JS-функцию в глобальном скоупе Scheme.
+// После этого из LISP её можно вызывать: (js-say "текст")
+const interp = new lips.Interpreter('hello', {
+  'js-say': text => {
+    document.getElementById('out').textContent += text + '\n';
+  }
+});
+
+// Scheme-программа как строка. Комментарии со знаком ";" — как в LISP.
+const PROGRAM = `
+(define (hello name)                      ; define (имя арг) тело — определение функции
+  (string-append "Привет, " name "!"))    ; склейка строк
+`;
+
+async function start() {
+  // Стандартная библиотека: почти половина LIPS написана на самом Scheme,
+  // поэтому «полный» язык нужно ещё загрузить (см. пояснение ниже)
+  await interp.exec('(let-env lips.env.__parent__ ' +
+                    '(load "https://cdn.jsdelivr.net/npm/@jcubic/lips@beta/dist/std.xcb"))');
+  await interp.exec(PROGRAM);
+
+  // Направление 1: JS вызывает LISP, читая результат
+  const res = await interp.exec('(hello "мир")');
+  document.getElementById('out').textContent += 'JS ← exec вернул: ' + res.join(' ') + '\n';
+
+  // Направление 2: LISP вызывает зарегистрированную JS-функцию
+  await interp.exec('(js-say (hello "мир"))');
+}
+start().catch(e => document.getElementById('out').textContent += 'ОШИБКА: ' + e.toString());
+
+// Мини-REPL: вводите любое s-выражение, Enter — исполняем
+document.getElementById('in').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !e.target.value.trim()) return;
+  document.getElementById('out').textContent += '> ' + e.target.value + '\n';
+  interp.exec(e.target.value)
+    .then(r => { if (r.length)
+        document.getElementById('out').textContent += r.join(' ') + '\n'; })
+    .catch(err => document.getElementById('out').textContent += 'ОШИБКА: ' + err.toString() + '\n');
+  e.target.value = '';
+});
+</script>
+</body>
+</html>

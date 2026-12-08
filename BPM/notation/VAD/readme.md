@@ -4,7 +4,7 @@
 - https://lean.cdto.ranepa.ru/4-3-kartirovanie-processa
 
 ## link
-- [SemanticBPM \ VAD](https://github.com/bpmbpm/SemanticBPM/tree/main/docs/VAD)
+- SemanticBPM \ VAD: https://github.com/bpmbpm/SemanticBPM/tree/main/docs/VAD
 
 ## BS
 - [IDEF0 умер. Да здравствует VAD?](https://www.businessstudio.ru/articles/article/idef0_umer_da_zdravstvuet_vad/)

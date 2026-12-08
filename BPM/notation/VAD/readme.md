@@ -1,4 +1,7 @@
 
+## all
+- [Нотации моделирования процессной архитектуры](https://www.osp.ru/os/2026/01/13060495)
+
 ## link
 - [SemanticBPM \ VAD](https://github.com/bpmbpm/SemanticBPM/tree/main/docs/VAD)
 

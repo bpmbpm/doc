@@ -33,7 +33,7 @@ https://t.me/bpmnforum/35277
 
 ### predicate 
 - https://studopedia.org/4-154823.html consist of — состоит из; is assigned to — связан(а) (без картинок)
-- https://swsu.ru/sveden/files/MU_LB_Inform._podderghka.pdf Рис. 28. Описание типов связи на VADдиаграмме (стр. 32) https://studopedia.org/4-154823.html 
+- https://swsu.ru/sveden/files/MU_LB_Inform._podderghka.pdf Рис. 28. Описание типов связи на VADдиаграмме (стр. 32) ; https://github.com/bpmbpm/doc/tree/main/BPM/ARIS/book
 
 ### info1 
 - [Карта процессов верхнего уровня компании и матрица RACI c помощью drawio и google sheets](https://forpes.ru/post/128134) ; https://studfile.net/preview/4433564/page:20/

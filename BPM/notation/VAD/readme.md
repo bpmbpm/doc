@@ -4,3 +4,4 @@
 Ссылки:
 - [SemanticBPM \ VAD](https://github.com/bpmbpm/SemanticBPM/tree/main/docs/VAD)
 - [Моделирование бизнес-процессов в нотации VAD в SILA Union](https://bpm3.ru/articles/modelirovanie-protsessov-v-notatsii-vad-v-sila-union/)
+- [Архитектура предприятия: как внедрить VAD для защиты ит-инвестиций и управления стоимостью бизнеса](https://silaunion.ru/articles/arkhitektura-predpriyatiya-kak-vnedrit-vad-dlya-zashchity-it-investiciy-i-upravleniya)

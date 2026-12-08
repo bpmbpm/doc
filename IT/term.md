@@ -7,3 +7,6 @@
 - https://github.com/bpmbpm/doc/tree/main/BPM/TERM
 - https://github.com/bpmbpm/doc/blob/main/EA/term.md
 - https://github.com/bpmbpm/doc/tree/main/IT/term.md
+
+## 2
+- [Краткий толковый словарь новояза](https://habr.com/ru/articles/1116978/)

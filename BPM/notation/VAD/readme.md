@@ -1,6 +1,7 @@
 
 ## all
 - [Нотации моделирования процессной архитектуры](https://www.osp.ru/os/2026/01/13060495)
+- https://lean.cdto.ranepa.ru/4-3-kartirovanie-processa
 
 ## link
 - [SemanticBPM \ VAD](https://github.com/bpmbpm/SemanticBPM/tree/main/docs/VAD)

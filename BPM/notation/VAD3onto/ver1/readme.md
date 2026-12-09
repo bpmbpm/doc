@@ -65,7 +65,7 @@ online version (#VAD): https://docs.aris.com/10.0.27.0/yay-method-reference/en/#
 |---|---|---|---|
 |Technical term (58) (OT_TECH_TRM)	| is input for	| has as input (49) (CT_IS_INP_FOR)	| Function (22) (OT_FUNC) |
 
-Технический термин вряд ли может "является входными данными" для Процесса \ Функции.
+Технический термин вряд ли может "является входными данными" для Процесса \ Функции. В VADO v0.1 предполагается, что Technical term может взаимодействовать с сущностью Процесс через какой-либо носитель класса ObejctT.
 
 ##### 4.2.2  
 
@@ -73,6 +73,14 @@ online version (#VAD): https://docs.aris.com/10.0.27.0/yay-method-reference/en/#
 |---|---|---|---|
 |Role (78) (OT_PERS_TYPE)	| carries out	| is carried out by (218) (CT_EXEC_2)	| Function (22) (OT_FUNC) |
 | Organizational unit (43) (OT_ORG_UNIT)	| carries out	| is carried out by (65) (CT_EXEC_1)	| Function (22) (OT_FUNC) |
+
+Первое утверждение (строка) эквивалентна №4 из МетаМодель:
+4 Role являетсяИсполнителем (inverse: имеетИсполнителя) Process  
+на уровне экземпляров: 
+"Роль Контролер" являетсяИсполнителем в "Процессе Контроль заявок" или обратно (inverse предикат):  
+"Процессе Контроль заявок" имеетИсполнителя "Роль Контролер"
+
+Второе же Organizational unit - отсутствует, т.к. в VADO v0.1 предполагается, что привязка Role и Organizational unit одет отдельным отношением (предикатом) и "Орг-единица" не является смежной сущностью к Процесс. 
 
 
 

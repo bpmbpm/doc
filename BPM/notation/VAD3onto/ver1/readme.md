@@ -1,4 +1,4 @@
-<img width="530" height="63" alt="image" src="https://github.com/user-attachments/assets/5b3d1fb8-5607-4260-a9bf-2901f4145d65" />## VAD ontology
+## VAD ontology
 Онтология VAD, VADO version 0.1  
 Методология формализации \ семантизации \ онтологизации BPM (business process mgmt), т.е. BPM - как "настоящая база знаний".    
 ### 1 intro

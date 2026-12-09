@@ -287,5 +287,31 @@ Entity (Сущность)
 
 Практическая связка, которой пользуюсь сама: FactGuru для быстрых карточек, GitHub-поиск для проверки аксиом в исходнике, OWL-файл + WebVOWL, когда нужен именно граф верхней части. Если KSMSA и архив Teknowledge окажутся для вас полезнее прочих — скажите, помогу вытащить конкретные страницы терминов из Wayback.
 
+## 2.2 link
+https://www.site.uottawa.ca/~tcl/factguru1/sumo/index.html#IntentionalProcess  
+не показывает IntentionalProcess
+
+Сейчас проверю ссылку и поищу рабочие альтернативы.
+Сайт FactGuru жив — страницы других терминов открываются (проверила `EducationalProcess`, `UnitOfMeasure`). Проверю прямой адрес карточки `IntentionalProcess` отдельно.
+Разобрался, в чём дело. Ссылка с якорем (`index.html#IntentionalProcess`) не работает, потому что страница `index.html` на FactGuru — это просто титульная заглушка (мой запрос к ней вернул только заголовок «SUMO Knowledge Base»), а не глоссарий с якорями-ссылками на термины. Якоря там физически нет. Сайт при этом жив: карточки других терминов (`PoliticalProcess`, `Poking`, `EducationalProcess`, `UnitOfMeasure`) открываются и индексируются — все они лежат по одному шаблону `…/sumo/<ИмяТермина>.html`.
+
+**Поправленная ссылка (карточка термина напрямую):**
+
+- [IntentionalProcess в FactGuru](https://www.site.uottawa.ca/~tcl/factguru1/sumo/IntentionalProcess.html)
+
+Тот же шаблон работает и для соседних терминов, которые мы обсуждали — меняйте имя в конце: `OrganizationalProcess.html`, `NaturalProcess.html`, `Process.html`, `AutomatedProcess.html` (последний, правда, может отсутствовать — FactGuru собран по старой версии ядра без доменных файлов).
+
+**Замены, если и карточка не откроется:**
+
+1. **Sigma-браузер, карточка термина с параметром** — то же самое, что FactGuru, но по текущей версии онтологии и с графом: [https://sigma.ontologyportal.org/sigma/Browse.jsp?kb=SUMO&term=IntentionalProcess](https://sigma.ontologyportal.org/sigma/Browse.jsp?kb=SUMO&term=IntentionalProcess). Это самый надёжный вариант из всех.
+
+2. **Архивный браузер Teknowledge через Wayback Machine** — страница терминов с полным списком утверждений: [http://ontology.teknowledge.com в архиве](https://web.archive.org/web/20071019230109/http://ontology.teknowledge.com/), в поле «SUMO Term» введите `IntentionalProcess`.
+
+3. **Исходник ядра с поиском** — все аксиомы, где упоминается класс: [Merge.kif на GitHub](https://github.com/ontologyportal/sumo/blob/master/Merge.kif), поиск по файлу через Ctrl+F или в адресе `https://github.com/search?q=repo:ontologyportal/sumo+IntentionalProcess`.
+
+4. **Статический браузер переводов в репозитории** — генерированный HTML с деревом наследования: [Translations на GitHub](https://github.com/ontologyportal/sumo/blob/master/Translations/index-en.html).
+
+Практический совет: на FactGuru карточки строятся «снизу вверх» — в конце карточки любого ребёнка (например, `EducationalProcess`) есть ссылка-родитель, ведущая ровно на `IntentionalProcess.html`. Так от любого знакомого термина можно дойти до нужного, даже если прямая ссылка закапризничает.
+
 
 

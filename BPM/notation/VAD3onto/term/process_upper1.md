@@ -1,3 +1,27 @@
+К термину Бизнес - процесс. Как он дается в онтологиях. 
+
+## digest
+link: https://www.site.uottawa.ca/~tcl/factguru1/sumo/index.html
+```text
+SUMO
+└── Entity — сущность
+    └── Physical — физическая сущность
+        └── Process — процесс
+            ├── NaturalProcess — природный процесс
+            │   └── GeologicalProcess — геологический процесс
+            ├── IntentionalProcess — намеренный процесс
+            │   ├── OrganizationalProcess — организационный процесс
+            │   ├── SocialInteraction — социальное взаимодействие
+            │   └── …
+```
+IntentionalProcess vs NaturalProcess:
+- `IntentionalProcess` — намеренный процесс. Намеренный в смысле намерения человека или животного и как противопоставление:
+- `NaturalProcess` - природный процесс. Процесс, происходящий независимо от намерений людей и животных. 
+
+`IntentionalProcess` = “A Process that is deliberately set in motion by a CognitiveAgent.” - «процесс, который намеренно приведён в действие когнитивным агентом». Процесс намеренно запущен (исполняется) когнитивным агентом.  
+CognitiveAgent — когнитивный агент, то есть существо, способное к познанию. Обычно это (существо) человек и животное.   
+SUMO: IntentionalProcess в Sigma  — показывает disjoint с NaturalProcess. https://sigma.ontologyportal.org/sigma/Browse.jsp?kb=SUMO&term=IntentionalProcess
+
 ## 1
 Рассмотри известные upper онтологии и прикладные (прикладные - наиболее релевантные к BPM - business process mgmt), где есть близкий термин "business process".  
 Составить список и его ранжируй по наиболее близкому смыслу. К каждому классу указывай родительский (толкование термина + перевод) и все дочерние.  
@@ -743,3 +767,165 @@ AutomatedProcess ⊓ NaturalProcess = ∅
 ```
 
 Но `AutomatedProcess` не обязательно является бизнес-процессом: автоматизированный процесс может быть техническим, вычислительным или производственным без бизнес-цели. [raw.githubusercontent](https://raw.githubusercontent.com/ontologyportal/sumo/master/Merge.kif)
+
+## 3.1
+IntentionalProcess vs NaturalProcess.  Разве не более понятные определения: IntentionalProcess - намеренный процесс. Намеренный в смысле намерения человека или животного и как противопоставление NaturalProcess - Процесс, происходящий независимо от намерений людей и животных. link: https://www.site.uottawa.ca/~tcl/factguru1/sumo/index.html
+Проверь эти определения. Если была эволюция терминов - укажи какая.
+
+Да. Ваша формулировка **существенно точнее** прежней: `IntentionalProcess` лучше переводить как **«намеренный процесс»**, а `NaturalProcess` — как **«природный процесс», происходящий независимо от намерений людей и животных**. Но в SUMO есть важный нюанс: текущее определение говорит о **цели автономного агента** (`AutonomousAgent`), а не только человека или животного; кроме того, `NaturalProcess` не является полным дополнением к `IntentionalProcess`, поскольку в SUMO есть ещё `NonintentionalProcess`. 
+
+## Текущие определения SUMO
+
+### IntentionalProcess
+
+**Оригинал, текущая версия:**
+
+```lisp
+(subclass IntentionalProcess Process)
+
+(documentation IntentionalProcess EnglishWrittenLanguage
+  "A &%Process that has a specific purpose for the &%AutonomousAgent who performs it.")
+```
+
+
+**Перевод:**
+
+> `IntentionalProcess` — **намеренный процесс**: процесс, который имеет определённую цель для автономного агента, выполняющего его. 
+
+Ваша трактовка «намерение человека или животного» соответствует исторической, более ранней версии SUMO:
+
+> “A Process that is deliberately set in motion by a CognitiveAgent.” 
+
+**Перевод:** «процесс, который намеренно приведён в действие когнитивным агентом».
+
+Разница существенна:
+
+| Версия | Кто может быть агентом | Критерий |
+|---|---|---|
+| Ранняя формулировка | `CognitiveAgent` — когнитивный агент, то есть существо, способное к познанию | Процесс **намеренно запущен** агентом.  |
+| Текущая формулировка | `AutonomousAgent` — автономный агент | Процесс имеет **определённую цель для агента**.  |
+
+Поэтому «намеренный процесс» — хороший русский ярлык, но формально точнее: **«процесс, имеющий цель для выполняющего его автономного агента»**. Человек и животное могут быть такими агентами, но определение не ограничивает агента ими.
+
+### NaturalProcess
+
+**Оригинал, текущая версия:**
+
+```lisp
+(subclass NaturalProcess Process)
+
+(documentation NaturalProcess EnglishWrittenLanguage
+  "A &%Process that take place in nature spontanously.")
+
+(disjoint NaturalProcess IntentionalProcess)
+```
+
+
+**Перевод:**
+
+> `NaturalProcess` — **природный процесс**: процесс, который происходит в природе спонтанно.  
+> `NaturalProcess` и `IntentionalProcess` взаимоисключающи. 
+
+Ваша формулировка — «процесс, происходящий независимо от намерений людей и животных» — **семантически верна как объяснение**, но формально чуть шире SUMO. SUMO говорит не «независимо от намерений людей и животных», а «спонтанно в природе». Практически это означает отсутствие необходимой агентной цели/намерения.
+
+## Правильное дерево SUMO
+
+```text
+SUMO
+└── Entity — сущность
+    └── Physical — физическая сущность
+        └── Process — процесс
+            ├── NaturalProcess — природный процесс
+            │   └── GeologicalProcess — геологический процесс
+            ├── IntentionalProcess — намеренный процесс
+            │   ├── OrganizationalProcess — организационный процесс
+            │   ├── SocialInteraction — социальное взаимодействие
+            │   ├── IntentionalPsychologicalProcess — намеренный психический процесс
+            │   ├── RecreationOrExercise — отдых или физическая нагрузка
+            │   ├── Maintaining — поддержание
+            │   ├── ContentDevelopment — разработка содержания
+            │   ├── Searching — поиск
+            │   └── …
+            ├── NonintentionalProcess — ненамеренный процесс
+            ├── AutomatedProcess — автоматизированный процесс
+            ├── Motion — движение
+            ├── InternalChange — внутреннее изменение
+            └── DualObjectProcess — процесс с двумя объектами
+```
+
+`NaturalProcess` и `IntentionalProcess` — **сестринские подклассы `Process`**, а не ветка и подветка. 
+
+## Важная поправка: не бинарное деление
+
+В SUMO есть не только `IntentionalProcess` и `NaturalProcess`, но и `NonintentionalProcess`. На странице `IntentionalProcess` указано, что он disjoint с `NonintentionalProcess`; на странице `NaturalProcess` — что он disjoint с `IntentionalProcess`. 
+
+Следовательно, логика SUMO такова:
+
+```lisp
+(disjoint NaturalProcess IntentionalProcess)
+(disjoint IntentionalProcess NonintentionalProcess)
+```
+
+Но это **не означает**, что `NaturalProcess` и `NonintentionalProcess` обязательно совпадают. Иначе говоря:
+
+```text
+IntentionalProcess  — есть цель у автономного агента
+NaturalProcess      — происходит в природе спонтанно
+NonintentionalProcess — не является намеренным процессом
+```
+
+Поэтому корректная русская пара:
+
+- `IntentionalProcess` — **намеренный процесс**;
+- `NaturalProcess` — **природный, спонтанный процесс**;
+- `NonintentionalProcess` — **ненамеренный процесс**.
+
+`NaturalProcess` — частный, а не единственный случай ненамеренного процесса.
+
+## AutomatedProcess: третья категория
+
+**Оригинал:**
+
+> “An automated process is some Process that is not a NaturalProcess and does not require the agent to be some CognitiveAgent. The agent will usually be an AutomatedSystem.” 
+
+**Перевод:**
+
+> `AutomatedProcess` — **автоматизированный процесс**: процесс, который не является природным процессом и не требует, чтобы его агентом был когнитивный агент. Обычно его агентом является автоматизированная система. 
+
+Это подтверждает вашу интуицию, но с уточнением: `AutomatedProcess` не сводится к «намеренному процессу человека». Например, программа может выполнять процесс без человеческого намерения в момент исполнения; такой процесс не является `NaturalProcess`, но и не обязан быть `IntentionalProcess`.
+
+## Эволюция терминов
+
+| Период / версия | Что было в SUMO | Что изменилось |
+|---|---|---|
+| **SUMO 1.1** | Были `ContinuousProcess` — «непрерывный процесс», `DiscreteProcess` — «дискретный процесс», `Act` — «акт»; `IntentionalProcess` и `NaturalProcess` в приведённом раннем файле не показаны.  [ontologyportal](https://ontologyportal.org/SUMOhistory/SUMO1.1.txt) | Ранняя таксономия процессов строилась вокруг непрерывности/дискретности, а не вокруг намерения. |
+| **Поздние версии** | Появились `IntentionalProcess` и `NaturalProcess`; `NaturalProcess` объявлен disjoint с `IntentionalProcess`.  | Введено различение по наличию агентной цели/намерения. |
+| **Ранняя формулировка `IntentionalProcess`** | “deliberately set in motion by a CognitiveAgent” — «намеренно приведён в действие когнитивным агентом».  | Акцент на **запуске** процесса когнитивным агентом. |
+| **Текущая формулировка** | “has a specific purpose for the AutonomousAgent who performs it” — «имеет определённую цель для выполняющего его автономного агента».  | Акцент смещён с факта запуска на **наличие цели у агента**; агент обобщён до `AutonomousAgent`. |
+
+## Практический перевод
+
+Для русскоязычной онтологии рекомендую:
+
+| SUMO-термин | Рекомендуемый русский термин | Пояснение |
+|---|---|---|
+| `Process` | Процесс | То, что происходит, а не сохраняется как объект |
+| `IntentionalProcess` | Намеренный процесс | Процесс, имеющий цель для автономного агента |
+| `NaturalProcess` | Природный процесс | Процесс, происходящий в природе спонтанно |
+| `NonintentionalProcess` | Ненамеренный процесс | Процесс, не являющийся намеренным |
+| `AutomatedProcess` | Автоматизированный процесс | Не природный процесс; агент обычно — автоматизированная система |
+| `OrganizationalProcess` | Организационный процесс | Намеренный процесс, связанный с организацией |
+| `SocialInteraction` | Социальное взаимодействие | Намеренное взаимодействие когнитивных агентов |
+
+## Прямые ссылки
+
+- [SUMO: IntentionalProcess в Sigma](https://sigma.ontologyportal.org/sigma/Browse.jsp?kb=SUMO&term=IntentionalProcess) — показывает disjoint с `NaturalProcess`.   
+- [SUMO: NaturalProcess в Sigma TreeView](https://sigma.ontologyportal.org/sigma/TreeView.jsp?kb=SUMO&flang=SUO-KIF&lang=EnglishLanguage&term=NaturalProcess) — показывает `NaturalProcess ⊑ Process` и disjoint с `IntentionalProcess`.   
+- [Текущий исходник SUMO Merge.kif](https://raw.githubusercontent.com/ontologyportal/sumo/master/Merge.kif) — содержит определения `NaturalProcess`, `IntentionalProcess`, `OrganizationalProcess`, `SocialInteraction`, `GeologicalProcess`.   
+- [SUMO Data Dictionary: AutomatedProcess](https://ontologyportal.org/doc/Adict.html) — определение автоматизированного процесса.   
+- [FactGuru: Process](https://www.site.uottawa.ca/~tcl/factguru1/sumo/Process.html) — ранняя формулировка `IntentionalProcess` через `CognitiveAgent`.   
+- [FactGuru: IntentionalProcess comparison table](https://www.site.uottawa.ca/~tcl/factguru1/sumo/IntentionalProcess_table.html) — показывает `IntentionalProcess ⊑ Process` и disjoint с `NonintentionalProcess`.   
+- [SUMO History](http://ontologyportal.org/SUMOhistory/) — архив версий SUMO. [ontologyportal](http://ontologyportal.org/SUMOhistory/)
+- [SUMO 1.1](https://ontologyportal.org/SUMOhistory/SUMO1.1.txt) — ранняя таксономия `ContinuousProcess`, `DiscreteProcess`, `Act`; `IntentionalProcess` и `NaturalProcess` в ней не показаны. [ontologyportal](https://ontologyportal.org/SUMOhistory/SUMO1.1.txt)
+
+  

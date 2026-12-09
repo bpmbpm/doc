@@ -232,5 +232,60 @@ Entity (Сущность)
 
 Если двигаться дальше, логичный следующий шаг — закрепить в вашем справочнике доменный класс `BusinessProcess` (под `OrganizationalProcess`) с обязательным атрибутом-величиной «коэффициент автоматизации» и парой правил вывода k из состава подпроцессов. Могу набросать эти аксиомы в SUO-KIF.
 
+## 2 link
+Вот проверенные ссылки (среда просмотра SUMO называется **Sigma** — веб-браузер онтологии):
+
+**Основные, для просмотра**
+
+- Онлайновый браузер Sigma (термины, определения, аксиомы): [https://sigma.ontologyportal.org/sigma/Browse.jsp?kb=SUMO](https://sigma.ontologyportal.org/sigma/Browse.jsp?kb=SUMO) [```sigma.ontologyportal.org```](https://sigma.ontologyportal.org/sigma/Browse.jsp?kb=SUMO)
+- Прямая ссылка на `IntentionalProcess` в этом браузере (стандартный формат ссылки на термин — параметр `term`): [https://sigma.ontologyportal.org/sigma/Browse.jsp?kb=SUMO&term=IntentionalProcess](https://sigma.ontologyportal.org/sigma/Browse.jsp?kb=SUMO&term=IntentionalProcess). Если страница по этой ссылке вдруг не откроется, просто вставьте в строку поиска браузера `IntentionalProcess` — это тот же термин. Там же есть кнопка Graph — графическая иерархия класса с детьми.
+- Домашняя страница SUMO (Ontology Portal): [https://www.ontologyportal.org](https://www.ontologyportal.org) [```github.com```](https://github.com/ontologyportal/sigmakee)
+
+**Исходники (KIF-файлы, для сверок иерархии)**
+
+- Репозиторий: [https://github.com/ontologyportal/sumo](https://github.com/ontologyportal/sumo) — ядро онтологии в файле `Merge.kif`; строки с `IntentionalProcess` можно найти поиском по файлу (номера строк меняются от версии к версии, поэтому даю файл, а не якорь).
+- Raw-версия ядра: [https://github.com/ontologyportal/sumo/blob/master/Merge.kif](https://github.com/ontologyportal/sumo/blob/master/Merge.kif)
+- OWL-перевод всей онтологии одним файлом: [https://www.ontologyportal.org/translations/SUMO.owl.txt](https://www.ontologyportal.org/translations/SUMO.owl.txt)
+
+**Вспомогательные**
+
+- FactGuru — словарная карточка термина с деревом и аксиомами в человекочитаемом виде: [https://www.site.uottawa.ca/~tcl/factguru1/sumo/IntentionalProcess.html](https://www.site.uottawa.ca/~tcl/factguru1/sumo/IntentionalProcess.html) (карточки для `OrganizationalProcess`, `NaturalProcess` и остальных строятся заменой термина в URL).
+- Если захотите установить Sigma локально (браузер + решатель теорем): [https://github.com/ontologyportal/sigmakee](https://github.com/ontologyportal/sigmakee) [```github.com```](https://github.com/ontologyportal/sigmakee) и расширение для VSCode с переходом к термину прямо из кода: [https://marketplace.visualstudio.com/items?itemName=ontologyportal.sumo](https://marketplace.visualstudio.com/items?itemName=ontologyportal.sumo) [```marketplace.visualstudio.com```](https://marketplace.visualstudio.com/items?itemName=ontologyportal.sumo)
+
+Небольшая практическая подсказка: в браузере Sigma на странице `IntentionalProcess` показываются все утверждения, где термин встречается, сгруппированные по позиции аргумента — так удобно проверять именно наши споры (где класс входит в `domain` какого предиката). А в локальном репозитории удобно смотреть иерархию через `(subclass ...)` — включая доменные файлы вроде Facebook.kif с `AutomatedProcess`.
+
+Если в модели будете сверять наши таблицы — удобнее всего держать открытыми три термина: `IntentionalProcess`, `OrganizationalProcess` и `AutomatedProcess`.
+
+## 2.1 link
+Кроме sigma.ontologyportal.org покажи другие ресурсы
+
+Да, альтернативы есть. Развела их на три группы: браузеры-агрегаторы, файлы в репозитории и визуализация через OWL. Пометки о живости честные: онтологию смотрят через несколько независимых витрин, и не все из них сейчас в строю.
+
+## Онлайновые браузеры
+
+- **FactGuru** — карточка термина в человекочитаемом виде: определение, родители, дети, аксиомы. Прямая ссылка: [IntentionalProcess в FactGuru](https://www.site.uottawa.ca/~tcl/factguru1/sumo/IntentionalProcess.html). Аналогичные карточки строятся заменой термина в URL — `OrganizationalProcess`, `NaturalProcess` и так далее.
+- **KSMSA Ontology Browser** (проект Чешского технического университета) — исторически самый удобный браузер SUMO: связи с WordNet, перевод терминов, обсуждения аксиом. Раньше он жил по адресу `http://virtual.cvut.cz/ksmsaWeb/browser/title`, но это сервер нулевых годов, и сейчас он периодически лежит или отдаёт ошибки — проверяйте; если не отвечает, снапшоты ищите через Wayback Machine по этому же адресу. В литературе именно его постоянно называют «вторым» браузером SUMO после Sigma [```ermolayev.com```](https://www.ermolayev.com/eva_personal/PS/PSI-ISTA2007-MC-Draft.pdf)[```publications.lib.chalmers.se```](https://publications.lib.chalmers.se/records/fulltext/116606.pdf)
+- **Архивный браузер Teknowledge** — исторический интерфейс проекта IEEE SUO: поле для термина, поиск английскими словами, алфавитный индекс. Живёт только в архиве: [http://ontology.teknowledge.com через Wayback Machine](https://web.archive.org/web/20071019230109/http://ontology.teknowledge.com/) — там в поле «SUMO Term» вводите `IntentionalProcess`. Архив сохраняет и страницы терминов, и дерево наследования [```web.archive.org```](https://web.archive.org/web/20071019230109/http://ontology.teknowledge.com/)
+- **Статический браузер переводов в репозитории** — в папке `Translations/` лежит генерированный HTML-браузер с деревом наследования (`toc/root.html`) и поиском по понятиям: [Translations/index-en.html на GitHub](https://github.com/ontologyportal/sumo/blob/master/Translations/index-en.html). Там видны разделы PROCESSES, OBJECTS и общее число понятий и аксиом [```github.com```](https://github.com/ontologyportal/sumo/blob/master/Translations/index-en.html)
+
+## Файлы в репозитории (без браузера, но всё видно)
+
+- **Ядро Merge.kif прямо в GitHub** — поиск по файлу через `/` : [Merge.kif](https://github.com/ontologyportal/sumo/blob/master/Merge.kif). Массовый поиск по всему репозиторию: `https://github.com/search?q=repo:ontologyportal/sumo+IntentionalProcess`.
+- **SUMO.owl одним файлом** — вся онтология в OWL: [SUMO.owl.txt](https://www.ontologyportal.org/translations/SUMO.owl.txt). Это и есть «верхняя часть, развёрнутая в другой формат» [```oro.open.ac.uk```](https://oro.open.ac.uk/29913/1/ISWC2011_Motta_Etal.pdf)
+
+## Визуализация через OWL
+
+Если хочется видеть иерархию графом, а не списками:
+
+- **Protégé** (десктопный редактор онтологий): откройте `SUMO.owl` — навигатор классов покажет дерево, плагины OWLViz и OntoGraf нарисуют граф родословной `IntentionalProcess`.
+- **WebVOWL** (веб-визуализатор онтологий на сайте visualdataweb.org): загрузите в него тот же файл `SUMO.owl` — получите интерактивный граф верхней части. Подходит именно для «посмотреть верх», потому что весь SUMO в граф не влезает читабельно.
+- **Расширение SUMO для VSCode** (упоминала раньше): в нём есть таксономический webview с деревом предков и потомков любого класса — по сути локальный мини-браузер без Sigma [```marketplace.visualstudio.com```](https://marketplace.visualstudio.com/items?itemName=ontologyportal.sumo)
+
+## Обзорный ресурс
+
+- Статья **SUMO в Википедии** даёт схему фундаментальных категорий (Entity → Physical → Object/Process, Abstract → Quantity, Proposition, Attribute, Relation, Set or Class) — полезно как карта верхней части перед тем, как нырять в термины: [en.wikipedia.org/wiki/Suggested_Upper_Merged_Ontology](https://en.wikipedia.org/wiki/Suggested_Upper_Merged_Ontology) [```en.wikipedia.org```](https://en.wikipedia.org/wiki/Suggested_Upper_Merged_Ontology)
+
+Практическая связка, которой пользуюсь сама: FactGuru для быстрых карточек, GitHub-поиск для проверки аксиом в исходнике, OWL-файл + WebVOWL, когда нужен именно граф верхней части. Если KSMSA и архив Teknowledge окажутся для вас полезнее прочих — скажите, помогу вытащить конкретные страницы терминов из Wayback.
+
 
 

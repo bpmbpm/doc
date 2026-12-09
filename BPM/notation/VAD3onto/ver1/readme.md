@@ -94,13 +94,15 @@ ARIS_Method_Reference (VAD):
 |Role (78) (OT_PERS_TYPE)	| carries out	| is carried out by (218) (CT_EXEC_2)	| Function (22) (OT_FUNC) |
 | Organizational unit (43) (OT_ORG_UNIT)	| carries out	| is carried out by (65) (CT_EXEC_1)	| Function (22) (OT_FUNC) |
 
+carries out	- выполняет  
 Первое утверждение (строка) эквивалентна №4 из МетаМодель:  
 4 Role *являетсяИсполнителем* (inverse: имеетИсполнителя) Process  
 на уровне экземпляров: 
 - "Роль Контролер" являетсяИсполнителем в "Процессе Контроль заявок" или обратно (inverse предикат):  
 - "Процессе Контроль заявок" имеетИсполнителя "Роль Контролер"
 
-Второе же Organizational unit - отсутствует, т.к. в VADO v0.1 предполагается, что привязка Role и Organizational unit идет отдельным отношением (предикатом) и "Орг-единица" не является смежной сущностью к Процесс. 
+Фактически "carries out	- выполняет" заменено на являетсяИсполнителем.   
+Второе же утверждение с Organizational unit - отсутствует, т.к. в VADO v0.1 предполагается, что привязка Role и Organizational unit идет отдельным отношением (предикатом) и "Орг-единица" не является смежной сущностью к Процесс (см. 3 MetaModel limitations). 
 
 
 

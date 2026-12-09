@@ -1,4 +1,4 @@
-## VAD ontology
+<img width="530" height="63" alt="image" src="https://github.com/user-attachments/assets/5b3d1fb8-5607-4260-a9bf-2901f4145d65" />## VAD ontology
 Онтология VAD, VADO version 0.1  
 ### 1 intro
 Value-added chain diagram «Цепочка добавленного качества» («цепочка создания ценности / стоимости») - Нотация для описания (представления) верхнеуровневых процессов.  
@@ -44,10 +44,24 @@ term:
 
 ### 4 analogies
 #### 4.1 SUMO
-В SUMO ветка Physical: Prosess vs Obejct.  
+link: https://www.site.uottawa.ca/~tcl/factguru1/sumo/index.html  
+B SUMO мы лишь указываем место Process \ Business Process в мире "Всего" (upper ontology).  
+В SUMO ветка Physical: Prosess vs Obejct:  
 - SUMO:Physical - Всё, что имеет пространственно-временные характеристики: объекты, процессы, вещества.
 - SUMO:Abstract - Всё, что не имеет пространственно-временных характеристик: количества, атрибуты, отношения, классы, утверждения.
 - SUMO:Process - Динамические сущности, разворачивающиеся во времени (движения, нагревания, рост).
 - SUMO:Process \ IntentionalProcess - намеренный процесс, аналог "нашему" Бизнес-процесс (тут Process). Намеренный в смысле намерения человека или животного и как противопоставление NaturalProcess 
 - SUMO:Process \ NaturalProcess - Природный процесс. Процесс, происходящий независимо от намерений людей и животных.
+
+#### 4.2 Aris
+В ARIS_Method_Reference.pdf (разных изданий) на тысячах страниц приведены таблицы с классами и предикатами.  
+В части VAD они содержат около 70 утверждений. В VADO v0.1 используется схожая, но более строгая и обобщенная конструкция.  
+Например, 
+##### 4.2.1  
+
+|Source object type	| Relationship type (active)	| Relationship type (passive)	| Target object type |
+|---|---|---|---|
+|Technical term (58) (OT_TECH_TRM)	| is input for	| has as input (49) (CT_IS_INP_FOR)	| Function (22) (OT_FUNC) |
+
+
 

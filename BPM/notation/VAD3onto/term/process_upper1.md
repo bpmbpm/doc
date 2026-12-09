@@ -9,8 +9,8 @@
 
 ## digest
 К термину "Бизнес - процесс" - Как он дается в онтологиях.  
+Ниже полный разбор, но показательно на примере SUMO (upper ontology) link: https://www.site.uottawa.ca/~tcl/factguru1/sumo/index.html
 
-link: https://www.site.uottawa.ca/~tcl/factguru1/sumo/index.html
 ```text
 SUMO
 └── Entity — сущность

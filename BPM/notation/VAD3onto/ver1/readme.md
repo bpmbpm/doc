@@ -71,7 +71,8 @@ online version (#VAD): https://docs.aris.com/10.0.27.0/yay-method-reference/en/#
 В части VAD они содержат около 70 утверждений. В VADO v0.1 используется схожая, но более строгая и обобщенная конструкция.  
 Ниже показаны примеры.  
 Важно в ARIS: Process = Function ( = операция, действие и т.п.), что есть "правильно" (как и в IDEF и других исходно академических учений о BPM).  
-##### 4.2.1  
+##### 4.2.1 
+ARIS_Method_Reference (VAD):
 |Source object type	| Relationship type (active)	| Relationship type (passive)	| Target object type |
 |---|---|---|---|
 |Technical term (58) (OT_TECH_TRM)	| is input for	| has as input (49) (CT_IS_INP_FOR)	| Function (22) (OT_FUNC) |
@@ -79,7 +80,7 @@ online version (#VAD): https://docs.aris.com/10.0.27.0/yay-method-reference/en/#
 Технический термин вряд ли может "является входными данными" для Процесса \ Функции. В VADO v0.1 предполагается, что Technical term может взаимодействовать с сущностью Процесс через какой-либо носитель класса ObejctT.
 
 ##### 4.2.2  
-
+ARIS_Method_Reference (VAD):
 |Source object type	| Relationship type (active)	| Relationship type (passive)	| Target object type |
 |---|---|---|---|
 |Role (78) (OT_PERS_TYPE)	| carries out	| is carried out by (218) (CT_EXEC_2)	| Function (22) (OT_FUNC) |

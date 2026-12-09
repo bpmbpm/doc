@@ -69,8 +69,16 @@ B SUMO мы лишь указываем место Process \ Business Process в
 В ARIS_Method_Reference.pdf (разных изданий) на тысячах страниц приведены таблицы с классами и предикатами, формирующими онтологию ARIS, включая онтологию VAD (в составе ARIS).  
 online version (#VAD): https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/494393/en/1  
 В части VAD они содержат около 70 утверждений. В VADO v0.1 используется схожая, но более строгая и обобщенная конструкция.  
+
+Особенности: 
+- в ARIS: Process = Function ( = операция, действие и т.п.), что есть "правильно" (как и в IDEF и других ранних и исходно академических \ научных учений о BPM).  
+- в ARIS:
+  - Source object type = Subject (Субъект, подлежащее)
+  - Relationship type (active) = Predicate (отношение, сказуемое, что делает подлежащее)
+  - Relationship type (passive) = Inverse predicate (обратный предикат)
+  - Target object type = RDF-object (объект, дополнение) 
+
 Ниже показаны примеры.  
-Важно в ARIS: Process = Function ( = операция, действие и т.п.), что есть "правильно" (как и в IDEF и других исходно академических учений о BPM).  
 ##### 4.2.1 
 ARIS_Method_Reference (VAD):
 |Source object type	| Relationship type (active)	| Relationship type (passive)	| Target object type |
@@ -92,7 +100,7 @@ ARIS_Method_Reference (VAD):
 - "Роль Контролер" являетсяИсполнителем в "Процессе Контроль заявок" или обратно (inverse предикат):  
 - "Процессе Контроль заявок" имеетИсполнителя "Роль Контролер"
 
-Второе же Organizational unit - отсутствует, т.к. в VADO v0.1 предполагается, что привязка Role и Organizational unit одет отдельным отношением (предикатом) и "Орг-единица" не является смежной сущностью к Процесс. 
+Второе же Organizational unit - отсутствует, т.к. в VADO v0.1 предполагается, что привязка Role и Organizational unit идет отдельным отношением (предикатом) и "Орг-единица" не является смежной сущностью к Процесс. 
 
 
 

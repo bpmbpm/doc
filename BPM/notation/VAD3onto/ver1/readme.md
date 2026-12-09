@@ -56,10 +56,10 @@ B SUMO мы лишь указываем место Process \ Business Process в
 
 #### 4.2 Aris
 В ARIS_Method_Reference.pdf (разных изданий) на тысячах страниц приведены таблицы с классами и предикатами.  
-online version (#VAD): https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/494393/en/1 
+online version (#VAD): https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/494393/en/1  
 В части VAD они содержат около 70 утверждений. В VADO v0.1 используется схожая, но более строгая и обобщенная конструкция.  
 Ниже показаны примеры.  
-Важно в ARIS: Process = Function ( = операция, действие и т.п.), что есть "правильно" (как и в IDEF и других исходно академических учений о BPM). 
+Важно в ARIS: Process = Function ( = операция, действие и т.п.), что есть "правильно" (как и в IDEF и других исходно академических учений о BPM).  
 ##### 4.2.1  
 |Source object type	| Relationship type (active)	| Relationship type (passive)	| Target object type |
 |---|---|---|---|

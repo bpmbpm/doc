@@ -94,7 +94,6 @@ ARIS_Method_Reference (VAD):
 |Role (78) (OT_PERS_TYPE)	| carries out	| is carried out by (218) (CT_EXEC_2)	| Function (22) (OT_FUNC) |
 | Organizational unit (43) (OT_ORG_UNIT)	| carries out	| is carried out by (65) (CT_EXEC_1)	| Function (22) (OT_FUNC) |
 
-carries out	- выполняет  
 Первое утверждение (строка) эквивалентна №4 из МетаМодель:  
 4 Role *являетсяИсполнителем* (inverse: имеетИсполнителя) Process  
 на уровне экземпляров: 

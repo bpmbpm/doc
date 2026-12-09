@@ -77,4 +77,160 @@ Entity
 
 Практический вывод для вашей классификации: SUMO сама предлагает главный водораздел — **IntentionalProcess vs NaturalProcess** — и для бизнес-процессов правильное место это `OrganizationalProcess` (или ваш подкласс под ним), а не дихотомия «материальное/абстрактное»: она применяется не к процессу, а к его *свойствам*, как мы разобрали в предыдущих шагах.
 
-Если нужно — сверстаю эту иерархию вместе со словарём и классификацией свойств в единый файл-справочник; скажите формат (Word, PDF, Markdown).
+## 1.1
+В SUMO есть Автоматизированный процесс. Почему его не отнести к бизнес-процессам, например, с учетом коэффициента автоматизации, где к=0 - это полностью ручной процесс, но в составе Автоматизированный процесс.
+
+Проверю, как именно класс «Автоматизированный процесс» представлен в SUMO, чтобы ответ был точным.
+Сначала про главный новый элемент, потом переработанный полный ответ — с пояснениями сложных понятий и переводом всех терминов.
+
+## Автоматизированный процесс в SUMO: где он и почему не «бизнес-процесс»
+
+Класс `AutomatedProcess` в SUMO есть — но не в ядре Merge.kif, а в доменном файле Facebook.kif (такой вот курьёз: классы автоматизации попали в онтологию соцсетей). Его определения и аксиомы: [```github.com```](https://github.com/ontologyportal/sumo/blob/master/Facebook.kif)
+
+```
+(subclass AutomatedProcess Process)
+
+"An automated process is some Process that is not a NaturalProcess
+ and does not require the agent to be some CognitiveAgent.
+ The agent will usually be an AutomatedSystem."
+
+(subclass AutomatedSystem AutonomousAgent)
+
+;; если агент процесса — AutomatedSystem, то агент-CognitiveAgent у него же запрещён:
+(=> (and (instance ?AUTO AutomatedSystem)
+         (agent ?PROCESS ?AUTO))
+    (not (agent ?PROCESS ?COG)))
+
+;; у любого AutomatedProcess есть агент-автоматизированная система:
+(=> (instance ?AUTOPROCESS AutomatedProcess)
+    (exists (?AUTOSYSTEM) (agent ?AUTOPROCESS ?AUTOSYSTEM)))
+```
+
+**Почему SUMO не относит его к бизнес-процессам — это не недосмотр, а следствие аксиом:**
+
+1. `AutomatedProcess` — подкласс самого `Process`, а не `IntentionalProcess`. Он определён через *природу агента*: агент — `AutomatedSystem`, а не человек.
+2. У `IntentionalProcess` (а значит, и у `OrganizationalProcess` — дома бизнес-процессов) агент обязан быть `CognitiveAgent`, и процесс имеет намеренную цель. Аксиома же автоматизированного процесса прямо **запрещает** когнитивного агента у того же экземпляра. Значит, экземпляр не может быть одновременно и тем, и другим — классы фактически несовместимы.
+3. Ваше предложение с коэффициентом — правильное, но оно меняет *слой моделирования*: класс в SUMO — это «всё или ничего» (`instance`), а коэффициент автоматизации — непрерывная величина, то есть значение, а не класс. Логика SUMO: **классифицируй листовые подпроцессы, а степень автоматизации приписывай контейнеру как величину**.
+
+То есть «полностью ручной процесс в составе автоматизированного» моделируется не тем, что контейнер объявляется `AutomatedProcess`, а так:
+
+```
+;; контейнер — бизнес-процесс (ваш доменный класс под OrganizationalProcess)
+(instance OrderFulfillment BusinessProcess)
+(subclass BusinessProcess OrganizationalProcess)
+
+;; листовые подпроцессы разной природы
+(subProcess AutoInvoicing OrderFulfillment)
+(instance AutoInvoicing AutomatedProcess)          ;; агент — AutomatedSystem
+
+(subProcess ManualCheck OrderFulfillment)
+(instance ManualCheck IntentionalProcess)          ;; агент — человек
+
+;; коэффициент автоматизации — величина, а не класс:
+(instance automationCoefficient BinaryPredicate)
+(domain automationCoefficient 1 Process)
+(domain automationCoefficient 2 RationalNumber)
+;; доменная аксиома: 0 <= k <= 1
+(automationCoefficient OrderFulfillment (MeasureFn 60 Percent))
+```
+
+Схема разбиения процессного мира теперь трёхчленная, и это важно для вашей классификации: `NaturalProcess` — «происходит независимо от намерений людей», `IntentionalProcess` — «агент — человек, есть намерение», `AutomatedProcess` — «сделано человеком, но исполняется без человека». Средний класс и есть ваш бизнес-процесс.
+
+## Пояснение сложных понятий и перевод терминов
+
+| Понятие | Перевод | Что означает |
+|---|---|---|
+| `partition` | разбиение | Полное непересекающееся деление родителя: всякая сущность — ровно в одной из веток, ничего «между». Сильнее, чем просто подклассы |
+| sibling | сиблинг, одноранговый класс | Классы с общим непосредственным родителем. `IntentionalProcess` и `NaturalProcess` — сиблинги под `Process`: ни один не вложен в другой |
+| `subclass` / `instance` | подкласс / экземпляр | `subclass` — отношение «вид рода» (`Human` — подкласс `Agent`); `instance` — «конкретная вещь является этим видом» (Иванов — экземпляр `Human`). Путать нельзя: экземпляр класса не бывает одновременно классом |
+| `Physical` | физическое | Всё, что имеет положение в пространстве-времени: вещи, события, интервалы времени [```repo.ssau.ru```](https://repo.ssau.ru/jspui/bitstream/123456789/57212/1/978-5-7883-1758-8) |
+| `Abstract` | абстрактное | Всё остальное: числа, классы, свойства, содержания текстов |
+| `Agent` | агент, действователь | Всё, что может что-то делать: люди, организации, программы, животные |
+| `CognitiveAgent` | когнитивный агент | Агент, способный к рассуждению: человек, организация. **Обязателен** как агент намеренного процесса |
+| `AutonomousAgent` | автономный агент | Агент, действующий самостоятельно, включая приборы и системы |
+| `AutomatedSystem` | автоматизированная система | Автономный агент без рассуждения: робот, скрипт, программа. Агент `AutomatedProcess` |
+| `hasPurpose` / `hasPurposeForAgent` | имеет цель | Абстрактная цель процесса; второе — цель *для конкретного агента* |
+| `subProcess` | подпроцесс | Отношение вложенности: этап — часть процесса |
+| SUO-KIF | язык представления знаний SUMO | Лисп-подобная логическая нотация: `(имяОтношения аргумент1 аргумент2)` |
+
+## Где сидят оба процесса (и автоматизированный рядом)
+
+```
+Entity (Сущность)
+└── Physical (Физическое)            [partition: Object | Process]
+    └── Process (Процесс)
+        ├── IntentionalProcess        ← БИЗНЕС-ПРОЦЕСС (намеренный процесс)
+        │   ├── OrganizationalProcess ← ближайший аналог: организационный процесс
+        │   │   ├── PoliticalProcess
+        │   │   ├── Founding ~        (учреждение)
+        │   │   ├── ManagerialControl ~ (управленческий контроль)
+        │   │   ├── Hiring ~          (найм)
+        │   │   └── EducationalProcess ~ (образовательный)
+        │   ├── Communication         (коммуникация)
+        │   │   └── LinguisticCommunication → Stating (утверждение),
+        │   │       Requesting (запрос), Ordering (приказ)…
+        │   ├── FinancialTransaction  (финансовая транзакция)
+        │   │   └── Buying (покупка), Selling (продажа), Funding (финансирование)…
+        │   ├── SocialInteraction     (социальное взаимодействие)
+        │   │   └── Contest (состязание) → War (война)
+        │   ├── IntentionalPsychologicalProcess (намеренный психический)
+        │   │   └── Planning (планирование), Deciding (решение), Learning (обучение)…
+        │   ├── ContentDevelopment    (разработка содержания)
+        │   ├── Guiding (направление), Maintaining (поддержание) → Repairing…
+        │   └── RecreationOrExercise (досуг), Ritual (ритуал)
+        │
+        ├── NaturalProcess            ← ПРИРОДНЫЙ ПРОЦЕСС (сиблинг!)
+        │   ├── MechanicalProcess     (механический) → Friction (трение)
+        │   ├── ElectricalProcess     (электрический)
+        │   └── Resonance             (резонанс) → Mechanical/ElectricalResonance
+        │
+        └── AutomatedProcess          ← АВТОМАТИЗИРОВАННЫЙ (доменный, Facebook.kif)
+            агент — AutomatedSystem; определён как «не NaturalProcess,
+            не требует CognitiveAgent» [github.com/Facebook.kif]
+```
+
+## Выписка терминов с переводами
+
+Символ `~` — состав детей по ядру, менялся между версиями SUMO.
+
+| Класс | Перевод | Родитель | Прямые дети | Определение |
+|---|---|---|---|---|
+| `Process` | Процесс | `Physical` | IntentionalProcess, NaturalProcess, Motion (движение), InternalChange (внутреннее изменение), BiologicalProcess (биологический), WeatherProcess (погодный), DualObjectProcess (двухобъектный), Creation (создание), Destruction (уничтожение)… | То, что происходит во времени, а не существует «в течение»; имеет временные части |
+| `IntentionalProcess` | Намеренный процесс | `Process` | OrganizationalProcess, Communication, FinancialTransaction, SocialInteraction, IntentionalPsychologicalProcess, ContentDevelopment, Making (изготовление), Searching (поиск)… | Процесс с конкретной целью для агента-исполнителя; агент — `CognitiveAgent` [pmc.ncbi.nlm.nih.gov] |
+| `OrganizationalProcess` | Организационный процесс | `IntentionalProcess` | PoliticalProcess, Founding ~, Hiring ~, EducationalProcess ~; пополняется доменными онтологиями | Намеренный процесс с участием организации |
+| `NaturalProcess` | Природный процесс | `Process` | MechanicalProcess, ElectricalProcess, Resonance; далее физические и геологические | Процесс, происходящий независимо от намерений людей и животных |
+| `AutomatedProcess` | Автоматизированный процесс | `Process` | — (листовой) | Не природный процесс, агент — не обязательно `CognitiveAgent`; обычно `AutomatedSystem` [github.com/Facebook.kif] |
+| `AutomatedSystem` | Автоматизированная система | `AutonomousAgent` | — | Агент автоматизированного процесса; «автоматизирован» = действия может выполнять нечто, не являющееся когнитивным агентом [github.com/Facebook.kif] |
+| `DualObjectProcess` | Двухобъектный процесс | `Process` | Transaction (сделка), Comparing (сравнение), Attaching (соединение), Separating (разделение) | Процесс с двумя различными пациентами (`patient`) |
+| `Attribute` | Атрибут | `Abstract` | RelationalAttribute (→ `SocialRole` → `Position`), InternalAttribute (→ `PhysicalState`), NormativeAttribute (нормативный), ShapeAttribute (форма), ColorAttribute (цвет) | Качество, которое нельзя или не хочется выразить подклассом объекта [inariksit.github.io] |
+| `SocialRole` | Социальная роль | `Attribute` | `Position` (должность), доменные роли | «Владелец процесса» — экземпляр именно здесь, а не подкласс человека [inariksit.github.io] |
+
+## KIF-скетч трёх ветвей вместе
+
+```
+;; бизнес — намеренный
+(instance OrderFulfillment BusinessProcess)
+(subclass BusinessProcess OrganizationalProcess)
+
+;; человек исполняет ручной этап
+(instance ManualCheck IntentionalProcess)
+(subProcess ManualCheck OrderFulfillment)
+(agent ManualCheck Ivanov)
+(instance Ivanov Human)
+
+;; робот исполняет автоматизированный этап — это НЕ IntentionalProcess
+(instance AutoInvoicing AutomatedProcess)
+(subProcess AutoInvoicing OrderFulfillment)
+(agent AutoInvoicing InvoicingBot)
+(instance InvoicingBot AutomatedSystem)
+
+;; степень автоматизации контейнера — величина, а не класс
+(automationCoefficient OrderFulfillment (MeasureFn 60 Percent))
+```
+
+Практический итог для вашей модели: главный водораздел в SUMO — **намеренный / природный / автоматизированный**, и все три — сиблинги под `Process`. Автоматизированный процесс не «подвид» бизнес-процесса, а соседняя категория: он делится с бизнес-процессом рукотворность (не `NaturalProcess`), но расходится по агенту (`AutomatedSystem` вместо `CognitiveAgent`). Ваш коэффициент k встраивается в эту картину естественно — как измеримое свойство контейнера, вычисляемое по составу его подпроцессов, а не как основание для классификации самого контейнера.
+
+Если двигаться дальше, логичный следующий шаг — закрепить в вашем справочнике доменный класс `BusinessProcess` (под `OrganizationalProcess`) с обязательным атрибутом-величиной «коэффициент автоматизации» и парой правил вывода k из состава подпроцессов. Могу набросать эти аксиомы в SUO-KIF.
+
+
+

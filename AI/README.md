@@ -1,5 +1,6 @@
 ### theory
 - [Теоретические основы вайб-кодинга. Быстро, дешево, хорошо](https://habr.com/ru/articles/1116592/)
+- [Промпты с точки зрения математики](https://habr.com/ru/articles/1117688/)
 ### AI
 - https://aistudio.google.com/ ; https://chatgpt.com ;
 - https://www.you.com

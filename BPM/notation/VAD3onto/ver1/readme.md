@@ -1,5 +1,6 @@
 <img width="530" height="63" alt="image" src="https://github.com/user-attachments/assets/5b3d1fb8-5607-4260-a9bf-2901f4145d65" />## VAD ontology
 Онтология VAD, VADO version 0.1  
+Методология формализации \ семантизации \ онтологизации BPM (business process mgmt), т.е. BPM - как "настоящая база знаний".    
 ### 1 intro
 Value-added chain diagram «Цепочка добавленного качества» («цепочка создания ценности / стоимости») - Нотация для описания (представления) верхнеуровневых процессов.  
 term:
@@ -55,13 +56,24 @@ B SUMO мы лишь указываем место Process \ Business Process в
 
 #### 4.2 Aris
 В ARIS_Method_Reference.pdf (разных изданий) на тысячах страниц приведены таблицы с классами и предикатами.  
+online version (#VAD): https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/494393/en/1 
 В части VAD они содержат около 70 утверждений. В VADO v0.1 используется схожая, но более строгая и обобщенная конструкция.  
-Например, 
+Ниже показаны примеры.  
+Важно в ARIS: Process = Function ( = операция, действие и т.п.), что есть "правильно" (как и в IDEF и других исходно академических учений о BPM). 
 ##### 4.2.1  
-
 |Source object type	| Relationship type (active)	| Relationship type (passive)	| Target object type |
 |---|---|---|---|
 |Technical term (58) (OT_TECH_TRM)	| is input for	| has as input (49) (CT_IS_INP_FOR)	| Function (22) (OT_FUNC) |
+
+Технический термин вряд ли может "является входными данными" для Процесса \ Функции.
+
+##### 4.2.2  
+
+|Source object type	| Relationship type (active)	| Relationship type (passive)	| Target object type |
+|---|---|---|---|
+|Role (78) (OT_PERS_TYPE)	| carries out	| is carried out by (218) (CT_EXEC_2)	| Function (22) (OT_FUNC) |
+| Organizational unit (43) (OT_ORG_UNIT)	| carries out	| is carried out by (65) (CT_EXEC_1)	| Function (22) (OT_FUNC) |
+
 
 
 

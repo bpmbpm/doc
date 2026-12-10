@@ -1,8 +1,8 @@
 В развитие process_upper1.md
 ## 1
-В анализе есть ряд ошибок: https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/term/process_upper1.md включая NonintentionalProcess
+В анализе есть ряд ошибок: https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/term/process_upper1.md включая несуществующий NonintentionalProcess
 
-Сделай более точный итоговый вариант анализа process_upper1.md, отдельно покажи новые онтологии (не включенные в обзор process_upper1.md) с близким термином "business process", "process", "automated process" (все они как "рукотворный процесс") как взаимоисключение к natural process (природному процессу)   
+Сделай более точный вариант анализа process_upper1.md, отдельно покажи новые онтологии (не включенные в обзор process_upper1.md) с близким термином "business process", "process", "automated process" (все они как "рукотворный процесс") как взаимоисключение к natural process (природному процессу)   
 Используй также:
 - https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/term/process_sumo.md
 - https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/term/IDEF_ARIS.md

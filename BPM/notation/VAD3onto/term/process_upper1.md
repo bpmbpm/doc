@@ -854,6 +854,8 @@ IntentionalProcess vs NaturalProcess.  Разве не более понятн�
 Ваша формулировка — «процесс, происходящий независимо от намерений людей и животных» — **семантически верна как объяснение**, но формально чуть шире SUMO. SUMO говорит не «независимо от намерений людей и животных», а «спонтанно в природе». Практически это означает отсутствие необходимой агентной цели/намерения.
 
 ## Правильное дерево SUMO
+### error Nonintentional
+https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/term/Intentional_vs_Nonintentional.md нет такого Nonintentional
 
 ```text
 SUMO

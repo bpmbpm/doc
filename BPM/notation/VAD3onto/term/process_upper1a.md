@@ -9,4 +9,8 @@
 Задача прежняя - найти в Upper / Foundational & Domain / Application онтологиях термины близкие к процесс \ бизнес - процесс. Ранжировать по степени релевантности, а в анализе приводить весь набор "сестринских процессов" (т.е. показать родительский класс и его содержимое) и дочерних. 
 Все ссылки указывай в формате markdown, по возможности давай прямую ссылку на используемый термин (например, через #)
 
-IntentionalProcess vs NonintentionalProcess
+## IntentionalProcess vs NonintentionalProcess
+NonintentionalProcess - нет такого в
+- в основном https://github.com/ontologyportal/sumo/blob/master/Merge.kif
+- в https://github.com/ontologyportal/sumo/blob/master/engineering.kif
+

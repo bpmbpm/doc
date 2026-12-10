@@ -58,3 +58,8 @@ RDF — это каркас для представления знаний в в
 - [Руководство по семантическим базам данных](https://www.sostav.ru/blogs/286441/123300)
 - start
   - [RDF для начинающих: основы, принципы работы и применение](https://sky.pro/wiki/html/alt-teg-v-ssylke-html-korrektnost-ispolzovaniya/)
+  - [Графовые базы данных: на примере творчества Beatles](https://tproger.ru/articles/grafovye-bazy-dannyh)
+- gost
+  - ГОСТ Р 57323-2016/ISO/TS 15926-11:2015 https://docs.cntd.ru/document/1200142903/titles/7DQ0KC ; https://files.stroyinf.ru/Data2/1/4293749/4293749369.pdf
+  - https://patents.google.com/patent/RU2707708C2/ru
+  - 

@@ -58,3 +58,6 @@ NonintentionalProcess - нет такого в
  [```6```](https://link.springer.com/content/pdf/10.1007/978-3-540-24683-1_14.pdf?error=cookies_not_supported&code=daaefcc0-60dd-4d0f-a629-295ad7ac23cb)[```11```](https://www.researchgate.net/publication/220996913_Simple_life-events_ontology_in_SUMO-KIF)
 
 Таким образом, `IntentionalProcess` служит для формального моделирования ситуаций, где есть явная связь между действием, агентом и его целью.
+
+## link
+Основная папка по SUMO https://github.com/bpmbpm/doc/blob/main/LD2/ontology/upper/sumo/link1.md

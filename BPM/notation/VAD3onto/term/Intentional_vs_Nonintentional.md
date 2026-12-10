@@ -1,4 +1,5 @@
 ## SUMO: IntentionalProcess vs NonintentionalProcess
+https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/term/process_upper1.md#error-nonintentional  
 NonintentionalProcess - нет такого в
 - в основном https://github.com/ontologyportal/sumo/blob/master/Merge.kif
 - в https://github.com/ontologyportal/sumo/blob/master/engineering.kif

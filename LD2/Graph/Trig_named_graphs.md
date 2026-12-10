@@ -46,3 +46,15 @@ RDF — это каркас для представления знаний в в
 Единственный нюанс, где «это просто quad store» ломается: имя графа в RDF 1.1 формально — это не обязательно URI, это IRI или blank node. И пустые имена графов валидны, хотя на практике почти все их избегают.
 
 Так что да: если вы думаете о named graphs через призму TriG и quad store — вы думаете о них правильно.
+
+## link
+- https://migalkin.github.io/kgcourse2021/lectures/lecture3
+- [named_graphs wiki](https://translated.turbopages.org/proxy_u/en-ru.ru.a813a60b-6b1ab1fd-e4df7bcd-74722d776562/https/en.wikipedia.org/wiki/Named_graph)
+  - TriX — именованные графы в XML
+  - TriG — именованные графы в Turtle
+  - N-квады — именованные графы в N-триплетах
+- [Проектируем мульти-парадигменный язык программирования. Часть 3 — Обзор языков представления знаний](https://habr.com/ru/articles/526410)
+- [Графы знаний в моделировании телекоммуникационных систем](https://www.osp.ru/articles/2023/01/13057872)
+- [Руководство по семантическим базам данных](https://www.sostav.ru/blogs/286441/123300)
+- start
+  - [RDF для начинающих: основы, принципы работы и применение](https://sky.pro/wiki/html/alt-teg-v-ssylke-html-korrektnost-ispolzovaniya/)

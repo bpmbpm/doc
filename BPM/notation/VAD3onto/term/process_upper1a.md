@@ -644,7 +644,7 @@ DEMO — методология, онтологически близкая к UF
 
 ## 1.4
 Я исхожу, что текущий вариант онтологии https://github.com/ontologyportal/sumo/blob/master/Merge.kif  
-Он большой (19794 lines) и вряд ли я его смогу вложить тебе (но писк не дает результат на Nonintentional).  
+(поиск не дает результат на Nonintentional).  
 Видимо ранее существовал Nonintentional, но потом его удалили из онтологии и сейчас его НЕТ. Попробуй отследить эту модификацию и появление NaturalProcess.  
 Также непонятно почему - "и NaturalProcess, причём последний не является полным логическим дополнением к IntentionalProcess".   
 Сделай более точную взаимосвязь всех подклассов Process, в первую очередь NaturalProcess и IntentionalProcess. Дай оценку, насколько IntentionalProcess соответствует BusinessProcess.  

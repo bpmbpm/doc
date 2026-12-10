@@ -35,8 +35,14 @@ SUMO
 
 `IntentionalProcess` = “A Process that is deliberately set in motion by a CognitiveAgent.” - «процесс, который намеренно приведён в действие когнитивным агентом». Процесс намеренно запущен (исполняется) когнитивным агентом.  
 `CognitiveAgent` — когнитивный агент, то есть существо, способное к познанию. Обычно это (существо) человек и животное.   
-SUMO: IntentionalProcess в Sigma  — показывает disjoint (взаимоисключение) с NaturalProcess. https://sigma.ontologyportal.org/sigma/Browse.jsp?kb=SUMO&term=IntentionalProcess  
+SUMO: `IntentionalProcess` в Sigma  — показывает `disjoint` (взаимоисключение) с `NaturalProcess`. https://sigma.ontologyportal.org/sigma/Browse.jsp?kb=SUMO&term=IntentionalProcess  
 Вообще "сила онтологического подхода" - это строгая таксономия (иерархия) классов, включая взаимоисключение, а также семантический триплет, правила логического вывода (reasoning) и т.п., что не оставляет места для домыслов и "размытых" понятий, в т.ч. исключение омонимов (одинаковые по написанию, но разные по смыслу), явное перечисление всех синонимов и т.п.    
+
+Итого: Можно отталкиваться от версии из SUMO, что `BusinessProcess` = `IntentionalProcess`  
+Также можно искать в онтологиях (верхних и прикладных) термины типа AutomatedProcess (автоматизированный процесс) с дальнейшей логикой через коэффициент автоматизации (К):
+- 0<К<1 = автоматизированный процесс
+- К=0 = ручной процесс
+- К=1 = полностью автоматический процесс (в EPC - это "system function", функция со значком "sys")
 
 ## 1
 Рассмотри известные upper онтологии и прикладные (прикладные - наиболее релевантные к BPM - business process mgmt), где есть близкий термин "business process".  
@@ -513,7 +519,7 @@ BusinessProcess ⊓ NaturalProcess ⊑ ⊥
 - Не используйте BPM-обзорные статьи как онтологии: они полезны для определений, но не дают классов, аксиом и иерархий.
 
 ## 3
-В части SUMO: Process (Процесс) содержит подветки: IntentionalProcess и NaturalProcess (их нужно показать в одном дереве). Кроме того, у тебя непонятно определение: IntentionalProcess — интенциональный процесс (нет такого термина в русском языке): процесс, который намеренно приведён в действие когнитивным агентом. По ссылке: https://www.ontologyportal.org/SUMOhistory/SUMO1.46.txt нечего не отображает. Приводи дополнительные ссылки.   
+В части SUMO: Process (Процесс) содержит подветки: IntentionalProcess и NaturalProcess (их нужно показать в одном дереве). Кроме того, у тебя непонятно определение: IntentionalProcess — интенциональный процесс (нет такого термина в русском языке): процесс, который намеренно приведён в действие когнитивным агентом. По ссылке: https://www.ontologyportal.org/SUMOhistory/SUMO1.46.txt нечего не отображает.
 
 Вы правы по всем трём пунктам. В SUMO `NaturalProcess` и `IntentionalProcess` — **сестринские подклассы `Process`**, причём между ними есть явная аксиома `disjoint`; «интенциональный процесс» — неудачный русский эквивалент, корректнее **«целенаправленный процесс»** или **«процесс, совершаемый намеренно»**. Кроме того, в SUMO есть `AutomatedProcess`, а `BusinessProcess` в базовом словаре SUMO не обнаружен. [sigma.ontologyportal](https://sigma.ontologyportal.org/sigma/Browse.jsp?kb=SUMO&term=IntentionalProcess)
 

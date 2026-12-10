@@ -4,6 +4,9 @@ NonintentionalProcess - нет такого в
 - в основном https://github.com/ontologyportal/sumo/blob/master/Merge.kif
 - в https://github.com/ontologyportal/sumo/blob/master/engineering.kif
 
+Если более точно: https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/term/process_upper1a.md#14
+NonintentionalProcess заменили на NaturalProcess, но ИИ обучался на разных, включая старые, спецификациях SUMO \ Merge.kif и поэтому у в его (голове) ответах "каша". 
+
 ### NonintentionalProcess
 В SUMO есть класс NonintentionalProcess?
 

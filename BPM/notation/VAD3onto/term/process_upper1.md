@@ -855,7 +855,7 @@ IntentionalProcess vs NaturalProcess.  Разве не более понятн�
 
 ## Правильное дерево SUMO
 ### error Nonintentional
-https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/term/Intentional_vs_Nonintentional.md нет такого Nonintentional
+https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/term/Intentional_vs_Nonintentional.md нет уже такого Nonintentional (вместо него NaturalProcess, но AI об этом еще не знает)
 
 ```text
 SUMO

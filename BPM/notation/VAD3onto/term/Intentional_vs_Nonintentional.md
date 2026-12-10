@@ -4,10 +4,10 @@ NonintentionalProcess - нет такого в
 - в основном https://github.com/ontologyportal/sumo/blob/master/Merge.kif
 - в https://github.com/ontologyportal/sumo/blob/master/engineering.kif
 
-Если более точно: https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/term/process_upper1a.md#14
-NonintentionalProcess заменили на NaturalProcess, но ИИ обучался на разных, включая старые, спецификациях SUMO \ Merge.kif и поэтому у в его (голове) ответах "каша". Вместо NonintentionalProcess ввели NaturalProcess, но AI об этом еще не знает, точнее вообще всё "Non" поубивали и переделали на "позитив" согласно принципу: 
-«не выступать против, а выступать только за» (позитивная повестка / конструктивный нейтралитет), например, приписывают Матери Терезе: «Я никогда не пойду на митинг против войны, но если вы устроите митинг за мир, позовите меня». Хотя в данном случае природный vs артефактный - это правильный выбор (заменить NonintentionalProcess на NaturalProcess). 
-Более полное исследование: https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/term/process_upper1a.md#13-intentional_vs_nonintentionalmd
+Если более точно: https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/term/process_upper1a.md#14   
+NonintentionalProcess заменили на NaturalProcess, но ИИ обучался на разных, включая старые, спецификациях SUMO \ Merge.kif и поэтому у в его (голове) ответах "каша".   
+Вместо NonintentionalProcess ввели NaturalProcess, но AI об этом еще не знает, точнее вообще всё "Non" поубивали и переделали на "позитив" согласно принципу:  
+«не выступать против, а выступать только за» (позитивная повестка / конструктивный нейтралитет), например, приписывают Матери Терезе: «Я никогда не пойду на митинг против войны, но если вы устроите митинг за мир, позовите меня». Хотя в данном случае природный vs артефактный - это правильный выбор (заменить NonintentionalProcess на NaturalProcess), но это не всегда оправдано (иногда лучше отрицанием вводить ясность). Также см.: https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/term/process_upper1a.md#13-intentional_vs_nonintentionalmd
 
 ### NonintentionalProcess
 В SUMO есть класс NonintentionalProcess?

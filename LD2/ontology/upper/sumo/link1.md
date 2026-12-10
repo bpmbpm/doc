@@ -32,10 +32,17 @@ Suggested Upper Merged Ontology
 ## 2
 - Exploiting DOLCE, SUMO-OWL, and OpenCyc to boost the ontology matching process https://www.researchgate.net/publication/228930747_Exploiting_DOLCE_SUMO-OWL_and_OpenCyc_to_boost_the_ontology_matching_process
   - [pdf](https://www.researchgate.net/profile/Angela-Locoro/publication/228930747_Exploiting_DOLCE_SUMO-OWL_and_OpenCyc_to_boost_the_ontology_matching_process/links/547357da0cf2d67fc036b1d2/Exploiting-DOLCE-SUMO-OWL-and-OpenCyc-to-boost-the-ontology-matching-process.pdf?_tp=eyJjb250ZXh0Ijp7ImZpcnN0UGFnZSI6InB1YmxpY2F0aW9uIiwicGFnZSI6InB1YmxpY2F0aW9uIn19)
-- 
+
+## 3
+- https://www.academia.edu/26247150/Formalizing_Knowledge_by_Ontologies_OWL_and_KIF
+- OWL-Full Metamodeling with SWCLOS http://www-kasm.nii.ac.jp/papers/takeda/07/koide07iswcp.pdf 
+
 ## all
 общие
 - Онтология по естественным наукам и технологиям ОЕНТ: структура, состав и современное состояние [rdl-journal.ru](https://rdl-journal.ru/article/download/288/314/314) wiki-ld
 - Лексические онтологии wordnet в технологиях semantic wеb https://www.interface.ru/home.asp?artId=36209
 - Лекция 2: Классификации онтологий https://new2.intuit.ru/studies/courses/1078/270/lecture/6847?page=2
   - Лекция 4: Онтологии верхнего уровня: отличительные черты https://new2.intuit.ru/studies/courses/1078/270/lecture/6851
+- ЛУКАШЕВИЧ Наталья Валентиновна https://ryk-kypc2.narod.ru/ontotez.pdf !
+- https://textarchive.ru/c-2442631.html
+- ГОСТ 60.0.0.8 https://files.stroyinf.ru/Data/811/81141.pdf

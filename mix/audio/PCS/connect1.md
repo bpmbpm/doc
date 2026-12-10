@@ -1,6 +1,6 @@
 ## 1
 Есть: 
-- "5 PCS 5050 30W 100mW green laser DMX512" светомузыка RGBW прожектор с Моторизированная световая "голова" (пятиглавая). Инструкция https://github.com/bpmbpm/doc/blob/main/mix/audio/PCS/doc/PCSen.pdf
+- "5 PCS 5050 30W 100mW green laser DMX512" светомузыка RGBW прожектор с Моторизированная световая "голова" (пятиглавая, т.е. включает в одном устройстве пять "головы"-прожектора). Инструкция https://github.com/bpmbpm/doc/blob/main/mix/audio/PCS/doc/PCSen.pdf
 - USB DMX512 HK-WDMX03C Windows XP, Vista и Windows 7 (32-bit) https://vk.ru/wall-48390800_311605
 - Freestyler (в комплекте с USB DMX512 HK-WDMX03C)
 

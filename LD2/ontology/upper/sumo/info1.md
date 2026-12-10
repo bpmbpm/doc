@@ -1,3 +1,6 @@
+
+Основной файл KIF в SUMO (Suggested Upper Merged Ontology) — это Merge.kif https://github.com/ontologyportal/sumo/tree/master
+
 ## 1
 **SUMO (Suggested Upper Merged Ontology)** — это онтология верхнего уровня, созданная для формального описания базовых концептов и отношений, общих для всех предметных областей. Её разработали в рамках проекта IEEE Standard Upper Ontology (SUO) и корпорации Teknowledge. [```1```](https://www.dfki.de/fileadmin/user_upload/import/2596_resubmission-JWS-D-06-00012-1.pdf)[```6```](https://cyberleninka.ru/article/n/ontologicheskiy-podhod-k-razrabotke-adaptivnoy-modeli-kompetentsiy-i-professionalnoy-podgotovki-v-sfere-informatsionnyh-tehnologiy)[```5```](https://docs.cntd.ru/document/1303064826/titles/7E40KG)[```2```](https://new2.intuit.ru/studies/courses/1078/270/lecture/6851?page=2)
 

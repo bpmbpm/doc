@@ -1,6 +1,7 @@
 ## onto1
 НД html
-- 850П https://docs.cntd.ru/document/1312584307
+- 850П новое https://docs.cntd.ru/document/1320051903
+  - старое https://docs.cntd.ru/document/1312584307
 -  СТО БР БФБО-1.5-2023 https://www.garant.ru/products/ipo/prime/doc/406435883/
 -  18-МР https://www.kontur-extern.ru/info/normativ/document/1/465826-metodicheskie-rekomendatsii-banka-rossii-po-opisaniyu-naimenovaniy-obektov-informatsionnoy
 ## 1

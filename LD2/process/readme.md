@@ -7,4 +7,4 @@
 -  https://en.wikipedia.org/wiki/Process_ontology
 
 ## also
-- https://github.com/bpmbpm/doc/tree/main/LD2/BPM
+- https://github.com/bpmbpm/doc/tree/main/LD2/BPM ; https://github.com/bpmbpm/doc/tree/main/BPM/notation/VAD3onto

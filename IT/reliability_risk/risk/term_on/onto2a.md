@@ -307,3 +307,37 @@ flowchart TD
     A4 -->|"П4-1: ошибка<br/>регистрации"| A1
 ```
 [mermaid.live](https://mermaid.live/edit#pako:eNqtVVFv21QY_StX31OL7ODrxHZsVZOqtaA-0EkQ8UAumkLjtZXaZDKJGHSV0gTo0B4KaGgIia0DhHh0Q6Ja7Zz9hXP_EbrXjZ1MFmMSD3m4ut855_P5zndzRDvddkgB3TvofrGz14p6rLEhItFRP8YYW-crgjjDX3KIWA6RIpZna59F795icoAYF5ipG0GrOcJuCrIZ_kCCK3lSYXguB5higp_xDL9q7ArOcaVOAcMPeMLwAs9wbug7OcJYl8_wEteYIkWCKcP3mCjEqqBPc6lqU1BVXaWIcY0El-VqZdhaU1CNLZZp4N9I5Ikcqo-T3yKRZ7myLsJ4seMlQqcpyGH4BTOkcvgWxEssblOQq9q6VDbI73IDMtO1rSn-xE84x28Z_Xbjvbt3Pty6u7HZ2LzdWGLzmoI8hh8xkydKHTFSzDDOjK1o_By-tf3x5keNrffXG1t3thdJ6k1B9TeQrOACU2V_sty4PFvqx28K8hmeIsaVHMjHcpgN903D4lZTELcYfpenmMohwzgzZMWqWb7l2fPqAsFM89ZDQXjOTTtglmE5bE3Z94StMcvg1g3ccN7BCzwt7tRpVdBDtm4Xkc7JbLMasPKIZvl4hRmu5Ui1qVzKh6wZq0Vyc8aqyYMbAxjSOU2CiSJQ_sivkejEDLTpMVLNxUu5asGimf-BplYsRE5TM53gtSDrWqfIel7raMmJ5pxmaphl4udyhCt9McNEB2csR_8i6gbaACZH80VRR6QMl4hZVZ5qrFuKrQclsJe6mymmCrz0uFTY_AVi827H5fFGgkTr1osVzXVd0yvTvVAZ-L90vWKZc13P9AP9_iqkrp_Mh1ok8RKx3sSBfJRNRdP5xVrndHVFp-sXlvK1aj-v9k1uBQyvFLVWjuUpYpUBJZ_Kx_KbLKBW6aRU2mfyERJc4ApxZk_JA3nz-ZwM2o322xT0on5o0GEYHbbUkY4UuaDeXngYCgqYoChs9x-YO92DbiRIdI7JoPutzifd7uEcHXX7u3sU3GsdfB4a1L_fbvXCjf3WbtQqSsJOO4xud_udHgUu1xQUHNEDCmzHrbh13_Md7tq-y32DvqTArFYrFq_5Dueewz3u-ccGfaVFecWyLe55llu1HbvqGhS293vd6IPsT1f_9x7_A-Yzkok)
+
+## v2
+```mermaid
+flowchart TD
+
+    A1("1 Штатная<br/> работа")
+    A2["2 Фикс. ПредИОН<br/>(РкОН: БД СОР,<br/>уведомление в АдОН)"]
+    A3["3 Анализ ПредИОН<br/>(АдОН)"]
+    A4["4 ИОН<br/>(регистрация АдОН<br/>в БД СОР)"]
+    A5["5 КонтИОН<br/>(регистрация АдОН)"]
+    A6["6 Извещение <br/> ФинЦЕРТ<br/>(NTF_ORI_DETECT)"]
+    A7["7 Восстановлен.<br/>NTF_ORI_INVESTIGATION"]
+    A8["8 Восстановлен.<br/>(без извещения)"]
+    A9["9 Закрытие ИОН<br/>(АдОН)"]
+    A10["10 Учет в <br/>(0409072)"]
+
+    A1 -->|"П1-2: 0,05 < ФД < 0,10<br/>(0,5*СЗ < ФД < СЗ)"| A2
+    A2 -->|"П2-3: Уведомление<br/>получено АдОН"| A3
+    A3 -->|"П3-1: ИОН не<br/>идентифицирован"| A1
+    A3 -->|"П3-4: ИОН<br/>идентифицирован"| A4
+    A4 -->|"П4-5: КонтИОН <br/> увед. от РкОН"| A5
+    A5 -->|"П5-4: Доведено<br/>Руководству"| A4
+    A4 -->|"П4-6: Не устранен за 3ч"| A6
+    A4 -->|"П4-8: Устранен менее 3ч<br/>увед. РкОН о<br/>восстановлении"| A8
+    A6 -->|"П6-7: Устранен более 3ч<br/>увед. РкОН о<br/>восстановлении"| A7
+    A7 -->|"П7-9: Расследование<br/>отправлено"| A9
+    A8 -->|"П8-9: На закрытие ИОН"| A9
+    A9 -->|"П9-10: Отчетность"| A10
+    A4 -->|"П4-1: ошибка<br/>регистрации"| A1
+```
+
+[mermaid.live](https://mermaid.live/edit#pako:eNqtVd9r21YY_Vcu9ykZkqsr64clQiE02cjDUthMH6ZbiherSSCxi2azbmkgsUe7sUHWktExSJquY-xR8WwinFr9F879j8a9iqQ4iHWFPejhcr9zvqPznU_aoxvddkh9-nCn-_XGVivqkeYKj3hHPoQQsswWOGUEf4kBYjHADLE4WvoyunWbiAPEOEcqbzhdLBBmwKlJ8AcSTMVhjeCVOMAEY_yKU5wo7ALOMJUnn-A5jgle4xRnmroTQ4xUeYq3uMQEMySYEIwIfsZYghY5vV90qwec1uXVDDEukeCiumEV1go4tcj1MgX8G4k4FAP5fuIpEnFUdFZFUkkpeo7QDji1CX5DipkYfADxHIsTcOpIWRfSCfFD4UHmu3J2hj_xC87we0a_3vz4wd3P1h6srDZX7zTn2NyAU5fgBVJxKLsjxgwpRpm3NYXP4Wvr91Y_b659stxcu7t-naQRcNp4D8kCzjGR9ifzwsXRnB4v4NQjeIkYU3EgfhSDbL7vGxYzAk6ZQfBGPMNEDGQisnLDMjzDNfPqEkF0_fYTTvGK6aZPDM2wyZK075gsEUNjxhVcsz_Ca7ws7-RpkdMnZNksU12QmXrdJ3hTldIsH--Q4lIMpUzpUjFkxVgvk1sw1nXmXxlAMMtpEowlgfRHfIdEJeZAmR5jprhYJZflXzfzP9BY5UIUNJZu-zeCfBW_fD9rRK4-yTdZMdnlJhRMthJ0rDpOMi1IM2lnYoipukgxVrEaieG_SHJ8ghNMiBjmayTdwozgAjGpi2cK61RiG3JmN2FvlZoJJhI89_WpFS9GcrWj6vAjQaL6NsoFLvo6ulvV91wm5P_q65arXvR1dc-XTLFEqvpxPvIyp_LL_U7JyilTReiVa18QNhThCWLldcXm3kB6BdLTmeETnIpBtreyjfLjpyzDRuW45EKk4nskOMcUceZRxTf0ygNGNboZbbep34v6oUZ3w2i3JY90T5Jz2tsKd0NOfcJpFLb7j_WN7k434pR39qlGH7U6X3S7uzk66vY3t6j_sLXzVajR_qN2qxeubLc2o1ZZEnbaYXSn2-_0qO8wRUH9PfqY-o5bM5hhmYbneJbteXWNfkN93fZYjbkOq1uGZxvMtfc1-q1qymouM51Go84Mw7Q85pgaDdvbvW70afZzVv_o_X8A7cun5A)
+
+    

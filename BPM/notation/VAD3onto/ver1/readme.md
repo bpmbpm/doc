@@ -206,13 +206,15 @@ Input \ Output, Resource (M&I, Role, Tool)
 - Библия BPM от "апостола BPM" профессора Шеер: https://github.com/bpmbpm/doc/tree/main/BPM/ARIS/SCHEER/BASE
 - https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/aiVAD/pic/readme.md обзор предикатов в ARIS, https://sveden.ncfu.ru/sveden/files/rif/40_Metod_Arhitek_predpriyatiya_38.03.05_2022.pdf
 - ai version (VAD ontology) https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/aiVAD/ver1c.md
+- VADO v0.1 vs ARIS VAD 
+  - https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/ai_resume1.md
 
 ### 7.2 Semantic BPM
 Апробация подхода (частично): 
 - rdf-grapher https://github.com/bpmbpm/rdf-grapher/tree/main/ver9d/ontology
 - Semantic BPM (github)
   - https://github.com/bpmbpm/SemanticBPM/wiki/Task
-  - Semantic BPM Repo MetaModel (https://github.com/bpmbpm/SemanticBPM/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C-%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BE%D0%B2#repo-metamodel-trig)
+  - Semantic BPM [Repo MetaModel](https://github.com/bpmbpm/SemanticBPM/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C-%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BE%D0%B2#repo-metamodel-trig)
 - Semantic BPM (habr)
   - [Semantic BPM. Семантика и синтаксис бизнес-процессов](https://habr.com/ru/articles/795883/)
   - [Semantic BPM. Онтологическое моделирование верхнеуровневых процессов. VAD](https://habr.com/ru/articles/828266/)

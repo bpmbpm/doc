@@ -207,7 +207,7 @@ Input \ Output, Resource (M&I, Role, Tool)
 - ai version (VAD ontology) https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/aiVAD/ver1c.md
 
 ### 7.2 Semantic BPM
-Апробация подхода: 
+Апробация подхода (частично): 
 - rdf-grapher https://github.com/bpmbpm/rdf-grapher/tree/main/ver9d/ontology
 - Semantic BPM (github)
   - https://github.com/bpmbpm/SemanticBPM/wiki/Task

@@ -475,4 +475,159 @@ Mechanism ──────► └──────────────┘
 
 Предыдущий ответ — это **TBox-онтология IDEF0-метамодели** с реификацией ICOM-связей. Для практической работы её стоит дополнить SHACL-правилами: например, требовать у `Activity` хотя бы один `OutputRole`, запрещать одновременно `InputRole` и `OutputRole` для одной пары «активность–стрелка» без явной реификации, проверять уникальность `activityNodeNumber` в пределах диаграммы и т.п.
 
+## 2
+## 1. Что такое реификация ICOM-связей — простыми словами
+
+**Реификация** (от лат. *res* — вещь, *facere* — делать) — это превращение **связи** (которая в RDF/OWL обычно является просто ребром между двумя объектами) в **полноценный объект/класс**, к которому можно привязать собственные свойства.
+
+### Проблема без реификации
+
+В IDEF0 стрелка — не «собственность» одной функции. Одна и та же стрелка «Заказ клиента» может быть:
+
+- **Output** функции `A1 «Принять заказ»`;
+- **Input** функции `A2 «Оформить заказ»`;
+- **Control** функции `A3 «Проверить заказ»`.
+
+Если пытаться выразить это прямыми свойствами `hasOutput(A1, Order)`, `hasInput(A2, Order)`, `hasControl(A3, Order)`, то роль стрелки «размазывается» по разным свойствам. При этом:
+
+- нельзя повесить на связь «эта стрелка на этой диаграмме туннельная / граничная»;
+- нельзя задать ICOM-код, специфичный для пары «активность–стрелка»;
+- нельзя одним свойством спросить «в каких ролях стрелка `Order` участвует?»;
+- если у одной стрелки на разных диаграммах разные роли, приходится дублировать индивид стрелки, ломая его идентичность.
+
+### Решение: сделать связь объектом
+
+Вводим класс `ICOMConnection`. Его индивид = **факт «стрелка X играет роль R у активности Y»**. Стрелка `Order` остаётся **одним** индивидом, а связей с ней может быть много:
+
+```text
+Order (Arrow) ◄──conn1── A1 (Activity)   [conn1.role = OutputRole]
+Order (Arrow) ◄──conn2── A2 (Activity)   [conn2.role = InputRole]
+Order (Arrow) ◄──conn3── A3 (Activity)   [conn3.role = ControlRole]
+```
+
+Теперь у `conn1`, `conn2`, `conn3` могут быть свои свойства: `icomCode`, `arrowLabel` (метка именно в этой роли), признак туннельности и т.п. И один запрос `?conn connectionRole OutputRole; connectionArrow Order` находит все места, где `Order` — выход.
+
+**Короткая формула:** реификация ICOM-связи = «роль стрелки принадлежит не стрелке и не активности, а паре (активность, стрелка) — поэтому пара становится объектом `ICOMConnection`».
+
+### Иллюстрация реификации
+
+```mermaid
+graph LR
+    A1[Activity A1] -->|hasICOMConnection| C1[ICOMConnection conn1]
+    A2[Activity A2] -->|hasICOMConnection| C2[ICOMConnection conn2]
+    A3[Activity A3] -->|hasICOMConnection| C3[ICOMConnection conn3]
+
+    C1 -->|connectionArrow| O((Arrow Order))
+    C1 -->|connectionRole| R1[OutputRole]
+
+    C2 -->|connectionArrow| O
+    C2 -->|connectionRole| R2[InputRole]
+
+    C3 -->|connectionArrow| O
+    C3 -->|connectionRole| R3[ControlRole]
+```
+
+Стрелка `Order` — **один** индивид. Роли — **три** разных `ICOMConnection`, каждая со своей ролью и своими метаданными.
+
+---
+
+## 2. Основной элемент IDEF0 — функция (Activity / блок)
+
+### Схема функционального блока IDEF0
+
+```text
+                      Control (C)
+                          │
+                          ▼
+      Input (I) ────► ┌───────────┐ ────► Output (O)
+                      │           │
+                      │    A1     │
+                      │ Функция   │
+                      │ (Activity)│
+                      └───────────┘
+                          ▲
+                          │
+                     Mechanism (M)
+```
+
+Правила IDEF0, которые видны на схеме:
+
+- стрелки входят/выходят **по сторонам** блока: I — слева, C — сверху, O — справа, M — снизу;
+- у блока есть **номер узла** (`A1`, `A2`, …) и **имя функции**;
+- блок может **декомпозироваться** в дочернюю диаграмму;
+- стрелки могут быть **граничными**, **туннельными**, **вызовными**.
+
+### Предикаты, относящиеся к Activity
+
+| Предикат | Направление | Смысл | Тип |
+|---|---|---|---|
+| `hasICOMConnection` | Activity → ICOMConnection | У активности есть ICOM-связи | Object |
+| `hasInput` | Activity → Arrow | Сокращённо: активность имеет вход | Object |
+| `inputOf` | Arrow → Activity | Обратное: стрелка — вход активности | Object |
+| `hasControl` | Activity → Arrow | Активность имеет управление | Object |
+| `controlOf` | Arrow → Activity | Обратное | Object |
+| `hasOutput` | Activity → Arrow | Активность имеет выход | Object |
+| `outputOf` | Arrow → Activity | Обратное | Object |
+| `hasMechanism` | Activity → Arrow | Активность имеет механизм | Object |
+| `mechanismOf` | Arrow → Activity | Обратное | Object |
+| `hasDecomposition` | Activity → Diagram | Активность декомпозируется в диаграмму | Object |
+| `decomposesActivity` | Diagram → Activity | Обратное | Object |
+| `hasParentActivity` | Activity → Activity | Родительская активность | Object |
+| `hasChildActivity` | Activity → Activity | Дочерняя активность | Object |
+| `activityNodeNumber` | Activity → xsd:string | Номер узла (`A1`, `A2`, …) | Datatype |
+
+Плюс свойства, унаследованные от `Node` (потому что `Activity ⊑ Node`):
+
+| Предикат | Направление | Смысл | Тип |
+|---|---|---|---|
+| `arrowSource` | Arrow → Node | Активность может быть началом стрелки | Object |
+| `arrowTarget` | Arrow → Node | Активность может быть концом стрелки | Object |
+
+И входящие свойства от диаграммы/модели:
+
+| Предикат | Направление | Смысл | Тип |
+|---|---|---|---|
+| `hasActivity` | Diagram → Activity | Диаграмма содержит активность | Object |
+| `hasDiagram` | Model → Diagram | (косвенно) модель содержит диаграмму с активностью | Object |
+
+### Таблица «сторона блока → роль → предикат»
+
+| Сторона блока | Роль ICOM | Прямой предикат | Обратный предикат | Класс роли |
+|---|---|---|---|---|
+| Слева | Input | `hasInput` | `inputOf` | `InputRole` |
+| Сверху | Control | `hasControl` | `controlOf` | `ControlRole` |
+| Справа | Output | `hasOutput` | `outputOf` | `OutputRole` |
+| Снизу | Mechanism | `hasMechanism` | `mechanismOf` | `MechanismRole` |
+
+### Пример индивида Activity в Turtle
+
+```turtle
+:A1 a :Activity ;
+    :activityNodeNumber "A1" ;
+    :hasDecomposition :D_A1 ;
+    :hasICOMConnection :conn_order_out, :conn_client_in, :conn_rule_ctrl, :conn_operator_mech .
+
+:conn_order_out a :ICOMConnection ;
+    :connectionArrow :arrow_order ;
+    :connectionRole :OutputRole ;
+    :icomCode "O1" .
+
+:conn_client_in a :ICOMConnection ;
+    :connectionArrow :arrow_client ;
+    :connectionRole :InputRole ;
+    :icomCode "I1" .
+
+:conn_rule_ctrl a :ICOMConnection ;
+    :connectionArrow :arrow_rule ;
+    :connectionRole :ControlRole ;
+    :icomCode "C1" .
+
+:conn_operator_mech a :ICOMConnection ;
+    :connectionArrow :arrow_operator ;
+    :connectionRole :MechanismRole ;
+    :icomCode "M1" .
+```
+
+Здесь у `A1` четыре ICOM-связи; каждая — отдельный индивид `ICOMConnection` со своей стрелкой, ролью и ICOM-кодом. Это и есть практическое применение реификации: роль и метаданные стрелки хранятся на связи, а не на стрелке или активности.
+
 

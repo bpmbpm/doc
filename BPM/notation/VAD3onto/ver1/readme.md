@@ -195,7 +195,16 @@ Input \ Output, Resource (M&I, Role, Tool)
 (instance-of ?OBJECT ?OBJECTTYPE) - OBJECT есть экземпляр класса OBJECTTYPE см. https://ryk-kypc2.narod.ru/ontotez.pdf 
   
 ## 7 links
-- [Semantic BPM. Семантика и синтаксис бизнес-процессов](https://habr.com/ru/articles/795883/)
-- [Semantic BPM. Онтологическое моделирование верхнеуровневых процессов. VAD](https://habr.com/ru/articles/828266/)
-- [ВРМ. Смарт-инструменты «Таблица -> Схема» для формализации бизнес-процессов. Рестайлинг ARIS SmartDesign](https://habr.com/ru/articles/810851/)
-
+### VAD
+- ARIS VAD online https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/494393/en/1
+- https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/aiVAD/pic/readme.md
+- Semantic BPM
+  - [Semantic BPM. Семантика и синтаксис бизнес-процессов](https://habr.com/ru/articles/795883/)
+  - [Semantic BPM. Онтологическое моделирование верхнеуровневых процессов. VAD](https://habr.com/ru/articles/828266/)
+  - [ВРМ. Смарт-инструменты «Таблица -> Схема» для формализации бизнес-процессов. Рестайлинг ARIS SmartDesign](https://habr.com/ru/articles/810851/)
+  - https://github.com/bpmbpm/rdf-grapher/tree/main/ver9d/ontology
+- ai version (VAD ontology) https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/aiVAD/ver1b.md 
+### IDEF0
+- ai version (IDEF0 ontology) https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/IDEF0/ai_ver1a.md
+### also
+- https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/discussion/MaxGate.jpg

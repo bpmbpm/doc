@@ -1,6 +1,6 @@
 ## link
 - https://inria.hal.science/hal-02419195/document
-
+- http://www.semanticweb.org/DILECO/DILECO_ не открывает
 ## 1
 **DILECO OWL** — это онтология (формальная модель предметной области), разработанная в рамках проекта DILECO. Её цель — обеспечить семантическую интероперабельность (взаимозаменяемость данных) в экосистеме инструментов PLM (Product Lifecycle Management) для наземного функционального тестирования самолётов с учётом критериев экодизайна. [```1```](https://inria.hal.science/hal-02419195/document)[```14```](https://www.researchgate.net/publication/335371553_Semantic_Model-Driven_PLM_Data_Interoperability_An_Application_for_Aircraft_Ground_Functional_Testing_with_Eco-Design_Criteria)
 

@@ -181,7 +181,11 @@ Input \ Output, Resource (M&I, Role, Tool)
 
 ### 5.4 own-vs-adopt
 Дочерний (собственный) подпроцесс vs сторонний (заимствованный) - это требование построения общего дерева процессов и ведения "строгой родословной". 
-Проблема показана в [ProcessMetaModel](https://github.com/bpmbpm/SemanticBPM/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C-%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BE%D0%B2#3-own-vs-adopt). Туже проблему решает ГОСТ: Схема деления изделия на составные части. 
+Проблема показана в [ProcessMetaModel](https://github.com/bpmbpm/SemanticBPM/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C-%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BE%D0%B2#3-own-vs-adopt). Ту же проблему решает ГОСТ: Схема деления изделия на составные части. 
+
+Фактически мы разделяем: 
+- SuperProcess vs externalSuperProcess: кто родитель процесса (он один, super-процесс - как родительский) и в состав каких externalSuperProcess (внешних процессов) входит конкретный процесс (currentProcess), кроме родительского super-процесса.
+- SubProcess vs externalSubProcess: какие дочерние подпроцессы (subProcess, их может быть несколько) имеет процесс и какие подпроцессы заимствует (указаны в схеме процесса), т.е. "не родные", чужие \ сторонние - externalSubProcess. Обычно дочерние подпроцессы указываются синей заливкой (Внешний процесс), а дочерние зеленой (классический VAD - элемент), см. [detail](https://github.com/bpmbpm/SemanticBPM/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C-%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BE%D0%B2#2-detail)     
 
 ## 6 Term
 ### object 

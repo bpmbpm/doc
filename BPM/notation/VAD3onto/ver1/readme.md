@@ -185,11 +185,11 @@ Input \ Output, Resource (M&I, Role, Tool)
 - pr-объект
 - pr-субъект (исполнитель процесса, actor, role) 
 #### logic triple
-В триплетах: 
+В триплетах (semantic triple): 
 - RDF: *субъект - предикат - объект*. В этом случае даем уточнение: RDF-объект 
 - предложение: *подлежащее - сказуемое - дополнение*
   - хотя бывают и *Субъект — Объект — Предикат (глагол-сказуемое)* см. [Синтаксис баскского языка](https://www.lexicons.ru/modern/b/basque/eusk-syntax.html)
-- SUO-KIF *предикат - субъект - объект* (LISP - функция, s-выражение: предикат (аргумент, результат))  
+- SUO-KIF (язык в SUMO) *предикат - субъект - объект* (LISP - функция, s-выражение: предикат (аргумент, результат))  
 (instance-of ?OBJECT ?OBJECTTYPE) - OBJECT есть экземпляр класса OBJECTTYPE см. https://ryk-kypc2.narod.ru/ontotez.pdf 
   
 

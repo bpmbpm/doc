@@ -178,7 +178,8 @@ Input \ Output, Resource (M&I, Role, Tool)
   - current, previous \ next, super \ sub, external(2)
 - ObjectType (ObjecT): класс объекты 
   - Input \ Output, Resource (M&I, Role, Tool)
-  
+
+Событие - отдельная сущность в составе процесса. 
 #### process
 В процессах - есть субъект = Исполнитель, остальное участники - это объекты (входы \ выходы, M&I-resource). Инструменты будем выделять в отдельную категорию.  
 Для уточнения будем обозначать pr = process:

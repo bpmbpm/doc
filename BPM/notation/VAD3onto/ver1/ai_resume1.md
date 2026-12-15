@@ -1,5 +1,8 @@
 ## 1
-Ниже — разбор вашего варианта онтологии `Process.VAD`, его сравнение с ARIS VAD, плюсы и минусы, а также перерисованная схема в Mermaid.
+https://chat.deepseek.com/a/chat/s/7b1243ad-6817-4eaa-b33e-57a117e911b6  
+Ниже — разбор варианта онтологии `Process.VAD` (Онтология VAD, VADO version 0.1), его сравнение с ARIS VAD, плюсы и минусы, а также перерисованная схема в Mermaid.
+
+https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md Онтология VAD, VADO version 0.1
 
 ---
 
@@ -136,7 +139,7 @@ flowchart TB
 - В узлах `PREV` и `NEXT` сохранены ваши названия `[Предыдущий, previousProcess]` и `[Следующий, nextProcess]`.
 
 ## 1.1
-посмотри https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md   
+посмотри текст к Онтология VAD, VADO version 0.1 https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md   
 Какие твои замечания снимаются?
 
 После ознакомления с `readme.md` **большая часть замечаний снимается** — в документе явно оговорены ограничения метамодели, кардинальности, семантика I/O и Resource, а также связь с ARIS и SUMO. Ниже — разбор по каждому замечанию.

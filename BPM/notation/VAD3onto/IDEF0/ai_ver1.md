@@ -659,7 +659,7 @@ graph LR
 2. https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=918901#1
 3. недоступна https://ieeexplore.ieee.org/document/4752250/similar#similar#1
 4. недоступна https://dl.acm.org/doi/10.1007/978-3-030-34146-6_16#1
-5. https://rd.springer.com/chapter/10.1007/978-3-030-30000-5_38#1 ; ris: https://rd.springer.com/chapter/10.1007/978-3-030-30000-5_38/figures/2
+5. DILECO https://rd.springer.com/chapter/10.1007/978-3-030-30000-5_38#1 ; ris: https://rd.springer.com/chapter/10.1007/978-3-030-30000-5_38/figures/2 ; 
 6. https://www.semanticscholar.org/paper/AN-ONTOLOGY-APPLIED-TO-THE-MANAGEMENT-OF-THE-AN-0-A-Masera/82b1a17523d34a8938889a549baa514a6cb912b8#1
 
 Дополнительно можно упомянуть **«Гибридная адаптивная технология проектирования бизнес-процессов»** (2007), где онтология объединяет функциональный подход (диаграммы IDEF0) и объектно-ориентированный (диаграммы классов UML) с использованием OWL.

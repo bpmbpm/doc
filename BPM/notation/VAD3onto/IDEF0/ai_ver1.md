@@ -648,12 +648,20 @@ graph LR
 
 | Статья | Что именно описывает | Ссылка |
 |---|---|---|
-| **Cisternino et al. (2008). Ontology-Based Knowledge Management Systems for the New Product Development Acceleration** | Методология IDEF0 используется как техника моделирования, онтология кодифицируется на OWL; описана архитектура KMS на основе этой онтологии. | IEEE Xplore / Infona |
-| **Jung et al. (2015). Using formal methods to scope performance challenges for Smart Manufacturing Systems** | Для IDEF0 разрабатывается онтология, облегчающая отображение между различными точками зрения моделей (SCOR и SIMA); OWL используется как язык представления знаний. | NIST |
-| **Ma et al. (2006). Research on OWL-based process model transformation for interoperability** | Строятся метамодельные онтологии нескольких языков моделирования на OWL; среди трансформируемых языков — IDEF3, UML activity diagrams и графический метод на основе IDEF0 и swimlane. | IEEE Xplore |
-| **Using Ontologies for Comparing Modeling Techniques: Experience Report (2019)** | Строится упрощённая онтология для IDEF0 с использованием UML class diagrams, затем устанавливается отображение между концептами двух онтологий; анализируется, насколько модель, построенная в одной технике, может быть представлена в другой. | ACM DL |
-| **Semantic Model-Driven PLM Data Interoperability (2019)** | Функциональная модель IDEF0 определяет Inputs, Outputs, Controls и Mechanisms (ICOM); каждый ICOM характеризует OWL-класс, наследующий имя ICOM в качестве метки. | Springer |
-| **An Ontology Applied to the Management of the Construction Process Representing an IDEF0 Metamodel (2007)** | Протокол, интегрирующий формализм SADT/IDEF0 в онтологическую модель Design Structure Matrix; результаты реализованы и протестированы в прототипной системе. | Semantic Scholar |
+| 1 **Cisternino et al. (2008). Ontology-Based Knowledge Management Systems for the New Product Development Acceleration** | Методология IDEF0 используется как техника моделирования, онтология кодифицируется на OWL; описана архитектура KMS на основе этой онтологии. | IEEE Xplore / Infona |
+| 2 **Jung et al. (2015). Using formal methods to scope performance challenges for Smart Manufacturing Systems** | Для IDEF0 разрабатывается онтология, облегчающая отображение между различными точками зрения моделей (SCOR и SIMA); OWL используется как язык представления знаний. | NIST |
+| 3 **Ma et al. (2006). Research on OWL-based process model transformation for interoperability** | Строятся метамодельные онтологии нескольких языков моделирования на OWL; среди трансформируемых языков — IDEF3, UML activity diagrams и графический метод на основе IDEF0 и swimlane. | IEEE Xplore |
+| 4 **Using Ontologies for Comparing Modeling Techniques: Experience Report (2019)** | Строится упрощённая онтология для IDEF0 с использованием UML class diagrams, затем устанавливается отображение между концептами двух онтологий; анализируется, насколько модель, построенная в одной технике, может быть представлена в другой. | ACM DL |
+| 5 **Semantic Model-Driven PLM Data Interoperability (2019)** | Функциональная модель IDEF0 определяет Inputs, Outputs, Controls и Mechanisms (ICOM); каждый ICOM характеризует OWL-класс, наследующий имя ICOM в качестве метки. | Springer |
+| 6 **An Ontology Applied to the Management of the Construction Process Representing an IDEF0 Metamodel (2007)** | Протокол, интегрирующий формализм SADT/IDEF0 в онтологическую модель Design Structure Matrix; результаты реализованы и протестированы в прототипной системе. | Semantic Scholar |
+
+1. недоступна https://xplorestaging.ieee.org/document/4725870#1
+2. https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=918901#1
+3. недоступна https://ieeexplore.ieee.org/document/4752250/similar#similar#1
+4. недоступна https://dl.acm.org/doi/10.1007/978-3-030-34146-6_16#1
+5. https://rd.springer.com/chapter/10.1007/978-3-030-30000-5_38#1
+6. https://www.semanticscholar.org/paper/AN-ONTOLOGY-APPLIED-TO-THE-MANAGEMENT-OF-THE-AN-0-A-Masera/82b1a17523d34a8938889a549baa514a6cb912b8#1
+
 
 Дополнительно можно упомянуть **«Гибридная адаптивная технология проектирования бизнес-процессов»** (2007), где онтология объединяет функциональный подход (диаграммы IDEF0) и объектно-ориентированный (диаграммы классов UML) с использованием OWL.
 

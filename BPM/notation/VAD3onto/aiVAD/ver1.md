@@ -160,4 +160,6 @@ classDiagram
 
 ## 1.1 link
 - обзор предикатов в ARIS https://sveden.ncfu.ru/sveden/files/rif/40_Metod_Arhitek_predpriyatiya_38.03.05_2022.pdf#5 стр. 29 Рис. 17. Описание типов связи на VAD диаграмме, см. pic
-- 
+- rdf-grapher/
+  - https://github.com/bpmbpm/rdf-grapher/pull/114#1
+  - https://github.com/bpmbpm/rdf-grapher/blob/main/ver9d/ontology/vad-basic-ontology_tech_Appendix_nav_v2.md

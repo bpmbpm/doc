@@ -226,6 +226,10 @@ rdfs:subClassOf [
 
 Эту онтологию можно расширить SHACL-правилами: например, требовать у `Activity` хотя бы один `OutputRole`, запрещать `InputRole` и `OutputRole` для одной и той же пары «активность–стрелка» без явной реификации и т.п.
 
+## term
+IBM Rational System Architect: ICOM (Input, Control, Output, Mechanism — «вход, контроль, выход, механизм») — это стандартный тип стрелок на диаграммах.  
+https://public.dhe.ibm.com/software/rationalsdp/documentation/product_doc/System_Architect/ReleaseNotes11311/WhatsNew.pdf
+
 ## 1.1
 
 ## 1. Общее описание

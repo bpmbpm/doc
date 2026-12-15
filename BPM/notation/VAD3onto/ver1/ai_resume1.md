@@ -33,9 +33,10 @@ https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md О�
 
 ## 2. Сравнение с ARIS VAD
 
-### 2.1. Соответствие сущностей
+### 2.1. VADO v0.1 vs ARIS VAD
+Соответствие сущностей / предикатов
 
-| Ваша сущность / предикат | ARIS VAD | Комментарий |
+| VADO v0.1 | ARIS VAD | Комментарий |
 |---|---|---|
 | `Process (ProcessT)` | `Function (OT_FUNC)` | В ARIS VAD центральный объект — функция, а не «процесс» (процесс как отдельный тип появляется в других нотациях/версиях ARIS) |
 | `Input (ObjectT)` | `Product/Service` / `Information Object` / `Class` | В ARIS вход выражается через `is input for` / `has as input` к `Class` или `Cluster/Data model`, либо через `Product/Service` |

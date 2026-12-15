@@ -228,6 +228,7 @@ Input \ Output, Resource (M&I, Role, Tool)
 ### 7.2 Semantic BPM
 Апробация подхода (частично): 
 - rdf-grapher https://github.com/bpmbpm/rdf-grapher/tree/main/ver9d/ontology
+  - https://github.com/bpmbpm/rdf-grapher/blob/main/ver4p/ontology.md
 - Semantic BPM (github)
   - https://github.com/bpmbpm/SemanticBPM/wiki/Task
   - Semantic BPM [Repo MetaModel](https://github.com/bpmbpm/SemanticBPM/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C-%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BE%D0%B2#repo-metamodel-trig)

@@ -197,13 +197,13 @@ Input \ Output, Resource (M&I, Role, Tool)
 ## 7 links
 ### VAD
 - ARIS VAD online https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/494393/en/1
-- https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/aiVAD/pic/readme.md
+- https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/aiVAD/pic/readme.md обзор предикатов в ARIS, https://sveden.ncfu.ru/sveden/files/rif/40_Metod_Arhitek_predpriyatiya_38.03.05_2022.pdf
 - Semantic BPM
   - [Semantic BPM. Семантика и синтаксис бизнес-процессов](https://habr.com/ru/articles/795883/)
   - [Semantic BPM. Онтологическое моделирование верхнеуровневых процессов. VAD](https://habr.com/ru/articles/828266/)
   - [ВРМ. Смарт-инструменты «Таблица -> Схема» для формализации бизнес-процессов. Рестайлинг ARIS SmartDesign](https://habr.com/ru/articles/810851/)
   - https://github.com/bpmbpm/rdf-grapher/tree/main/ver9d/ontology
-- ai version (VAD ontology) https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/aiVAD/ver1b.md 
+- ai version (VAD ontology) https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/aiVAD/ver1c.md 
 ### IDEF0
 - ai version (IDEF0 ontology) https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/IDEF0/ai_ver1a.md
 ### also

@@ -13,7 +13,8 @@ https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md О�
 - **`ProcessT`**: `current`, `previous`, `next`, `super`, `sub`, `externalSuper`, `externalSub` — иерархия и последовательность процессов.
 - **`ObjectT`**: `Input`, `Output`, `M&I-resource`, `Role`, `Tool` — объектные связи процесса.
 
-Предикаты сгруппированы в **5 групп** (`I/O`, `Resource`, `Hierarchy`, `Workflow`, `Adopt`) и образуют **11 семантических утверждений**:
+### 1.1. Terminological Box 
+Предикаты сгруппированы в **5 групп** (`I/O`, `Resource`, `Hierarchy`, `Workflow`, `Adopt`) и образуют **11 семантических утверждений** (11 TBox):
 
 1. `Input` — `являетсяВходом` / `имеетВход` → `Process`
 2. `Output` — `являетсяВыходом` / `имеетВыход` → `Process`

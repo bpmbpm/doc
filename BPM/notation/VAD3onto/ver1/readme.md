@@ -144,7 +144,7 @@ Input \ Output, Resource (M&I, Role, Tool)
 Остальные "входы условные": 
 2. M&I-resource. Условие: объект на входе в ходе процесса (в "процессе процесса") НЕ будет изменен, т.е. Функция изменения Input равна 0. M&I = material object \ information object (information ), т.е. это не "в чистом виде" материалы - которые обычно являются Основными входами (претерпевают зменения). 
 3. Время. Особый вид входа. У любого процесса всегда есть на входе (и на выходе) время, оно (время) изменяется. 
-4. События. Событийный вход \ выход. Любой процесс имеет входной событие и выходное. В VAD события не показаны, поэтому события - элемент онтологии процесса, но не его одной из проекций в VAD.
+4. События. Событийный вход \ выход. Любой процесс имеет входной событие и выходное. В VAD события не показаны, поэтому события - элемент онтологии процесса, но не его одной из проекций, т.е. "VAD - проекции \ нотации". События есть в EPC. 
 
 Примеры.  
 1. Примеры по основному входы были показаны выше: изменение состояния одного и того же предмета (трансформация материи или информации). Формализация состояний объекта - это также предмет онтологии, т.е. заготовка (материалы) - изделие (продукт). В ходе процесса входы могут уничтожаться (утилизироваться, переходить в финальные состояния), а выходы создаваться - т.е. объекты приобретают первичное состояние (создание объектов).
@@ -199,16 +199,25 @@ Input \ Output, Resource (M&I, Role, Tool)
 (instance-of ?OBJECT ?OBJECTTYPE) - OBJECT есть экземпляр класса OBJECTTYPE см. https://ryk-kypc2.narod.ru/ontotez.pdf 
   
 ## 7 links
-### VAD
+В основе Онтология VAD, VADO version 0.1 использован ARIS VAD 
+### VAD ontology
 - ARIS VAD online https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/494393/en/1
+- Библия BPM от "апостола BPM" профессора Шеер: https://github.com/bpmbpm/doc/tree/main/BPM/ARIS/SCHEER/BASE
 - https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/aiVAD/pic/readme.md обзор предикатов в ARIS, https://sveden.ncfu.ru/sveden/files/rif/40_Metod_Arhitek_predpriyatiya_38.03.05_2022.pdf
-- Semantic BPM
+- ai version (VAD ontology) https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/aiVAD/ver1c.md
+   
+Апробация подхода: 
+- rdf-grapher https://github.com/bpmbpm/rdf-grapher/tree/main/ver9d/ontology
+- Semantic BPM (github)
+  - https://github.com/bpmbpm/SemanticBPM/wiki/Task
+  - Semantic BPM Repo MetaModel (https://github.com/bpmbpm/SemanticBPM/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C-%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BE%D0%B2#repo-metamodel-trig)
+- Semantic BPM (habr)
   - [Semantic BPM. Семантика и синтаксис бизнес-процессов](https://habr.com/ru/articles/795883/)
   - [Semantic BPM. Онтологическое моделирование верхнеуровневых процессов. VAD](https://habr.com/ru/articles/828266/)
   - [ВРМ. Смарт-инструменты «Таблица -> Схема» для формализации бизнес-процессов. Рестайлинг ARIS SmartDesign](https://habr.com/ru/articles/810851/)
-  - https://github.com/bpmbpm/rdf-grapher/tree/main/ver9d/ontology
-- ai version (VAD ontology) https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/aiVAD/ver1c.md 
-### IDEF0
+
+### IDEF0 ontology
+IDEF0 схож с VAD 
 - ai version (IDEF0 ontology) https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/IDEF0/ai_ver1a.md
 ### also
-- https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/discussion/MaxGate.jpg
+- Версия MaxGate https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/discussion/MaxGate.jpg 

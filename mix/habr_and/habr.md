@@ -26,3 +26,5 @@ https://habr.com/ru/companies/ruvds/articles/530272 ; https://www.pvsm.ru/kak-pi
 - https://habr.com/ru/specials/650393/ Почему программисты пишут статьи? Разбираем мотивы в исследовании Хабра
 - https://habr.com/ru/companies/habr/articles/649293/
 - https://habr.com/ru/articles/1085896/ Зачем мы вообще пишем на Хабре?
+- Почему я советую писать статьи именно сейчас https://habr.com/ru/companies/maxilect/articles/712606/
+  - https://habr.com/ru/articles/795883/#comment_26565179 преследовал две основные цели: “Так объяснял, что и сам понял” и поиск единомышленников.

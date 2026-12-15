@@ -194,5 +194,6 @@ Input \ Output, Resource (M&I, Role, Tool)
 - SUO-KIF (язык в SUMO) *предикат - субъект - объект* (LISP - функция, s-выражение: предикат (аргумент, результат))  
 (instance-of ?OBJECT ?OBJECTTYPE) - OBJECT есть экземпляр класса OBJECTTYPE см. https://ryk-kypc2.narod.ru/ontotez.pdf 
   
-
+## 7 links
+- [Semantic BPM. Онтологическое моделирование верхнеуровневых процессов. VAD](https://habr.com/ru/articles/828266/)
 

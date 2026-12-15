@@ -75,7 +75,7 @@ https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md О�
 
 ---
 
-## 3. Перерисованная схема в Mermaid
+## 3. Mermaid VADO v0.1
 
 Схема перерисована по вашей картинке с сохранением всех 11 связей, типов (`ProcessT` / `ObjectT`), групп (`I/O`, `Resource`, `Hierarchy`, `Workflow`, `Adopt`) и обратных предикатов в скобках. Расположение — вертикальное, с группировкой по подграфам, чтобы читалось.
 
@@ -140,7 +140,7 @@ flowchart TB
 - В узлах `PREV` и `NEXT` сохранены ваши названия `[Предыдущий, previousProcess]` и `[Следующий, nextProcess]`.
 
 ## 1.1
-посмотри текст к Онтология VAD, VADO version 0.1 https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md   
+Prompt: Посмотри текст к Онтология VAD, VADO version 0.1 https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md   
 Какие твои замечания снимаются?
 
 После ознакомления с `readme.md` **большая часть замечаний снимается** — в документе явно оговорены ограничения метамодели, кардинальности, семантика I/O и Resource, а также связь с ARIS и SUMO. Ниже — разбор по каждому замечанию.

@@ -33,6 +33,10 @@ term:
 - "Заготовка" являетсяВходом для "Процесс Контроль заготовок"  или обратно (inverse предикат):   
 - "Процессе Контроль заявок" имееВход "Заготовка"
 
+Подробнее:
+- Terminological Box https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/ai_resume1.md#11-terminological-box
+- Mermaid VADO v0.1 https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/ai_resume1.md#3-mermaid-vado-v01
+
 ## 3 MetaModel limitations
 Ограничения МетаМодели
 - Process.VAD – видение (точка зрения) из нотации VAD на "Процесс" - оставляет «за скобками» (не включает в МетаМодель) некоторые свойства, например: события, логические развилки детального workflow AND\OR\XOR, состояния (присутствуют, например, в нотации EPC), т.е. события (event) входные, промежуточные, выходные – в рамках VAD не формализуются (входят в онтологию процесса, но не входят в онтологию VAD) 

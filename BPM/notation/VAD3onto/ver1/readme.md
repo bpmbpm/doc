@@ -186,11 +186,11 @@ Input \ Output, Resource (M&I, Role, Tool)
 - pr-субъект
 #### logic triple
 В триплетах: 
-RDF: субъект - предикат - объект 
-предложение: подлежащее - сказуемое - дополнение
-LISP - функция, s-выражение: предикат (аргумент, результат) 
+- RDF: субъект - предикат - объект 
+- предложение: подлежащее - сказуемое - дополнение
+  - хотя бывают и "Субъект — Объект — Предикат (глагол-сказуемое)" см. [Синтаксис баскского языка](https://www.lexicons.ru/modern/b/basque/eusk-syntax.html)
+- SUO-KIF предикат субъект объект предикат  (LISP - функция, s-выражение: предикат (аргумент, результат)) 
+(instance-of ?OBJECT ?OBJECTTYPE) - OBJECT есть экземпляр класса OBJECTTYPE см. https://ryk-kypc2.narod.ru/ontotez.pdf 
+  
 
 
-https://swsu.ru/sveden/files/MU_Rekursivno-logicheskoe_i_funkcionalynoe_programmirovanie_PZ_No_2.PDF
-https://dzen.ru/a/aBdWjj48oAugXiV8
-https://codechick.io/tutorials/common-lisp/lisp-s-vyrazheniya-atomy-spiski

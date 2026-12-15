@@ -226,3 +226,249 @@ rdfs:subClassOf [
 
 Эту онтологию можно расширить SHACL-правилами: например, требовать у `Activity` хотя бы один `OutputRole`, запрещать `InputRole` и `OutputRole` для одной и той же пары «активность–стрелка» без явной реификации и т.п.
 
+## 1.1
+
+## 1. Общее описание
+
+Предыдущий ответ задаёт **OWL-онтологию метамодели IDEF0**: не конкретный бизнес-процесс, а словарь для описания IDEF0-моделей. Онтология отвечает на вопросы: что такое модель, диаграмма, функциональный блок/активность, стрелка ICOM, роль стрелки, декомпозиция, граничная/туннельная/вызовная стрелка и как эти сущности связаны.
+
+Ключевое решение — **реификация ICOM-связи** через класс `ICOMConnection`. Это нужно потому, что одна и та же стрелка может быть `Output` для одной активности и `Input` для другой; роль стрелки контекстна и зависит от пары «активность–стрелка». Поэтому в онтологии есть не только `Arrow`, но и связь `Activity → ICOMConnection → {Arrow, ICOMRole}`.
+
+Онтология — это **TBox**: классы, свойства, аксиомы. Конкретные IDEF0-диаграммы были бы ABox-индивидами. OWL работает в открытом мире: ограничения `someValuesFrom` означают «существует хотя бы один», а не «ровно один»; для кардинальностей и валидации лучше добавлять SHACL.
+
+## 2. Иллюстрация
+
+```mermaid
+classDiagram
+    class Model
+    class Diagram
+    class ContextDiagram
+    class ChildDiagram
+    class Activity
+    class Arrow
+    class BoundaryArrow
+    class TunnelArrow
+    class CallArrow
+    class ICOMConnection
+    class ICOMRole
+    class InputRole
+    class ControlRole
+    class OutputRole
+    class MechanismRole
+    class Node
+    class Boundary
+
+    Model "1" --> "*" Diagram : hasDiagram
+    Diagram "1" --> "*" Activity : hasActivity
+    Diagram "1" --> "*" Arrow : hasArrow
+    Activity "1" --> "*" ICOMConnection : hasICOMConnection
+    ICOMConnection --> Arrow : connectionArrow
+    ICOMConnection --> ICOMRole : connectionRole
+    Activity --> Diagram : hasDecomposition
+    Diagram --> Activity : decomposesActivity
+    Activity --> Activity : hasParentActivity / hasChildActivity
+    Diagram --> Diagram : hasParentDiagram / hasChildDiagram
+    Arrow --> Node : arrowSource
+    Arrow --> Node : arrowTarget
+
+    ContextDiagram --|> Diagram
+    ChildDiagram --|> Diagram
+    BoundaryArrow --|> Arrow
+    TunnelArrow --|> Arrow
+    CallArrow --|> Arrow
+    InputRole --|> ICOMRole
+    ControlRole --|> ICOMRole
+    OutputRole --|> ICOMRole
+    MechanismRole --|> ICOMRole
+    Activity --|> Node
+    Boundary --|> Node
+```
+
+Мини-иллюстрация ICOM-роли:
+
+```text
+Control  ───────► ┌──────────────┐ ───────► Output
+Input    ───────► │   Activity   │
+Mechanism ──────► └──────────────┘
+```
+
+## 3. Построчный комментарий к предыдущему ответу
+
+Пустые строки, закрывающие скобки Turtle и чисто декоративные разделители отдельно не комментирую; все смысловые строки покрыты ниже.
+
+### 3.1. Вводные строки
+
+| Строка предыдущего ответа | Пояснение |
+|---|---|
+| «Ниже — компактная OWL-онтология метамодели IDEF0» | Задаётся жанр: не стандарт, а компактная OWL-модель метамодели. |
+| «Это практическая модель, а не официальный стандарт» | Снимается претензия на нормативность; это инженерная онтология. |
+| «она покрывает основные сущности IDEF0…» | Перечисляется охват: модель, диаграммы, активности, стрелки ICOM, декомпозиция, туннельные и вызовные стрелки. |
+
+### 3.2. Классы
+
+| Строка | Пояснение |
+|---|---|
+| `Model` | Корневой контейнер IDEF0-модели; содержит диаграммы. |
+| `Diagram` | Страница/диаграмма IDEF0; содержит активности и стрелки. |
+| `ContextDiagram` | Контекстная диаграмма, обычно A-0; подкласс `Diagram`. |
+| `ChildDiagram` | Дочерняя диаграмма декомпозиции; подкласс `Diagram`. |
+| `Activity` | Функциональный блок/активность IDEF0; основной узел диаграммы. |
+| `Arrow` | Стрелка ICOM; общий класс для всех стрелок. |
+| `BoundaryArrow` | Граничная стрелка, выходящая за границу диаграммы. |
+| `TunnelArrow` | Туннельная стрелка, скрывающая/продолжающая связь за пределами диаграммы. |
+| `CallArrow` | Стрелка вызова другой модели/диаграммы. |
+| `ICOMConnection` | Реифицированная связь «активность–стрелка–роль»; ключевой элемент контекстной роли. |
+| `ICOMRole` | Общий класс ролей ICOM. |
+| `InputRole` | Роль «вход». |
+| `ControlRole` | Роль «управление». |
+| `OutputRole` | Роль «выход». |
+| `MechanismRole` | Роль «механизм». |
+| `Node` | Абстрактный узел-конец стрелки; нужен для `arrowSource`/`arrowTarget`. |
+| `Activity` | Повторно объявляется как подкласс `Node`: активность может быть концом стрелки. |
+| `Boundary` | Граница диаграммы как возможный конец стрелки; подкласс `Node`. |
+
+### 3.3. Основные свойства
+
+| Строка | Пояснение |
+|---|---|
+| `hasDiagram: Model → Diagram` | Модель содержит диаграммы. |
+| `hasActivity: Diagram → Activity` | Диаграмма содержит активности. |
+| `hasArrow: Diagram → Arrow` | Диаграмма содержит стрелки. |
+| `hasDecomposition: Activity → Diagram` | Активность декомпозируется в дочернюю диаграмму. |
+| `decomposesActivity: Diagram → Activity` | Обратное свойство: диаграмма декомпозирует активность. |
+| `hasParentActivity / hasChildActivity` | Иерархия активностей по декомпозиции. |
+| `hasParentDiagram / hasChildDiagram` | Иерархия диаграмм. |
+| `hasICOMConnection: Activity → ICOMConnection` | Активность имеет ICOM-связи. |
+| `connectionArrow: ICOMConnection → Arrow` | ICOM-связь ссылается на стрелку. |
+| `connectionRole: ICOMConnection → ICOMRole` | ICOM-связь задаёт роль стрелки для данной активности. |
+| `hasInput, hasControl, hasOutput, hasMechanism: Activity → Arrow` | Удобные сокращённые свойства для прямого доступа к стрелкам по ролям. |
+| `inputOf, controlOf, outputOf, mechanismOf: Arrow → Activity` | Обратные свойства для навигации от стрелки к активности. |
+| `arrowSource, arrowTarget: Arrow → Node` | Начало и конец стрелки; концами могут быть активности или границы. |
+| `activityNodeNumber`, `diagramNodeNumber` | Номера узлов/диаграмм, например A1, A2, N1. |
+| `arrowLabel` | Текстовая метка стрелки. |
+| `icomCode` | Код ICOM, если он используется. |
+| `purpose`, `viewpoint`, `status`, `author`, `date` | Метаданные модели: цель, точка зрения, статус, автор, дата. |
+| «Важно: ICOM-роль контекстна…» | Обоснование реификации: роль нельзя повесить на `Arrow` глобально, она принадлежит паре «активность–стрелка». |
+| «…лучше реифицировать через `ICOMConnection`» | Архитектурный вывод: связь становится объектом первого класса. |
+
+### 3.4. Аксиомы
+
+| Строка | Пояснение |
+|---|---|
+| `Model ⊑ ∃hasDiagram.Diagram` | У каждой модели есть хотя бы одна диаграмма. |
+| `Diagram ⊑ ∃hasActivity.Activity` | У каждой диаграммы есть хотя бы одна активность. |
+| `Activity ⊑ ∃hasICOMConnection.ICOMConnection` | У каждой активности есть хотя бы одна ICOM-связь. |
+| `ChildDiagram ⊑ ∃decomposesActivity.Activity` | Дочерняя диаграмма декомпозирует хотя бы одну активность. |
+| `ICOMConnection ⊑ ∃connectionArrow.Arrow ⊓ ∃connectionRole.ICOMRole` | ICOM-связь обязательно имеет стрелку и роль. |
+| `ContextDiagram ⊑ Diagram` | Контекстная диаграмма — вид диаграммы. |
+| `BoundaryArrow, TunnelArrow, CallArrow ⊑ Arrow` | Все специальные стрелки — виды стрелок. |
+
+### 3.5. Turtle-скелет
+
+| Строка Turtle | Пояснение |
+|---|---|
+| `@prefix : <http://example.org/idef0#> .` | Задаёт базовый namespace онтологии. |
+| `@prefix owl: ...` | Подключает словарь OWL. |
+| `@prefix rdfs: ...` | Подключает RDFS для `label`, `comment`, `subClassOf`. |
+| `@prefix xsd: ...` | Подключает XSD-типы для данных. |
+| `:IDEF0Ontology a owl:Ontology ;` | Объявляет ресурс онтологией. |
+| `rdfs:label "IDEF0 Ontology"@en ;` | Человекочитаемое имя. |
+| `rdfs:comment "Практическая OWL-онтология метамодели IDEF0"@ru .` | Описание назначения. |
+| `:Model a owl:Class .` | `Model` — класс. |
+| `:Diagram a owl:Class .` | `Diagram` — класс. |
+| `:ContextDiagram a owl:Class ; rdfs:subClassOf :Diagram .` | Контекстная диаграмма — подкласс диаграммы. |
+| `:ChildDiagram a owl:Class ; rdfs:subClassOf :Diagram .` | Дочерняя диаграмма — подкласс диаграммы. |
+| `:Activity a owl:Class .` | `Activity` — класс. |
+| `:Arrow a owl:Class .` | `Arrow` — класс. |
+| `:BoundaryArrow a owl:Class ; rdfs:subClassOf :Arrow .` | Граничная стрелка — подкласс стрелки. |
+| `:TunnelArrow a owl:Class ; rdfs:subClassOf :Arrow .` | Туннельная стрелка — подкласс стрелки. |
+| `:CallArrow a owl:Class ; rdfs:subClassOf :Arrow .` | Вызовная стрелка — подкласс стрелки. |
+| `:ICOMConnection a owl:Class .` | Класс реифицированной ICOM-связи. |
+| `:ICOMRole a owl:Class .` | Класс ролей ICOM. |
+| `:InputRole a owl:Class ; rdfs:subClassOf :ICOMRole .` | Вход — роль ICOM. |
+| `:ControlRole a owl:Class ; rdfs:subClassOf :ICOMRole .` | Управление — роль ICOM. |
+| `:OutputRole a owl:Class ; rdfs:subClassOf :ICOMRole .` | Выход — роль ICOM. |
+| `:MechanismRole a owl:Class ; rdfs:subClassOf :ICOMRole .` | Механизм — роль ICOM. |
+| `:Node a owl:Class .` | Абстрактный конец стрелки. |
+| `:Boundary a owl:Class .` | Граница диаграммы. |
+| `:Activity rdfs:subClassOf :Node .` | Активность может быть концом стрелки. |
+| `:Boundary rdfs:subClassOf :Node .` | Граница может быть концом стрелки. |
+| `:hasDiagram a owl:ObjectProperty ;` | Объявляет объектное свойство. |
+| `rdfs:domain :Model ; rdfs:range :Diagram .` | Домен — модель, диапазон — диаграмма. |
+| `:hasActivity a owl:ObjectProperty ;` | Объектное свойство «диаграмма содержит активность». |
+| `rdfs:domain :Diagram ; rdfs:range :Activity .` | Домен/диапазон. |
+| `:hasArrow a owl:ObjectProperty ;` | Объектное свойство «диаграмма содержит стрелку». |
+| `rdfs:domain :Diagram ; rdfs:range :Arrow .` | Домен/диапазон. |
+| `:hasDecomposition a owl:ObjectProperty ;` | Свойство декомпозиции активности в диаграмму. |
+| `rdfs:domain :Activity ; rdfs:range :Diagram .` | Домен/диапазон. |
+| `:decomposesActivity a owl:ObjectProperty ;` | Обратное свойство к `hasDecomposition`. |
+| `owl:inverseOf :hasDecomposition .` | Явно задаёт обратность. |
+| `:hasParentActivity a owl:ObjectProperty ;` | Родительская активность. |
+| `rdfs:domain :Activity ; rdfs:range :Activity .` | Домен/диапазон. |
+| `:hasChildActivity a owl:ObjectProperty ;` | Дочерняя активность. |
+| `owl:inverseOf :hasParentActivity .` | Обратное к родительской. |
+| `:hasParentDiagram a owl:ObjectProperty ;` | Родительская диаграмма. |
+| `rdfs:domain :Diagram ; rdfs:range :Diagram .` | Домен/диапазон. |
+| `:hasChildDiagram a owl:ObjectProperty ;` | Дочерняя диаграмма. |
+| `owl:inverseOf :hasParentDiagram .` | Обратное к родительской диаграмме. |
+| `:hasICOMConnection a owl:ObjectProperty ;` | Активность имеет ICOM-связи. |
+| `rdfs:domain :Activity ; rdfs:range :ICOMConnection .` | Домен/диапазон. |
+| `:connectionArrow a owl:ObjectProperty ;` | ICOM-связь ссылается на стрелку. |
+| `rdfs:domain :ICOMConnection ; rdfs:range :Arrow .` | Домен/диапазон. |
+| `:connectionRole a owl:ObjectProperty ;` | ICOM-связь задаёт роль. |
+| `rdfs:domain :ICOMConnection ; rdfs:range :ICOMRole .` | Домен/диапазон. |
+| `:hasInput a owl:ObjectProperty ;` | Сокращённое свойство «активность имеет вход». |
+| `rdfs:domain :Activity ; rdfs:range :Arrow ; owl:inverseOf :inputOf .` | Домен/диапазон и обратное свойство. |
+| `:inputOf a owl:ObjectProperty ;` | Обратное: стрелка является входом активности. |
+| `rdfs:domain :Arrow ; rdfs:range :Activity .` | Домен/диапазон. |
+| `:hasControl ...` | Аналогично для управления. |
+| `:controlOf ...` | Обратное для управления. |
+| `:hasOutput ...` | Аналогично для выхода. |
+| `:outputOf ...` | Обратное для выхода. |
+| `:hasMechanism ...` | Аналогично для механизма. |
+| `:mechanismOf ...` | Обратное для механизма. |
+| `:arrowSource a owl:ObjectProperty ;` | Начало стрелки. |
+| `rdfs:domain :Arrow ; rdfs:range :Node .` | Домен/диапазон. |
+| `:arrowTarget a owl:ObjectProperty ;` | Конец стрелки. |
+| `rdfs:domain :Arrow ; rdfs:range :Node .` | Домен/диапазон. |
+| `:activityNodeNumber ... xsd:string .` | Номер узла активности как строка. |
+| `:diagramNodeNumber ... xsd:string .` | Номер диаграммы как строка. |
+| `:arrowLabel ... xsd:string .` | Метка стрелки. |
+| `:icomCode ... xsd:string .` | ICOM-код. |
+| `:purpose ... xsd:string .` | Цель модели. |
+| `:viewpoint ... xsd:string .` | Точка зрения. |
+| `:status ... xsd:string .` | Статус. |
+| `:author ... xsd:string .` | Автор. |
+| `:date ... xsd:string .` | Дата. |
+| `:Model rdfs:subClassOf [ a owl:Restriction ;` | Начало ограничения для `Model`. |
+| `owl:onProperty :hasDiagram ;` | Ограничение на свойство `hasDiagram`. |
+| `owl:someValuesFrom :Diagram` | Существует хотя бы одна диаграмма. |
+| `] .` | Закрытие ограничения. |
+| `:Diagram rdfs:subClassOf [ ... hasActivity ... Activity ] .` | У диаграммы есть хотя бы одна активность. |
+| `:Activity rdfs:subClassOf [ ... hasICOMConnection ... ICOMConnection ] .` | У активности есть хотя бы одна ICOM-связь. |
+| `:ChildDiagram rdfs:subClassOf [ ... decomposesActivity ... Activity ] .` | Дочерняя диаграмма декомпозирует активность. |
+| `:ICOMConnection rdfs:subClassOf [ ... connectionArrow ... Arrow ] ;` | У ICOM-связи есть стрелка. |
+| `rdfs:subClassOf [ ... connectionRole ... ICOMRole ] .` | У ICOM-связи есть роль. |
+
+## 4. В каких ещё нотациях можно формализовать онтологию
+
+| Нотация | Что формализует | Формальная семантика | Подходит для IDEF0-онтологии | Сильные стороны | Ограничения |
+|---|---|---|---|---|---|
+| **OWL 2 / Turtle** | Классы, свойства, аксиомы, ограничения | DL-семантика, open-world | Да, основная | Ридеры, reasoner’ы, SPARQL, стандарт W3C | Многословно; кардинальности и closed-world требуют SHACL |
+| **OWL 2 / RDF/XML** | То же, что OWL | DL-семантика | Да | Машинная сериализация, инструменты | Менее читаемо, чем Turtle |
+| **Manchester OWL Syntax** | OWL-онтология в компактной форме | DL-семантика | Да, для авторства | Читаемо для логиков и инженеров | Не является форматом обмена по умолчанию |
+| **Description Logic (SROIQ)** | Логическая теория классов и ролей | Формальная DL | Да, для верификации | Строгая семантика, доказательства | Не формат реализации; сложно для бизнеса |
+| **RDFS** | Таксономия классов и свойств | RDFS-семантика | Частично | Просто, легко усваивается | Нет полноценных ограничений и reasoner-выразительности |
+| **SHACL** | Валидационные ограничения над RDF | SHACL validation | Дополняет OWL | Кардинальности, обязательные поля, closed-world проверки | Не онтология и не классификатор; не заменяет OWL |
+| **UML class diagram** | Классы, ассоциации, агрегации | Неформальная/OCL | Да, как концептуальная диаграмма | Понятна разработчикам и аналитикам | Нет стандартной OWL-семантики; нужна трансляция |
+| **ER-диаграмма** | Сущности, атрибуты, связи | Реляционная/ER-семантика | Частично | Привычна для БД | Плохо выражает роли, реификацию и DL-аксиомы |
+| **ORM / Object-Role Modeling** | Факты, роли, ограничения | Формальная ORM | Да, для концептуального моделирования | Очень точная ролевая семантика | Менее распространена; нужна трансляция |
+| **JSON Schema** | Структура JSON-данных | Валидация JSON | Нет для онтологии; да для обмена | Удобно для API и валидации экземпляров | Нет классов, наследования и логического вывода |
+| **XSD** | XML-схема | Валидация XML | Нет для онтологии | Стандарт XML-обмена | Не выражает OWL-аксиомы и роли |
+| **Property Graph / LPG** | Узлы, рёбра, свойства | Нет единой формальной DL-семантики | Частично | Удобно для запросов и графовых БД | Слабая логика; ограничения задаются вручную |
+
+## 5. Вывод
+
+Предыдущий ответ — это **TBox-онтология IDEF0-метамодели** с реификацией ICOM-связей. Для практической работы её стоит дополнить SHACL-правилами: например, требовать у `Activity` хотя бы один `OutputRole`, запрещать одновременно `InputRole` и `OutputRole` для одной пары «активность–стрелка» без явной реификации, проверять уникальность `activityNodeNumber` в пределах диаграммы и т.п.
+
+

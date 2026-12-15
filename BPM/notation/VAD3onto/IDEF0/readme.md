@@ -9,3 +9,4 @@
 ## 2
 пособия
 - https://kpfu.ru/staff_files/F1506701798/Metodichka_IDEF.pdf
+- https://www.mann-ivanov-ferber.ru/assets/files/bookparts/the-process-approach-to-management/glava_2.pdf#9

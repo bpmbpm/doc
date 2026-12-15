@@ -667,7 +667,8 @@ graph LR
 
 ---
 
-## 3. Как отличить вход (Input) от ресурса (Mechanism) и управления (Control)
+## 3. Input vs Mechanism vs Control
+Как отличить вход (Input) от ресурса (Mechanism) и управления (Control)
 
 ### 3.1. Базовые определения IDEF0
 

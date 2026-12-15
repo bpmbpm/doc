@@ -196,8 +196,8 @@ Input \ Output, Resource (M&I, Role, Tool)
 - RDF: *субъект - предикат - объект*. В этом случае даем уточнение: RDF-объект 
 - предложение: *подлежащее - сказуемое - дополнение*
   - хотя бывают и *Субъект — Объект — Предикат (глагол-сказуемое)* см. [Синтаксис баскского языка](https://www.lexicons.ru/modern/b/basque/eusk-syntax.html)
-- SUO-KIF (язык в SUMO) *предикат - субъект - объект* (LISP - функция, s-выражение: предикат (аргумент, результат))  
-(instance-of ?OBJECT ?OBJECTTYPE) - OBJECT есть экземпляр класса OBJECTTYPE см. https://ryk-kypc2.narod.ru/ontotez.pdf 
+- SUO-KIF (язык в SUMO) *предикат - субъект - объект* (LISP - функция, s-выражение: `предикат (аргумент, результат)`)  
+`(instance-of ?OBJECT ?OBJECTTYPE)` - `OBJECT` есть экземпляр класса `OBJECTTYPE` см. https://ryk-kypc2.narod.ru/ontotez.pdf 
   
 ## 7 links
 В основе Онтология VAD, VADO version 0.1 использован ARIS VAD 

@@ -211,3 +211,4 @@ Prompt: Посмотри текст к Онтология VAD, VADO version 0.1 
 
 Таким образом, README закрывает большинство содержательных пробелов (кардинальности, I/O vs Resource, ограничения VAD-вида), но оставляет несколько мест, где упрощения относительно ARIS не зафиксированы явно: разделение `has as output`/`produces`, семантика `Adopt` и связи `Tool` с ИТ-системами.
 
+Продолжение: https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/ai_resume1a.md

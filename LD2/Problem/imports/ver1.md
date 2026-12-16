@@ -1,3 +1,6 @@
+link
+- https://www.w3.org/TR/owl2-primer/#6
+- https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/ai_VADO_v1b.md#11
 ## 1
 чем в Linked Data @prefix отличается от imports. Например, у нас есть две онтологии (два файла TBOX) и мы хотим на них сослаться из третьего ABox.  
 Сравни все варианты, конечно должны быть загрузки всех аксиом каждого TBOX для их использования в ABOX (reasoner) .

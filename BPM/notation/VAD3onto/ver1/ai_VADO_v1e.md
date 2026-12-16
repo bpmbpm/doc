@@ -302,7 +302,8 @@ VAD — это **представление (viewpoint)**, а не полная 
 :ProcessT rdfs:subClassOf :RestrParentMax1 .
 ```
 
-### Схема метамодели VADO v0.1 (Mermaid)
+### 6.1 Mermaid VADO v0.1
+Схема метамодели VADO v0.1 (Mermaid)
 
 ```mermaid
 flowchart TB

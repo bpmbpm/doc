@@ -541,6 +541,15 @@ flowchart TB
 
 ## 10. Пояснения: `rdfs:domain` / `rdfs:range` и `owl:onProperty` / `owl:onClass`
 
+```
+# ===== ГРУППА I/O =====
+:являетсяВходом a owl:ObjectProperty ;
+    rdfs:label "являетсяВходом" ;
+    rdfs:domain :Input ;
+    rdfs:range :ProcessT ;
+    owl:inverseOf :имеетВход .
+```
+
 **`rdfs:domain` / `rdfs:range`** — глобальные правила вывода типов. Если в ABox есть `:doska_01 :являетсяВходом :proc_stool_01`, ризонер выведет `:doska_01 a :Input` (domain) и `:proc_stool_01 a :ProcessT` (range). Это действует для **любого** использования свойства.
 
 **`owl:onProperty` / `owl:onClass`** внутри `owl:Restriction` — **локальное** ограничение: оно применяется только к тому классу, к которому привязано (`:ProcessT`). `owl:maxQualifiedCardinality "1"` с `owl:onClass :ProcessT` означает: «не более одного значения типа `ProcessT` для свойства `:имеетРодителя`» — но только у экземпляров `ProcessT`.

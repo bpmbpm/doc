@@ -1,9 +1,10 @@
 # VADO v0.1
-**Введение** показано в https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md  
+**Part I. VAD MetaModel** (читай Введение) показана в https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md  
 Ниже - текст, созданный ИИ, с незначительными правками неИИ.  
 Промпт типа: По Введению создай онтологию (TBox) с примерами (ABox). 
 
 ---
+**Part II. VAD Ontology**
 
 ## 1. Концептуальные основания: VADO как фрагмент Process Ontology и SUMO
 

@@ -634,7 +634,7 @@ owl:inverseOf :имеетВход .
 
 ---
 
-## 12. Источники (Markdown)
+## 12. Источники 
 
 1. [readme.md VADO v0.1](https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md) — исходное описание, SUMO-соответствие, ARIS-аналогия, критерий Input/M&I-resource.
 2. [ARIS Method Reference (VAD)](https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/494393/en/1) — таблица связей `Function` в VAD.

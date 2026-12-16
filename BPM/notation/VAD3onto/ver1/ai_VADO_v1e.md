@@ -1,5 +1,6 @@
 # VADO v0.1
-**Введение** показано в https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md
+**Введение** показано в https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md  
+Ниже - текст, созданный ИИ (на основе Введения) с незначительными правками неИИ
 
 ---
 

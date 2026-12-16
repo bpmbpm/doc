@@ -4,7 +4,7 @@
 Любая **настоящая** база знаний (KB = TBox+ABox) содержит **формальную** онтологию (TBox).  
 Формализация онтологии возможна на многих языках, но ее суть остаётся неизменной: Онтология - это Спецификация Концептов.  
 
-# Part I. VAD MetaModel** 
+# Part I. VAD MetaModel
 Part I. VAD MetaModel - читай Введение, сама онтология показана в [Part II. VAD Ontology](https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/ai_VADO_v1e.md)
 
 ## 1 intro

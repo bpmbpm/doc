@@ -223,8 +223,8 @@ Input \ Output, Resource (M&I, Role, Tool)
 - SUO-KIF (язык в SUMO) *предикат - субъект - объект* (LISP - функция, s-выражение: `предикат (аргумент, результат)`)  
 `(instance-of ?OBJECT ?OBJECTTYPE)` - `OBJECT` есть экземпляр класса `OBJECTTYPE` см. https://ryk-kypc2.narod.ru/ontotez.pdf
   - В KIF (Knowledge Interchange Format) и в его диалектах (включая SUO‑KIF для SUMO) используется префиксная нотация, типичная для LISP. RDF vs KIF:
-    - RDF: :a11 :instanceOf :ClassA . → триплет (a11, instanceOf, ClassA)
-    - KIF: (instance-of a11 ClassA) → предикат instance-of с двумя аргументами, первый тут экземпляр класса, второй класс
+    - RDF: `:a11 :instanceOf :ClassA .` → триплет (a11, instanceOf, ClassA)
+    - KIF: `(instance-of a11 ClassA)` → предикат instance-of с двумя аргументами, первый - экземпляр класса, второй - класс
   вообще кроме RDF и KIF есть много разных "диалектов логики" для выражения "смыслов" (знаний), т.е. один и тот же смысл можно переписать в разных семантических нотациях (языках).  
   
 ## 7 links
@@ -251,7 +251,7 @@ Input \ Output, Resource (M&I, Role, Tool)
   - [ВРМ. Смарт-инструменты «Таблица -> Схема» для формализации бизнес-процессов. Рестайлинг ARIS SmartDesign](https://habr.com/ru/articles/810851/)
 
 ### 7.3 IDEF0 ontology
-IDEF0 схож с VAD 
+IDEF0 схож с VAD  
 - ai version (IDEF0 ontology) https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/IDEF0/ai_ver1a.md
 
 ## 8 FAQ

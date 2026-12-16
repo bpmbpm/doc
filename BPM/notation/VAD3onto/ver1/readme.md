@@ -22,7 +22,7 @@ term:
 ## 2 MetaModel
 В МетаМодели рассматриваем только смежные сущности с центральным элементом - Процесс (Process)
 
-![ris](VADontology_1b.png)
+![ris](VADontology_1c.png)
 
 **Рис. 1 Process.VAD MetaModel (VADO version 0.1)** 
 

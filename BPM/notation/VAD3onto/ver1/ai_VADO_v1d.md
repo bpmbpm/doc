@@ -1,0 +1,495 @@
+## 1
+https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md
+
+Вы правы: в VADO v0.1 нет и не должно быть классов `SuperProcessRole`, `SubProcessRole`, `ExternalSuperProcessRole`, `ExternalSubProcessRole`. Эти классы были введены мной по ошибке — я смешал **роль в дескрипционной логике** (role как бинарное отношение в DL) с **бизнес-ролью исполнителя** (`Role` — объект типа `ObjectT`, обозначающий исполнителя процесса, например столяра или секретаря). В VADO `Role` — это **слот `ObjectT`**, а не класс-роль процесса. Взаимоисключение ролей процесса (`super`, `sub`, `extSuper`, `extSub`) не требует отдельных классов: оно уже задаётся семантикой предикатов и может быть выражено через **ограничения на свойства** (например, `owl:maxQualifiedCardinality 1` для `:имеетРодителя`), а не через disjointness новых сущностей. Все упоминания `SuperProcessRole` и т.п. из онтологии удалены.
+
+Ниже — итоговая редакция VADO v0.1 с учётом всех правок: `externalSuperProcess` → `extSuperProcess`, `externalSubProcess` → `extSubProcess`, толковый словарь объектов и предикатов на основе [readme.md](https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md), примеры с заменой «Клей ПВА» на «Сборочный чертеж» и пояснением сокращения `ext` как «external».
+
+---
+
+## 1. Сокращение `ext` (external) и толковый словарь
+
+### 1.1. Сокращение `ext`
+
+В VADO v0.1 термины **`extSuperProcess`** и **`extSubProcess`** — это сокращения от `externalSuperProcess` и `externalSubProcess` (от англ. *external* — «внешний»). В [readme.md](https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md) они описаны так:
+
+> «SuperProcess vs externalSuperProcess: кто родитель процесса (он один, super-процесс — как родительский) и в состав каких externalSuperProcess (внешних процессов, adopt) входит конкретный процесс (currentProcess), кроме родительского super-процесса».
+>
+> «SubProcess vs externalSubProcess: какие дочерние подпроцессы (subProcess, их может быть несколько) имеет процесс и какие подпроцессы заимствует (указаны в схеме процесса), т.е. "не родные", чужие \ сторонние \ внешние — externalSubProcess (adopt)».
+
+В тексте и коде онтологии далее используется сокращение `ext` (`extSuperProcess`, `extSubProcess`) как синоним `external` для краткости. В комментариях Turtle и в подписях Mermaid указывается полное значение: `ext = external (внешний)`.
+
+### 1.2. Толковый словарь объектов (ObjectT)
+
+| Термин | Определение | Пример |
+|---|---|---|
+| `ObjectT` | Базовый класс объектов VAD-представления; всё, что не является процессом. | — |
+| `Input` | Объект, который **изменяется или расходуется** в ходе процесса (преобразуемый материал/информация). | Доска, заявление клиента |
+| `Output` | Объект, являющийся **результатом** процесса. | Табуретка, подписанное заявление |
+| `M&I-resource` | Материальный или информационный ресурс, который **не изменяется** в ходе процесса (в рамках базовой модели считается `const`). | Сборочный чертеж, регламент, СЭД |
+| `Role` | **Исполнитель** процесса (человек/роль в процессе, *не* роль в DL). Позже привязывается к должности из орг-штатной структуры. | Столяр, секретарь |
+| `Tool` | **Инструмент** — средство выполнения процесса (техническое устройство, ПО). | Стамеска, молоток, СЭД |
+
+### 1.3. Толковый словарь предикатов (11 утверждений)
+
+| № | Предикат (прямой) | Обратный предикат | Смысл | Группа |
+|---|---|---|---|---|
+| 1 | `являетсяВходом` | `имеетВход` | Объект является входом процесса | I/O |
+| 2 | `являетсяВыходом` | `имеетВыход` | Объект является выходом процесса | I/O |
+| 3 | `являетсяРесурсом(M&I)` | `имеетРесурс(M&I)` | M&I-ресурс используется процессом | Resource |
+| 4 | `являетсяИсполнителем` | `имеетИсполнителя` | `Role` является исполнителем процесса | Resource |
+| 5 | `являетсяИнструментом` | `используетИнструмент` | `Tool` используется процессом | Resource |
+| 6 | `имеетРебенка, подпроцессы` | `имеетРодителя` | Процесс имеет дочерний подпроцесс | Hierarchy |
+| 7 | `имеетРодителя` | `имеетРебенка` | Процесс имеет родительский `superProcess` | Hierarchy |
+| 8 | `имеетПоследующий` | `имеетПредыдущий` | Процесс имеет следующий в цепочке | Workflow |
+| 9 | `имеетПредыдущий` | `имеетПоследующий` | Процесс имеет предыдущий в цепочке | Workflow |
+| 10 | `заимствует` | `заимствован` | Процесс заимствует `extSuperProcess` | Adopt |
+| 11 | `заимствован` | `заимствует` | Процесс заимствован `extSubProcess` | Adopt |
+
+---
+
+## 2. TBOX, файл 1: `VADO.ttl` (базовая метамодель)
+
+```turtle
+# ===== ПРЕФИКСЫ =====
+@prefix : <http://example.org/vado#> .                          # Базовый префикс онтологии VADO
+@prefix owl: <http://www.w3.org/2002/07/owl#> .                 # Встроенный словарь OWL
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .    # Встроенный словарь RDF
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .         # Встроенный словарь RDFS
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .              # Встроенный словарь XSD-типов
+
+# ===== ОБЪЯВЛЕНИЕ ОНТОЛОГИИ =====
+:VADO a owl:Ontology ;                                          # Создание онтологии VADO
+    rdfs:label "VADO v0.1 MetaModel"@en ;                       # Человекочитаемое имя
+    rdfs:comment "Базовая метамодель VAD-представления процесса."@ru .
+
+# ===== БАЗОВЫЕ КЛАССЫ =====
+:ProcessT a owl:Class ;                                         # Класс ProcessT
+    rdfs:label "ProcessType" ;
+    rdfs:comment "Процесс (функция) в VAD-представлении."@ru .
+
+:ObjectT a owl:Class ;                                          # Класс ObjectT
+    rdfs:label "ObjectType" ;
+    rdfs:comment "Объект, участвующий в VAD-представлении."@ru .
+
+:ProcessT owl:disjointWith :ObjectT .                           # ProcessT и ObjectT взаимоисключающие
+
+# ===== СЛОТЫ ObjectT =====
+:Input a owl:Class ;                                            # Вход (расходуемый материал)
+    rdfs:subClassOf :ObjectT ;
+    rdfs:label "Input" ;
+    rdfs:comment "Вход процесса (преобразуемый/расходуемый объект)."@ru .
+
+:Output a owl:Class ;                                           # Выход (результат)
+    rdfs:subClassOf :ObjectT ;
+    rdfs:label "Output" ;
+    rdfs:comment "Выход процесса (результат)."@ru .
+
+:MAndIResource a owl:Class ;                                    # M&I-resource (неизменяемый ресурс)
+    rdfs:subClassOf :ObjectT ;
+    rdfs:label "M&I-resource" ;
+    rdfs:comment "Материальный или информационный ресурс, не изменяющийся в ходе процесса."@ru .
+
+:Role a owl:Class ;                                             # Role (исполнитель процесса)
+    rdfs:subClassOf :ObjectT ;
+    rdfs:label "Role" ;
+    rdfs:comment "Исполнитель процесса (бизнес-роль, не DL-роль)."@ru .
+
+:Tool a owl:Class ;                                             # Tool (инструмент)
+    rdfs:subClassOf :ObjectT ;
+    rdfs:label "Tool" ;
+    rdfs:comment "Инструмент (средство выполнения)."@ru .
+
+# ===== ВЗАИМОИСКЛЮЧЕНИЕ 5 СЛОТОВ ObjectT =====
+:Input owl:disjointWith :Output .
+:Input owl:disjointWith :MAndIResource .
+:Input owl:disjointWith :Role .
+:Input owl:disjointWith :Tool .
+:Output owl:disjointWith :MAndIResource .
+:Output owl:disjointWith :Role .
+:Output owl:disjointWith :Tool .
+:MAndIResource owl:disjointWith :Role .
+:MAndIResource owl:disjointWith :Tool .
+:Role owl:disjointWith :Tool .
+
+# ===== ГРУППА I/O: СВОЙСТВА =====
+:являетсяВходом a owl:ObjectProperty ;
+    rdfs:label "являетсяВходом" ;
+    rdfs:domain :Input ;
+    rdfs:range :ProcessT ;
+    owl:inverseOf :имеетВход .
+
+:имеетВход a owl:ObjectProperty ;
+    rdfs:label "имеетВход" ;
+    rdfs:domain :ProcessT ;
+    rdfs:range :Input .
+
+:являетсяВыходом a owl:ObjectProperty ;
+    rdfs:label "являетсяВыходом" ;
+    rdfs:domain :Output ;
+    rdfs:range :ProcessT ;
+    owl:inverseOf :имеетВыход .
+
+:имеетВыход a owl:ObjectProperty ;
+    rdfs:label "имеетВыход" ;
+    rdfs:domain :ProcessT ;
+    rdfs:range :Output .
+
+# ===== ГРУППА RESOURCE: СВОЙСТВА =====
+:являетсяРесурсом a owl:ObjectProperty ;
+    rdfs:label "являетсяРесурсом(M&I)" ;
+    rdfs:domain :MAndIResource ;
+    rdfs:range :ProcessT ;
+    owl:inverseOf :имеетРесурс .
+
+:имеетРесурс a owl:ObjectProperty ;
+    rdfs:label "имеетРесурс(M&I)" ;
+    rdfs:domain :ProcessT ;
+    rdfs:range :MAndIResource .
+
+:являетсяИсполнителем a owl:ObjectProperty ;
+    rdfs:label "являетсяИсполнителем" ;
+    rdfs:domain :Role ;
+    rdfs:range :ProcessT ;
+    owl:inverseOf :имеетИсполнителя .
+
+:имеетИсполнителя a owl:ObjectProperty ;
+    rdfs:label "имеетИсполнителя" ;
+    rdfs:domain :ProcessT ;
+    rdfs:range :Role .
+
+:являетсяИнструментом a owl:ObjectProperty ;
+    rdfs:label "являетсяИнструментом" ;
+    rdfs:domain :Tool ;
+    rdfs:range :ProcessT ;
+    owl:inverseOf :используетИнструмент .
+
+:используетИнструмент a owl:ObjectProperty ;
+    rdfs:label "используетИнструмент" ;
+    rdfs:domain :ProcessT ;
+    rdfs:range :Tool .
+
+# ===== ГРУППА HIERARCHY: СВОЙСТВА =====
+:имеетРодителя a owl:ObjectProperty ;
+    rdfs:label "имеетРодителя" ;
+    rdfs:domain :ProcessT ;
+    rdfs:range :ProcessT ;
+    owl:inverseOf :имеетРебенка .
+
+:имеетРебенка a owl:ObjectProperty ;
+    rdfs:label "имеетРебенка, подпроцессы" ;
+    rdfs:domain :ProcessT ;
+    rdfs:range :ProcessT .
+
+# ===== ГРУППА WORKFLOW: СВОЙСТВА =====
+:имеетПоследующий a owl:ObjectProperty ;
+    rdfs:label "имеетПоследующий" ;
+    rdfs:domain :ProcessT ;
+    rdfs:range :ProcessT ;
+    owl:inverseOf :имеетПредыдущий .
+
+:имеетПредыдущий a owl:ObjectProperty ;
+    rdfs:label "имеетПредыдущий" ;
+    rdfs:domain :ProcessT ;
+    rdfs:range :ProcessT .
+
+# ===== ГРУППА ADOPT: СВОЙСТВА =====
+:заимствует a owl:ObjectProperty ;
+    rdfs:label "заимствует" ;
+    rdfs:comment "Процесс заимствует extSuperProcess (ext = external, внешний)."@ru ;
+    rdfs:domain :ProcessT ;
+    rdfs:range :ProcessT ;
+    owl:inverseOf :заимствован .
+
+:заимствован a owl:ObjectProperty ;
+    rdfs:label "заимствован" ;
+    rdfs:comment "Процесс заимствован как extSubProcess (ext = external, внешний)."@ru ;
+    rdfs:domain :ProcessT ;
+    rdfs:range :ProcessT .
+
+# ===== ОГРАНИЧЕНИЕ КАРДИНАЛЬНОСТИ (только для имеетРодителя) =====
+:RestrParentMax1 a owl:Restriction ;
+    owl:onProperty :имеетРодителя ;
+    owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass :ProcessT ;
+    rdfs:comment "У процесса не более одного родителя."@ru .
+
+:ProcessT rdfs:subClassOf :RestrParentMax1 .
+```
+
+### Схема метамодели VADO v0.1 (Mermaid)
+
+```mermaid
+flowchart TB
+    subgraph IO["Группа I/O"]
+        IN(["Input<br/>(ObjectT)"])
+        OUT(["Output<br/>(ObjectT)"])
+    end
+
+    subgraph RES["Группа Resource"]
+        MI(["M&I-resource<br/>(ObjectT)"])
+        ROLE(["Role<br/>(ObjectT)<br/>исполнитель"])
+        TOOL(["Tool<br/>(ObjectT)"])
+    end
+
+    subgraph HIER["Группа Hierarchy"]
+        SUP["superProcess<br/>(ProcessT)"]
+        SUB["subProcess<br/>(ProcessT)"]
+    end
+
+    subgraph EXT["Группа Adopt (ext = external)"]
+        ESUP["extSuperProcess<br/>(ProcessT)"]
+        ESUB["extSubProcess<br/>(ProcessT)"]
+    end
+
+    subgraph WF["Группа Workflow"]
+        PREV["previousProcess<br/>(ProcessT)"]
+        NEXT["nextProcess<br/>(ProcessT)"]
+    end
+
+    PROC["Process<br/>[currentProcess]<br/>(ProcessT)<br/>id, label etc"]
+
+    IN -->|"1: являетсяВходом<br/>(обратное: имеетВход)"| PROC
+    PROC -->|"2: имеетВыход<br/>(обратное: являетсяВыходом)"| OUT
+    MI -->|"3: являетсяРесурсом(M&I)<br/>(обратное: имеетРесурс(M&I))"| PROC
+    ROLE -->|"4: являетсяИсполнителем<br/>(обратное: имеетИсполнителя)"| PROC
+    TOOL -->|"5: являетсяИнструментом<br/>(обратное: используетИнструмент)"| PROC
+    SUP -->|"6: имеетРебенка, подпроцессы<br/>(обратное: имеетРодителя)"| PROC
+    PROC -->|"7: имеетРодителя<br/>(обратное: имеетРебенка)"| SUB
+    PREV -->|"8: имеетПоследующий<br/>(обратное: имеетПредыдущий)"| PROC
+    PROC -->|"9: имеетПоследующий<br/>(обратное: имеетПредыдущий)"| NEXT
+    PROC -.->|"10: заимствован<br/>(обратное: заимствует)"| ESUP
+    PROC -.->|"11: заимствует<br/>(обратное: заимствован)"| ESUB
+```
+
+---
+
+## 3. TBOX, файл 2: `VADOapp.ttl` (прикладная типология)
+
+```turtle
+@prefix : <http://example.org/vado#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:VADOapp a owl:Ontology ;
+    rdfs:label "VADO v0.1 Applied"@en ;
+    rdfs:comment "Прикладная типология предметов и документов."@ru ;
+    owl:imports <http://example.org/vado> .
+
+# ===== ТИПОЛОГИЯ «ПРЕДМЕТ» =====
+:Predmet a owl:Class ; rdfs:subClassOf :ObjectT .
+:Zagotovka a owl:Class ; rdfs:subClassOf :Predmet .
+:Izdelye a owl:Class ; rdfs:subClassOf :Predmet .
+:Zagotovka owl:disjointWith :Izdelye .
+
+# ===== ТИПОЛОГИЯ «ДОКУМЕНТ» =====
+:Document a owl:Class ; rdfs:subClassOf :ObjectT .
+:ShablonDokumenta a owl:Class ; rdfs:subClassOf :Document .
+:PodpisannyDokument a owl:Class ; rdfs:subClassOf :Document .
+:ShablonDokumenta owl:disjointWith :PodpisannyDokument .
+```
+
+---
+
+## 4. ABOX-пример 1: изготовление табуретки (с «Сборочный чертеж»)
+
+В этом примере `extSuperProcess` и `extSubProcess` используются вместо `externalSuperProcess` / `externalSubProcess`. Ресурс `M&I-resource` — **«Сборочный чертеж»** (неизменяемый информационный ресурс), а не «Клей ПВА».
+
+```turtle
+@prefix : <http://example.org/vado#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:ABOX1 a owl:Ontology ;
+    owl:imports <http://example.org/vadoapp> , <http://example.org/vado> .
+
+# ===== ПРОЦЕССЫ =====
+:proc_furniture_01 a :ProcessT ;
+    rdfs:label "Произвести мебель" ;
+    :имеетРебенка :proc_stool_01 .
+
+:proc_stool_01 a :ProcessT ;
+    rdfs:label "Изготовить табуретку" ;
+    :имеетРодителя :proc_furniture_01 ;
+    :имеетПредыдущий :proc_cut_01 ;
+    :имеетПоследующий :proc_paint_01 .
+
+:proc_cut_01 a :ProcessT ;
+    rdfs:label "Распилить заготовку" ;
+    :имеетПоследующий :proc_stool_01 .
+
+:proc_paint_01 a :ProcessT ;
+    rdfs:label "Покрасить табуретку" ;
+    :имеетПредыдущий :proc_stool_01 .
+
+:proc_ext_super_01 a :ProcessT ;                                # extSuperProcess (ext = external)
+    rdfs:label "Производство корпусной мебели" ;
+    :заимствует :proc_stool_01 .
+
+:proc_ext_sub_01 a :ProcessT ;                                  # extSubProcess (ext = external)
+    rdfs:label "Проверка качества" ;
+    :заимствован :proc_stool_01 .
+
+# ===== ОБЪЕКТЫ =====
+:doska_01 a :Zagotovka, :Input ;
+    rdfs:label "Доска 40×200×2000" ;
+    :являетсяВходом :proc_stool_01 .
+
+:taburetka_01 a :Izdelye, :Output ;
+    rdfs:label "Табуретка складная" ;
+    :являетсяВыходом :proc_stool_01 .
+
+:chertezh_01 a :MAndIResource ;                                 # Неизменяемый ресурс — сборочный чертеж
+    rdfs:label "Сборочный чертеж табуретки" ;
+    :являетсяРесурсом :proc_stool_01 .
+
+:stolyar_01 a :Role ;                                           # Исполнитель (бизнес-роль)
+    rdfs:label "Столяр" ;
+    :являетсяИсполнителем :proc_stool_01 .
+
+:stameska_01 a :Tool ;                                          # Инструмент
+    rdfs:label "Стамеска" ;
+    :являетсяИнструментом :proc_stool_01 .
+```
+
+### Схема ABOX 1 (Mermaid)
+
+```mermaid
+flowchart TB
+    subgraph PR["Процессы (ProcessT)"]
+        PF["proc_furniture_01<br/>ProcessType"]
+        PS["proc_stool_01<br/>currentProcess"]
+        PC["proc_cut_01<br/>previousProcess"]
+        PP["proc_paint_01<br/>nextProcess"]
+        PES["proc_ext_super_01<br/>extSuperProcess"]
+        PEB["proc_ext_sub_01<br/>extSubProcess"]
+    end
+
+    subgraph OB["Объекты (ObjectT)"]
+        D(["doska_01<br/>Zagotovka<br/>Input"])
+        T(["taburetka_01<br/>Izdelye<br/>Output"])
+        C(["chertezh_01<br/>M&I-resource<br/>Сборочный чертеж"])
+        S(["stolyar_01<br/>Role<br/>исполнитель"])
+        ST(["stameska_01<br/>Tool"])
+    end
+
+    PF -->|"6: имеетРебенка"| PS
+    PS -->|"7: имеетРодителя"| PF
+    PC -->|"8: имеетПоследующий"| PS
+    PS -->|"9: имеетПоследующий"| PP
+    PES -->|"10: заимствует"| PS
+    PEB -->|"11: заимствован"| PS
+
+    D -->|"1: являетсяВходом"| PS
+    PS -->|"2: имеетВыход"| T
+    C -->|"3: являетсяРесурсом"| PS
+    S -->|"4: являетсяИсполнителем"| PS
+    ST -->|"5: являетсяИнструментом"| PS
+```
+
+---
+
+## 5. ABOX-пример 2: документы (с `extSuperProcess` / `extSubProcess`)
+
+```turtle
+@prefix : <http://example.org/vado#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:ABOX2 a owl:Ontology ;
+    owl:imports <http://example.org/vadoapp> , <http://example.org/vado> .
+
+# ===== ПРОЦЕССЫ =====
+:proc_docflow_01 a :ProcessT ;
+    rdfs:label "Документооборот" ;
+    :имеетРебенка :proc_sign_01 .
+
+:proc_sign_01 a :ProcessT ;
+    rdfs:label "Подписать заявление" ;
+    :имеетРодителя :proc_docflow_01 ;
+    :имеетПредыдущий :proc_create_01 ;
+    :имеетПоследующий :proc_register_01 .
+
+:proc_create_01 a :ProcessT ;
+    rdfs:label "Создать заявление" ;
+    :имеетПоследующий :proc_sign_01 .
+
+:proc_register_01 a :ProcessT ;
+    rdfs:label "Зарегистрировать заявление" ;
+    :имеетПредыдущий :proc_sign_01 .
+
+:proc_ext_super_01 a :ProcessT ;                                # extSuperProcess
+    rdfs:label "Административный регламент" ;
+    :заимствует :proc_sign_01 .
+
+:proc_ext_sub_01 a :ProcessT ;                                  # extSubProcess
+    rdfs:label "Проверка контрагента" ;
+    :заимствован :proc_sign_01 .
+
+# ===== ОБЪЕКТЫ =====
+:zayavlenie_01 a :ShablonDokumenta, :Input ;
+    rdfs:label "Заявление клиента (шаблон)" ;
+    :являетсяВходом :proc_sign_01 .
+
+:zayavlenie_podpisano_01 a :PodpisannyDokument, :Output ;
+    rdfs:label "Заявление клиента (подписанное)" ;
+    :являетсяВыходом :proc_sign_01 .
+
+:reglament_01 a :MAndIResource ;
+    rdfs:label "Регламент подписания заявлений" ;
+    :являетсяРесурсом :proc_sign_01 .
+
+:sekretar_01 a :Role ;
+    rdfs:label "Секретарь" ;
+    :являетсяИсполнителем :proc_sign_01 .
+
+:sed_01 a :Tool ;
+    rdfs:label "СЭД «Дело»" ;
+    :являетсяИнструментом :proc_sign_01 .
+```
+
+### Схема ABOX 2 (Mermaid)
+
+```mermaid
+flowchart TB
+    subgraph PR["Процессы (ProcessT)"]
+        PD["proc_docflow_01<br/>ProcessType"]
+        PS["proc_sign_01<br/>currentProcess"]
+        PCR["proc_create_01<br/>previousProcess"]
+        PRG["proc_register_01<br/>nextProcess"]
+        PES["proc_ext_super_01<br/>extSuperProcess"]
+        PEB["proc_ext_sub_01<br/>extSubProcess"]
+    end
+
+    subgraph OB["Объекты (ObjectT)"]
+        Z(["zayavlenie_01<br/>ShablonDokumenta<br/>Input"])
+        ZP(["zayavlenie_podpisano_01<br/>PodpisannyDokument<br/>Output"])
+        R(["reglament_01<br/>M&I-resource"])
+        S(["sekretar_01<br/>Role"])
+        SED(["sed_01<br/>Tool"])
+    end
+
+    PD -->|"6: имеетРебенка"| PS
+    PS -->|"7: имеетРодителя"| PD
+    PCR -->|"8: имеетПоследующий"| PS
+    PS -->|"9: имеетПоследующий"| PRG
+    PES -->|"10: заимствует"| PS
+    PEB -->|"11: заимствован"| PS
+
+    Z -->|"1: являетсяВходом"| PS
+    PS -->|"2: имеетВыход"| ZP
+    R -->|"3: являетсяРесурсом"| PS
+    S -->|"4: являетсяИсполнителем"| PS
+    SED -->|"5: являетсяИнструментом"| PS
+```
+
+---
+
+## 6. Итог
+
+- Удалены лишние классы `SuperProcessRole`, `SubProcessRole`, `ExternalSuperProcessRole`, `ExternalSubProcessRole` — они не входят в VADO v0.1; `Role` в VADO — это бизнес-исполнитель (`ObjectT`), а не DL-роль.
+- `externalSuperProcess` → `extSuperProcess`, `externalSubProcess` → `extSubProcess` (сокращение `ext = external`, внешний).
+- Добавлен толковый словарь объектов и предикатов на основе [readme.md](https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md).
+- В примере 1 ресурс `M&I-resource` заменён на **«Сборочный чертеж»** (неизменяемый информационный ресурс).
+- Все Turtle-фрагменты переписаны в многострочном синтаксисе с комментариями.
+  

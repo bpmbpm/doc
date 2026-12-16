@@ -7,7 +7,9 @@
 -  https://en.wikipedia.org/wiki/Process_ontology
 
 ## also
-- https://github.com/bpmbpm/doc/tree/main/LD2/BPM ; https://github.com/bpmbpm/doc/tree/main/BPM/notation/VAD3onto
+- https://github.com/bpmbpm/doc/tree/main/LD2/BPM 
+- https://github.com/bpmbpm/doc/tree/main/BPM/notation/VAD3onto
+  - https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/term/process_upper1a.md
 
 ## 1
 Эти формулировки относятся к онтологическому моделированию систем (скорее всего, это пересказ или модификация определений из Object-Process Methodology — OPM, стандарт ISO 19450, автор Дов Дори). [1] (https://en.wikipedia.org/wiki/Object_Process_Methodology), [2] (https://www.opmstudio.net/learn)

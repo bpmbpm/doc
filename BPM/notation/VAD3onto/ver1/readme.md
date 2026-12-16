@@ -83,7 +83,7 @@ online version (#VAD): https://docs.aris.com/10.0.27.0/yay-method-reference/en/#
 
 Особенности: 
 - в ARIS: **Process = Function** ( = операция, действие и т.п.), что есть "правильно" (как и в IDEF и других ранних и исходно академических \ научных учениях о BPM), т.е. это аналог математической функции со "всеми вытекающими" (область значений \ определений и т.п.).
-  - https://github.com/bpmbpm/doc/blob/main/METAMODEL/PROCESS/function.md
+  - https://github.com/bpmbpm/doc/blob/main/METAMODEL/PROCESS/function.md Кстати на Fig.13 ошибка: Слева от function должен быть Material Input вместо Output.
   - https://github.com/bpmbpm/doc/blob/main/BPM/ARIS/SCHEER/BASE/ARIS_10-0sr3_Method_Reference.pdf
   - фрагмент из `п. 4.1.1.1 Дерево функций (Function tree)` из [2. Бизнес-функция и Бизнес-процесс в BPM-библии](https://habr.com/ru/articles/763910/)  
 - в ARIS (таблицы из ARIS_Method_Reference.pdf):

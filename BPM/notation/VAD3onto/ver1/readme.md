@@ -82,8 +82,11 @@ online version (#VAD): https://docs.aris.com/10.0.27.0/yay-method-reference/en/#
 В Method_Reference в части VAD содержится около 70 утверждений. В VADO v0.1 используется схожая, но более строгая и обобщенная конструкция: 11 явно заданных утверждений и ссылка на блок "Свойства".  
 
 Особенности: 
-- в ARIS: **Process = Function** ( = операция, действие и т.п.), что есть "правильно" (как и в IDEF и других ранних и исходно академических \ научных учениях о BPM), т.е. это аналог математической функции со "всеми вытекающими" (область значений \ определений и т.п.).  
-- в ARIS:
+- в ARIS: **Process = Function** ( = операция, действие и т.п.), что есть "правильно" (как и в IDEF и других ранних и исходно академических \ научных учениях о BPM), т.е. это аналог математической функции со "всеми вытекающими" (область значений \ определений и т.п.).
+  - https://github.com/bpmbpm/doc/blob/main/METAMODEL/PROCESS/function.md
+  - https://github.com/bpmbpm/doc/blob/main/BPM/ARIS/SCHEER/BASE/ARIS_10-0sr3_Method_Reference.pdf
+  - фрагмент из `п. 4.1.1.1 Дерево функций (Function tree)` из [2. Бизнес-функция и Бизнес-процесс в BPM-библии](https://habr.com/ru/articles/763910/)  
+- в ARIS (таблицы из ARIS_Method_Reference.pdf):
   - Source object type = Subject (Субъект, подлежащее)
   - Relationship type (active) = Predicate (отношение, сказуемое, что делает подлежащее)
   - Relationship type (passive) = Inverse predicate (обратный предикат)

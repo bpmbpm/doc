@@ -222,10 +222,10 @@ Input \ Output, Resource (M&I, Role, Tool)
   - хотя бывают и *Субъект — Объект — Предикат (глагол-сказуемое)* см. [Синтаксис баскского языка](https://www.lexicons.ru/modern/b/basque/eusk-syntax.html)
 - SUO-KIF (язык в SUMO) *предикат - субъект - объект* (LISP - функция, s-выражение: `предикат (аргумент, результат)`)  
 `(instance-of ?OBJECT ?OBJECTTYPE)` - `OBJECT` есть экземпляр класса `OBJECTTYPE` см. https://ryk-kypc2.narod.ru/ontotez.pdf
-  - В KIF (Knowledge Interchange Format) и в его диалектах (включая SUO‑KIF для SUMO) используется префиксная нотация, типичная для LISP:
+  - В KIF (Knowledge Interchange Format) и в его диалектах (включая SUO‑KIF для SUMO) используется префиксная нотация, типичная для LISP. RDF vs KIF:
     - RDF: :a11 :instanceOf :ClassA . → триплет (a11, instanceOf, ClassA)
     - KIF: (instance-of a11 ClassA) → предикат instance-of с двумя аргументами, первый тут экземпляр класса, второй класс
-  вообще есть много разных "диалектов логики" для выражения "смыслов" (знаний), т.е. один и тот же смысл можно переписать в разных семантических нотациях (языках).  
+  вообще кроме RDF и KIF есть много разных "диалектов логики" для выражения "смыслов" (знаний), т.е. один и тот же смысл можно переписать в разных семантических нотациях (языках).  
   
 ## 7 links
 В основе Онтология VAD, VADO version 0.1 использован ARIS VAD 

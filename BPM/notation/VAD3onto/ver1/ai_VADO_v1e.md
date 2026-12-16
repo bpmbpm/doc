@@ -1,8 +1,6 @@
 # VADO v0.1
 Введение: https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md
 
-Ниже — расширенная редакция **VADO v0.1**, в которой базовые конструкции онтологии явно соотнесены с верхнеуровневой онтологией **SUMO** (разделение `Process` / `Object`) и с метамоделью **ARIS VAD**, а также собраны все ранее согласованные уточнения (`extSuperProcess` / `extSubProcess`, толковый словарь, критерий `Input` vs `M&I-resource`, ограничения VAD-вида).
-
 ---
 
 ## 1. Концептуальные основания: VADO как фрагмент Process Ontology и SUMO
@@ -572,9 +570,4 @@ flowchart TB
 
 ---
 
-## 13. Итог
 
-- VADO v0.1 явно привязана к **SUMO**: `ProcessT` и `ObjectT` — проекции `Process` и `Object`, их взаимоисключение — проекция `(disjoint Object Process)`.
-- Дана **аналогия с ARIS VAD**: `Function` vs `ProcessT`, 11 утверждений vs ~70, `Role` vs `Organizational unit`.
-- Сохранены все ранее согласованные уточнения: `extSuperProcess` / `extSubProcess`, критерий `Input` vs `M&I-resource`, подклассы состояний, `owl:imports`, толковый словарь.
-- TBOX и ABOX-примеры приведены в многострочном Turtle с комментариями; Mermaid-схемы используют `<br/>`.

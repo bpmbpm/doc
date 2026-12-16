@@ -623,5 +623,95 @@ flowchart TB
 - [Description Logics — an overview (ScienceDirect)](https://www.sciencedirect.com/topics/computer-science/description-logics) — определение ролей как бинарных отношений.
 - [A Description Logic Primer (arXiv)](https://ar5iv.labs.arxiv.org/html/1201.4089) — концепты и роли в DL.
 
+## 1.2
+Да, в семантике дескрипционных логик (DL) **роль (role) — это бинарный предикат**, то есть бинарное отношение между двумя индивидами. Но с несколькими важными уточнениями: «предикат» в RDF/Turtle и «роль» в DL — не полностью совпадающие понятия. Ниже — разбор.
+
+---
+
+### 1. Соответствие DL ↔ логика первого порядка ↔ OWL/RDF
+
+| DL | Логика первого порядка (FOL) | OWL 2 | RDF/Turtle |
+|---|---|---|---|
+| Концепт (Concept, Class) | Унарный предикат `C(x)` | `owl:Class` | Класс (ресурс), используемый в `rdf:type` |
+| **Роль (Role)** | **Бинарный предикат `R(x, y)`** | `owl:ObjectProperty` | Предикат в тройке `s p o` |
+| Индивид (Individual) | Константа `a` | `owl:NamedIndividual` | Субъект/объект тройки |
+| Конкретная роль (Concrete role) / data property | Бинарный предикат `D(x, literal)` | `owl:DatatypeProperty` | Предикат с литералом в объекте |
+
+Формально интерпретация DL задаётся как пара `(Δ^I, ·^I)`, где `Δ^I` — домен, а `·^I` — функция интерпретации:
+- для концепта `C`: `C^I ⊆ Δ^I` (унарное отношение);
+- для роли `R`: `R^I ⊆ Δ^I × Δ^I` (бинарное отношение);
+- для индивида `a`: `a^I ∈ Δ^I`.
+
+Именно поэтому в литературе роль часто называют **бинарным предикатом** или **бинарным отношением** ([Baader et al., The Description Logic Handbook](https://www.cambridge.org/core/books/description-logic-handbook/)); в [A Description Logic Primer (arXiv:1201.4089)](https://ar5iv.labs.arxiv.org/html/1201.4089) прямо сказано, что DL — это фрагмент логики первого порядка с унарными и бинарными предикатами.
+
+---
+
+### 2. Где аналогия «роль = предикат» ломается
+
+**2.1. Не каждый предикат RDF — роль DL.**
+- **Object property** (`owl:ObjectProperty`) — это роль DL. Пример из VADO: `:являетсяВходом`, `:имеетРодителя`.
+- **Datatype property** (`owl:DatatypeProperty`) — в DL это «конкретная роль» (concrete role) или data property: связывает индивида с литералом (`xsd:string`, `xsd:integer`), а не с индивидом. В строгом DL-смысле это не роль над `Δ^I × Δ^I`.
+- **Annotation property** (`owl:AnnotationProperty`) — вообще не участвует в DL-семантике; это метаданные (например, `rdfs:label`, `rdfs:comment`). В RDF-тройке это предикат, но в DL-интерпретации ему ничего не соответствует.
+- `rdf:type` — в RDF это предикат, но в DL-синтаксисе это не роль, а отношение принадлежности классу (`a : C`).
+
+**2.2. Обратные роли.**
+В DL есть inverse role `R^-`: `(R^-)^I = {(y, x) | (x, y) ∈ R^I}`. В OWL это выражается через `owl:inverseOf`. В VADO:
+```turtle
+:являетсяВходом owl:inverseOf :имеетВход .
+```
+`R^-` не является отдельным «именованным предикатом» в DL-синтаксисе, но семантически это тоже бинарное отношение.
+
+**2.3. Иерархия ролей и характеристики ролей.**
+В DL роли могут образовывать иерархию (`R ⊑ S`), быть транзитивными, функциональными, симметричными, рефлексивными, асимметричными, иррефлексивными, непересекающимися (`R ⊓ S ⊑ ⊥`), а также участвовать в цепочках ролей (`R ∘ S ⊑ T`). В OWL это соответствующие аксиомы object property. Пример из VADO:
+```turtle
+:RestrParentMax1 a owl:Restriction ;
+    owl:onProperty :имеетРодителя ;
+    owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass :ProcessT .
+```
+Здесь `:имеетРодителя` — роль DL, а ограничение кардинальности — аксиома TBox о роли.
+
+**2.4. Роль в DL vs бизнес-роль `Role` в VADO.**
+В VADO класс `:Role` — это **концепт** (класс), обозначающий исполнителя (столяр, секретарь). Это **не** DL-роль, а унарный предикат `Role(x)`. DL-роль в VADO — это, например, `:являетсяИсполнителем` (бинарный предикат `являетсяИсполнителем(x, y)`). Именно это смешение и привело к ошибочному введению классов `SuperProcessRole` и т.п.
+
+---
+
+### 3. Пример из VADO
+
+```turtle
+:являетсяВходом a owl:ObjectProperty ;   # DL-роль (бинарный предикат)
+    rdfs:domain :Input ;
+    rdfs:range :ProcessT ;
+    owl:inverseOf :имеетВход .
+```
+
+В FOL-чтении:
+- `∀x, y: являетсяВходом(x, y) → Input(x) ∧ ProcessT(y)` (из domain/range);
+- `∀x, y: имеетВход(x, y) ↔ являетсяВходом(y, x)` (из inverseOf).
+
+ABox-факт:
+```turtle
+:doska_01 :являетсяВходом :proc_stool_01 .
+```
+читается как `являетсяВходом(doska_01, proc_stool_01)` — бинарный предикат.
+
+---
+
+### 4. Итог
+
+- **Да**, в DL роль — это бинарный предикат (бинарное отношение `R^I ⊆ Δ^I × Δ^I`), и в OWL ей соответствует `owl:ObjectProperty`.
+- **Но** не любой предикат RDF/Turtle является ролью DL: datatype properties — это «конкретные роли», annotation properties вообще вне DL-семантики, а `rdf:type` — не роль, а принадлежность классу.
+- В VADO `:Role` — это **класс** (концепт), а **роли DL** — это объектные свойства `:являетсяИсполнителем`, `:являетсяВходом`, `:имеетРодителя` и т.д.
+
+---
+
+### Источники
+
+- [Baader, Calvanese, McGuinness, Nardi, Patel-Schneider (eds.). The Description Logic Handbook](https://www.cambridge.org/core/books/description-logic-handbook/) — базовое определение концептов, ролей, индивидов.
+- [Krötzsch, Simančík, Horrocks. A Description Logic Primer (arXiv:1201.4089)](https://ar5iv.labs.arxiv.org/html/1201.4089) — DL как фрагмент FOL с унарными и бинарными предикатами.
+- [W3C OWL 2 Primer](https://www.w3.org/TR/owl2-primer/) — object properties как роли, data properties, annotation properties.
+- [W3C OWL 2 Structural Specification, §8 Property Restrictions](https://www.w3.org/TR/owl2-syntax/#Property_Restrictions) — квалифицированные кардинальности, `owl:onProperty`, `owl:onClass`.
+- [W3C OWL 2 Structural Specification, §9 Object Properties](https://www.w3.org/TR/owl2-syntax/#Object_Properties) — inverse, transitive, functional, disjoint object properties.
+  
   https://chat.deepseek.com/a/chat/s/7b1243ad-6817-4eaa-b33e-57a117e911b6
   

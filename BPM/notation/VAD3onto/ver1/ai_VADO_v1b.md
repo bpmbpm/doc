@@ -478,4 +478,72 @@ classDiagram
 - **Mermaid:** предложен `classDiagram` с разными стереотипами для `ProcessT` и `ObjectT`, чтобы избежать слипания названий.
 - **Список источников** расширен (ARIS docs, W3C, Springer, академические материалы); Habr и GitHub исключены.
 
+ ## 1.1
+@prefix в Turtle — это сокращение для IRI. Он не импортирует содержимое другой онтологии.  
+Если написать @prefix vado: <http://example.org/vado#> и затем использовать vado:ProcessT, это лишь означает, что термин vado:ProcessT имеет указанный IRI. Но аксиомы (например, rdfs:subClassOf, owl:disjointWith) из файла VADO.ttl не будут видны в текущем графе, если файл не импортирован. 
+
+но ведь в vado не импортированы owl: а объявлены префиксом:
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+и тем не менее все правила заимствуются. 
+Может просто в ABox нужно также добавить  @prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+---
+
+Вы правы в наблюдении: в файле `VADO` нет `owl:imports` для самого `owl:`, `rdf:`, `rdfs:`, но правила из этих словарей «работают». Однако это **не аналогичный случай**. Разница принципиальная: `owl:`, `rdf:`, `rdfs:` — это **встроенные (built-in) словари**, чьи аксиомы являются частью самой семантики OWL/RDF и доступны любому ризонеру автоматически. А `VADO` — это **пользовательская онтология**, её аксиомы не встроены ни в один стандарт, поэтому без явного импорта они не попадут в граф.
+
+### 1. Почему `owl:` «работает» без импорта
+
+`@prefix owl: <http://www.w3.org/2002/07/owl#>` — это только синтаксическое сокращение для IRI. Но за этим IRI стоит **стандартный словарь OWL**, семантика которого определена в спецификациях W3C. Когда вы пишете:
+
+```turtle
+:ProcessT owl:disjointWith :ObjectT .
+```
+
+ризонер **знает**, что означает `owl:disjointWith` — не потому, что вы где-то импортировали «онтологию OWL», а потому что это **встроенный примитив языка OWL**. Аналогично `rdfs:subClassOf`, `rdf:type`, `owl:inverseOf` — это часть базовой семантики, а не содержимое отдельного файла, который нужно загружать.
+
+Иными словами, `owl:`, `rdf:`, `rdfs:` — это **словарный запас самого языка**, а не импортируемые модули. Их не нужно импортировать, как не нужно «импортировать» ключевые слова `class` или `if` в языке программирования.
+
+### 2. Почему `VADO` без импорта не «работает»
+
+`VADO` — это **пользовательская онтология**, вы её создали. Её аксиомы (`:ProcessT owl:disjointWith :ObjectT`, `:RestrParentMax1 a owl:Restriction`, и т.д.) **не являются частью стандарта OWL**. Ризонер не может знать о них, если они не загружены в модель. `@prefix vado: <http://example.org/vado#>` лишь сокращает запись IRI, но **не говорит ризонеру**: «загрузи файл по этому адресу и включи его аксиомы».
+
+Именно для этого существует `owl:imports`:
+
+> «Instead of requiring the copying of this information, OWL allows the import of the contents of entire ontologies in other ontologies, using import statements».
+
+То есть `owl:imports` — это **семантическая директива**: «включи аксиомы другой онтологии в мою модель». Согласно OWL 2 Structural Specification, импорт даёт доступ к «entities, expressions, and axioms» импортируемой онтологии, обеспечивая модульность.
+
+### 3. Что произойдёт, если в ABox добавить только `@prefix owl:`
+
+Если в ABox написать:
+
+```turtle
+@prefix : <http://example.org/vado#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+:proc_stool_01 a :ProcessT ;
+    :имеетРодителя :proc_furniture_01 .
+```
+
+то:
+- `owl:` и `:ProcessT` будут корректно развёрнуты в полные IRI;
+- но **аксиомы из `VADO.ttl`** (что `:ProcessT` — класс, что `:RestrParentMax1` — ограничение, что `:ProcessT rdfs:subClassOf :RestrParentMax1`) **не будут загружены**. Ризонер увидит только те триплеты, которые явно записаны в ABox. Он не узнает, что `:ProcessT` имеет ограничение на кардинальность, потому что это ограничение описано в другом файле, который не импортирован.
+
+`@prefix owl:` решает только проблему **сокращения записи**, но не проблему **загрузки аксиом**. Для второго нужен `owl:imports`.
+
+### 4. Ссылки на источники
+
+| Источник | Что подтверждает | Ссылка |
+|---|---|---|
+| **OWL 2 Web Ontology Language Primer (W3C), раздел 6** | Прямо противопоставляет `@prefix` (синтаксис) и `owl:imports` (семантический импорт): «Instead of requiring the copying of this information, OWL allows the import of the contents of entire ontologies… using import statements» | [w3.org/TR/owl2-primer/#6](https://www.w3.org/TR/owl2-primer/#6) |
+| **OWL 2 Structural Specification, раздел 3.4 «Imports»** | Импорт даёт доступ к «entities, expressions, and axioms» другой онтологии; это механизм модульности | [w3.org/TR/owl2-syntax/#Imports](https://www.w3.org/TR/owl2-syntax/#Imports) |
+| **RDF 1.1 Turtle (W3C), раздел 2.4** | `@prefix` — это директива, которая «associates a prefix label with an IRI»; она только сокращает запись, а не загружает содержимое | [w3.org/TR/turtle/#sec-prefix](https://www.w3.org/TR/turtle/#sec-prefix) |
+
+### 5. Вывод
+
+- `@prefix owl:` работает не потому, что «импортирует OWL», а потому что `owl:` — **встроенный словарь языка**, чья семантика задана стандартом.
+- `@prefix vado:` не импортирует `VADO` — это лишь сокращение IRI.
+- Чтобы ABox «увидел» аксиомы `VADO`, нужен `owl:imports <http://example.org/vado>`.
+- Добавление `@prefix owl:` в ABox **не заменяет** импорт `VADO`; оно лишь позволяет использовать сокращения для встроенных терминов OWL.
+
   

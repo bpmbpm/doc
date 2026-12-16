@@ -1,18 +1,18 @@
 # VADO v0.1
-Введение: https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md
+Введение показано в https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md
 
 ---
 
 ## 1. Концептуальные основания: VADO как фрагмент Process Ontology и SUMO
 
-Согласно [readme.md](https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md), VADO v0.1 — это **фрагмент Process Ontology**, а та, в свою очередь, — фрагмент **Upper Ontology**. В качестве верхнеуровневой онтологии выбрана **SUMO** (Standard Upper Merged Ontology).
+Согласно [readme.md](https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md), VADO v0.1 — это **фрагмент Process Ontology** (будущей), а та, в свою очередь, — фрагмент (видимо новой, процессно-ориентированной) **Upper Ontology**. В качестве верхнеуровневой онтологии можно как пример, т.е. "условно", считать **SUMO** (Standard Upper Merged Ontology).
 
 В SUMO ветка `Physical` разделяется на два **взаимоисключающих** класса:
 
-- **`Object`** — сущность, которая «continues through time»; все её пространственные части присутствуют одновременно. Формально: «anything that lasts for a time but is not a Process».
-- **`Process`** — сущность, которая «happens rather than endures»; она имеет **временные части (stages)**, а не пространственные. Формально: «anything that lasts for a time but is not an Object».
+- **`Object`** — сущность, которая «continues through time»; все её пространственные части присутствуют одновременно. 
+- **`Process`** — сущность, которая «happens rather than endures»; она имеет **временные части (stages)**, а не пространственные. 
 
-В SUMO явно зафиксировано: `(disjoint Object Process)`.
+В SUMO явно зафиксировано: `(disjoint Object Process)`. disjoint - это функция \ предикат, которая устанавливает, что два понятия (Object Process) - взаимоисключающие. 
 
 | SUMO | Смысл | Соответствие в VADO v0.1 |
 |---|---|---|
@@ -21,6 +21,8 @@
 | `Object` | Статическая сущность, части которой существуют одновременно | `ObjectT` |
 | `IntentionalProcess` | Намеренный процесс (аналог бизнес-процесса) | `ProcessT` в бизнес-контексте |
 | `NaturalProcess` | Природный процесс, независимый от намерений | Не входит в VAD-вид |
+
+`IntentionalProcess` - это синоним "нашего" бизнес-процесс, см. intentionalProcess в https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/term/process_upper1a.md 
 
 **Практический вывод:** `ProcessT owl:disjointWith ObjectT` в VADO — это не произвольное решение, а проекция SUMO-аксиомы `(disjoint Object Process)`. В комментариях Turtle ниже это явно указано.
 
@@ -39,7 +41,8 @@
 | Вход/выход | `Product/Service`, `Technical term` | `Input` / `Output` типа `ObjectT` |
 | Заимствование | Прямого аналога нет | `extSuperProcess` / `extSubProcess` (`Adopt`) |
 
-**Ключевое расхождение:** в ARIS VAD есть связи `has as output` и `produces`, различающиеся по семантике (общий выход vs производство `Product/Service`). В VADO v0.1 они сознательно сведены к одной связи `имеетВыход` / `являетсяВыходом`; это упрощение зафиксировано в ограничениях метамодели.
+Примечание. Я так и не понял различие, `has as output` vs `produces`, но раз ИИ настаивает, пусть будет:  
+**Расхождение:** в ARIS VAD есть связи `has as output` и `produces`, различающиеся по семантике (общий выход vs производство `Product/Service`). В VADO v0.1 они сознательно сведены к одной связи `имеетВыход` / `являетсяВыходом`; это упрощение зафиксировано в ограничениях метамодели.
 
 ---
 
@@ -48,7 +51,7 @@
 VAD — это **представление (viewpoint)**, а не полная онтология процесса. За рамками VADO v0.1 остаются:
 
 - **События** (входные, промежуточные, выходные) — они входят в онтологию процесса (например, EPC), но не в VAD-вид.
-- **Логические развилки** `AND` / `OR` / `XOR` детального workflow.
+- **Логические развилки** `AND` / `OR` / `XOR` детального workflow, детальнее http://www.workflowpatterns.com/
 - **Состояния** объектов в явном виде (они присутствуют в EPC); в VADO v0.1 состояния моделируются **подклассами** (`Заготовка` / `Изделие`, `ШаблонДокумента` / `ПодписанныйДокумент`).
 
 ---

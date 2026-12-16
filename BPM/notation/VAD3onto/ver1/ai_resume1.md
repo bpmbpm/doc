@@ -1,8 +1,13 @@
 ## 1
 https://chat.deepseek.com/a/chat/s/7b1243ad-6817-4eaa-b33e-57a117e911b6  
+
+Prompt: покажи суть и недостатки Онтология VAD, VADO version 0.1 https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md 
+
+---
+
 Ниже — разбор варианта онтологии `Process.VAD` (Онтология VAD, VADO version 0.1), его сравнение с ARIS VAD, плюсы и минусы, а также перерисованная схема в Mermaid.
 
-https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md Онтология VAD, VADO version 0.1
+
 
 ---
 

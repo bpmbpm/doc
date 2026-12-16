@@ -221,3 +221,256 @@ Prompt: Изучи новую редакцию, укажи какие вопро
 | Связь с `ProcessTree` | **Новое замечание** (не формализована) |
 
 Рекомендуется добавить в README явные оговорки по `has as output`/`produces` и по `Tool`/`Application system type`, а также формализовать кардинальности для всех предикатов и определить класс `TimeT`. Для учёта состояний документов наиболее гибким выглядит вариант 2 (ситуации с временными интервалами), который хорошо сочетается с процессной онтологией и позволяет хранить историю изменений.
+
+## 1.1
+Prompt: 1  Ввести разделение hasOutput и produces. Добавить два предиката: hasOutput (общий выход) и produces (специализированный для Product/Service), с соответствующими обратными.
+
+Дай детальный анализ. В чем отличие? Ведь процесс имеет выход - он же результат и неважно что там, качественный продукт или брак. Все это выход \ результат (результат процесса). 
+Функция «Обработать заказ» - что значит ERM attribute «Статус заказа»? В любом случае на выходе будет объект Заказ в каком-либо новом состоянии. Атрибут не может быть выходом процесса - выход всегда объект, а объект как раз имеет какой-либо атрибут. Если замечание остается - приведи больше и подробных примеров. 
+
+---
+
+Ниже — детальный разбор двух вопросов: (1) семантика `has as output` и `produces` в ARIS с цитатами и примерами; (2) моделирование состояний документов в OWL/Turtle с префиксами, комментариями, перечислениями и disjointness, а также ответы на вопросы о `:state_approved` и прямом `:hasState :CreatedState`.
+
+---
+
+## 1. `has as output` vs `produces`: в чём реальное отличие
+
+Ваше исходное утверждение — «выход процесса всегда объект, атрибут не может быть выходом» — **верно для бизнес-семантики VAD**. Однако в ARIS связи `has as output` и `produces` имеют **техническую симуляционную семантику**, и именно в этом их различие.
+
+### 1.1. `has as output` (CT_HAS_OUT) / `is output of`
+
+Согласно ARIS Help, эта связь идёт **от `Function` к `ERM attribute`** и используется для **изменения значения атрибута** в ходе симуляции:
+
+> «Name =has as output. From = "Function" to "ERM attribute". Control = Operator. Type= (:=, +, -, *)»
+
+> «The initial value of such an ERM attribute by connecting it with a "has output of" connection to a function and using a ":=" operator»
+
+То есть `has as output` — это **не «выход продукта»**, а **механизм присвоения/изменения значения атрибута** (ERM attribute), который в ARIS используется для управления маршрутизацией токена в симуляции. Пример из ARIS Help:
+
+> «Use an ERM attribute to control the conditions that determine the paths that a control flow is to pass… Draw a connection of the `has as output` type from the function to the ERM attribute. Enter the operator and the operand»
+
+**Пример:** функция «Проверить кредитную заявку» через `has as output` с оператором `:=` присваивает ERM-атрибуту `creditScore` значение, полученное из входных данных. Этот атрибут затем сравнивается в XOR-развилке и определяет, пойдёт ли токен по ветке «одобрено» или «отказ».
+
+### 1.2. `produces` (CT_PRODUCES) / `is produced by`
+
+Согласно ARIS Help, эта связь идёт **от `Function` к `Capacity resource`** и используется для **увеличения ёмкости ресурса** при выполнении функции:
+
+> «The capacity of a capacity resource is increased if it is linked to a function via a `produces` connection and the function is carried out»
+
+> «Name =produces. From "Function" to "Capacity resource". Control attributes =Quantity. Type = Integer (0 to + infinite)»
+
+То есть `produces` — это **не «производство продукта»**, а **механизм увеличения ёмкости ресурса** в симуляции. Пример:
+
+> «If the Quantity attribute has not been specified, the capacity of the resource is not increased when the function is carried out»
+
+**Пример:** функция «Пополнить склад» через `produces` с `Quantity = 10` увеличивает ёмкость `Capacity resource` «Склад» на 10 единиц при каждом выполнении.
+
+### 1.3. Сводная таблица
+
+| Аспект | `has as output` | `produces` |
+|---|---|---|
+| **Направление** | `Function` → `ERM attribute` | `Function` → `Capacity resource` |
+| **Семантика** | Присвоение/изменение значения атрибута (`:=`, `+`, `-`, `*`) | Увеличение ёмкости ресурса на заданное `Quantity` |
+| **Обратный предикат** | `is output of` (CT_HAS_OUTPUT_OF) | `is produced by` (CT_IS_PRODUCED_BY) |
+| **Роль в симуляции** | Управление маршрутом токена через условия | Управление доступной ёмкостью ресурса |
+| **Пример** | `creditScore := 750` | `Склад +10 единиц` |
+
+### 1.4. Вывод по замечанию
+
+Замечание **остаётся**, но с уточнением: в **VAD-семантике** (бизнес-уровень) выход — это всегда объект (`Product/Service` или `ObjectT`), и ваша модель с одним предикатом `имеетВыход` здесь корректна. Однако в **ARIS-симуляции** существуют две технические связи с разной семантикой, и если VADO претендует на совместимость с ARIS Simulation, стоит либо:
+
+- **явно оговорить** в разделе ограничений, что VADO v0.1 не моделирует симуляционные связи `has as output` (ERM attribute) и `produces` (Capacity resource), либо
+- **ввести** отдельные предикаты `hasAsOutput` (для ERM attribute) и `produces` (для Capacity resource) с пометкой «только для симуляции».
+
+---
+
+## 2. Моделирование состояний документов в OWL/Turtle
+
+### 2.1. Вариант 1 с префиксами и комментариями
+
+```turtle
+@prefix : <http://example.org/vad#> .          # Базовый префикс онтологии
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .  # RDF-синтаксис
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .       # RDFS (label, comment)
+@prefix owl: <http://www.w3.org/2002/07/owl#> .               # OWL-конструкции
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .            # XSD-типы данных
+
+# --- TBOX: классы состояний ---
+:DocumentState a owl:Class .                   # Абстрактный класс состояний документа
+:CreatedState a owl:Class ; rdfs:subClassOf :DocumentState .   # Состояние «создан»
+:ApprovedState a owl:Class ; rdfs:subClassOf :DocumentState .  # Состояние «согласован»
+:SignedState a owl:Class ; rdfs:subClassOf :DocumentState .    # Состояние «утверждён»
+
+# --- TBOX: взаимоисключающие состояния ---
+[] rdf:type owl:AllDisjointClasses ;           # Пустой узел: все классы-члены не пересекаются
+   owl:members ( :CreatedState :ApprovedState :SignedState ) .  # Ни один индивид не может быть одновременно в двух состояниях
+
+# --- TBOX: свойство hasState ---
+:hasState a owl:ObjectProperty ;                # Объектное свойство «имеет состояние»
+    rdfs:domain :Document ;                    # Домен — документ
+    rdfs:range :DocumentState .                # Диапазон — состояние документа
+
+# --- ABOX: документы и их состояния ---
+:doc_001 a :Document ;                         # Документ №1
+    :hasState :state_doc001_approved .         # Его состояние — «согласован» (индивид)
+
+:doc_002 a :Document ;                         # Документ №2
+    :hasState :state_doc002_created .          # Его состояние — «создан»
+
+:state_doc001_approved a :ApprovedState .      # Индивид состояния для doc_001
+:state_doc002_created a :CreatedState .        # Индивид состояния для doc_002
+```
+
+**Пояснения:**
+
+- `owl:AllDisjointClasses` с `owl:members` — это стандартный способ в OWL 2 сказать, что классы `:CreatedState`, `:ApprovedState`, `:SignedState` **попарно не пересекаются**: ни один индивид не может принадлежать одновременно двум из них.
+- `:state_doc001_approved` — это **именованный индивид** (экземпляр класса `:ApprovedState`). Он нужен, потому что в OWL объектное свойство `:hasState` должно указывать на **индивид**, а не на класс. Если написать `:doc_001 :hasState :CreatedState`, где `:CreatedState` — класс, это будет означать «документ имеет состояние, являющееся классом», что не соответствует семантике OWL.
+
+### 2.2. Можно ли задать состояния перечислением и disjointness?
+
+**Да.** Есть два подхода:
+
+**Подход A: перечисление классов через `owl:oneOf` (состояния как индивиды, класс — их множество).**
+
+```turtle
+:DocumentState owl:equivalentClass [
+    a owl:Class ;
+    owl:oneOf ( :CreatedState :ApprovedState :SignedState )
+] .
+```
+
+Здесь `:DocumentState` — это **класс, состоящий ровно из трёх индивидов**. Это не совсем «перечисление классов», а «перечисление индивидов». Для disjointness нужно отдельно указать, что эти индивиды различны (в OWL действует **Unique Name Assumption только при явном указании**; без этого два разных IRI могут обозначать один и тот же индивид):
+
+```turtle
+:CreatedState owl:differentFrom :ApprovedState .
+:ApprovedState owl:differentFrom :SignedState .
+:CreatedState owl:differentFrom :SignedState .
+```
+
+**Подход B: перечисление классов через `owl:oneOf` + `AllDisjointClasses` (если состояния — классы).**
+
+```turtle
+:DocumentState owl:equivalentClass [
+    a owl:Class ;
+    owl:oneOf ( :CreatedState :ApprovedState :SignedState )
+] .
+```
+
+Но `owl:oneOf` в OWL 2 перечисляет **индивидов**, а не классы. Если `:CreatedState` и т.д. — классы, то `owl:oneOf` не подходит. Для классов нужно использовать `AllDisjointClasses` (как в примере выше), а «перечисление» классов в OWL явно не выражается — можно только сказать, что `DocumentState` **эквивалентен объединению** этих классов:
+
+```turtle
+:DocumentState owl:equivalentClass [
+    a owl:Class ;
+    owl:unionOf ( :CreatedState :ApprovedState :SignedState )
+] .
+```
+
+**Вывод:** для вашей задачи (состояния как классы) правильный путь — `AllDisjointClasses` + `unionOf` для полноты, но не `oneOf`. Для состояний как индивидов — `oneOf` + `differentFrom`.
+
+### 2.3. Почему `:state_approved` — это индивид, и что делать с несколькими документами
+
+В OWL свойство `:hasState` имеет диапазон `:DocumentState`. Если `:DocumentState` — класс, то значение `:hasState` должно быть **индивидом** этого класса. Нельзя написать `:doc_001 :hasState :CreatedState`, потому что `:CreatedState` — это класс, а не индивид. OWL-семантика не позволяет объектному свойству указывать на класс (для этого есть `rdf:type` или аннотационные свойства).
+
+Если у вас несколько документов (`doc_001`, `doc_002`, …), у каждого должен быть **свой индивид состояния**:
+
+```turtle
+:doc_001 a :Document ; :hasState :state_doc001_approved .
+:doc_002 a :Document ; :hasState :state_doc002_created .
+:doc_003 a :Document ; :hasState :state_doc003_signed .
+
+:state_doc001_approved a :ApprovedState .
+:state_doc002_created a :CreatedState .
+:state_doc003_signed a :SignedState .
+```
+
+Это **не ошибка и не избыточность**: каждый индивид состояния может иметь свои метаданные (время перехода, ответственного, комментарий), что невозможно, если использовать один общий индивид `:ApprovedState` для всех документов.
+
+**Почему нельзя просто `:doc_001 :hasState :CreatedState`?** Потому что это нарушит семантику OWL: `:hasState` — объектное свойство, его значение должно быть индивидом. `:CreatedState` — класс, и его использование в позиции значения объектного свойства приведёт к тому, что reasoner не сможет корректно классифицировать `:doc_001` (или вы получите неожиданные выводы). Если хотите **не создавать индивиды состояний**, можно использовать **свойства данных** (`hasStateCode "created"`) или **аннотационные свойства**, но это уже другой паттерн.
+
+### 2.4. Пример с несколькими документами и разными состояниями
+
+```turtle
+@prefix : <http://example.org/vad#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# TBOX
+:Document a owl:Class .
+:DocumentState a owl:Class .
+:CreatedState a owl:Class ; rdfs:subClassOf :DocumentState .
+:ApprovedState a owl:Class ; rdfs:subClassOf :DocumentState .
+:SignedState a owl:Class ; rdfs:subClassOf :DocumentState .
+
+[] rdf:type owl:AllDisjointClasses ;
+   owl:members ( :CreatedState :ApprovedState :SignedState ) .
+
+:hasState a owl:ObjectProperty ;
+    rdfs:domain :Document ;
+    rdfs:range :DocumentState .
+
+# ABOX: три документа в разных состояниях
+:doc_001 a :Document ;
+    rdfs:label "Заявление клиента №1" ;
+    :hasState :state_doc001 .
+
+:doc_002 a :Document ;
+    rdfs:label "Договор №2" ;
+    :hasState :state_doc002 .
+
+:doc_003 a :Document ;
+    rdfs:label "Приказ №3" ;
+    :hasState :state_doc003 .
+
+:state_doc001 a :CreatedState ;
+    rdfs:label "Состояние doc_001: создан" .
+
+:state_doc002 a :ApprovedState ;
+    rdfs:label "Состояние doc_002: согласован" .
+
+:state_doc003 a :SignedState ;
+    rdfs:label "Состояние doc_003: утверждён" .
+```
+
+**Что даёт такой подход:**
+
+- Каждый документ имеет **ровно одно** состояние (если добавить SHACL-ограничение `sh:maxCount 1`).
+- Состояния **взаимоисключающие** (благодаря `AllDisjointClasses`).
+- Можно добавить **временные метки** к каждому индивиду состояния (`:state_doc001 :atTime "2024-01-01"^^xsd:dateTime`), не смешивая историю разных документов.
+- Reasoner сможет вывести, что `:doc_001` имеет тип `:Document` и связан с индивидом `:CreatedState`, а не с классом.
+
+---
+
+## 3. Новые замечания и предложения
+
+**Новые замечания:**
+
+- В README не указано, как VADO относится к **симуляционным связям ARIS** (`has as output` → ERM attribute, `produces` → Capacity resource). Если VADO позиционируется как онтология для **бизнес-моделирования**, а не симуляции, это стоит явно оговорить.
+- Для состояний документов в VADO **нет предиката `hasState`** и классов состояний. Если документ — это `ObjectT` (Input/Output), то его состояние (создан/согласован/утверждён) не выражается в текущей метамодели. Это может быть ограничением VAD-вида, но его стоит зафиксировать.
+
+**Предложения по развитию:**
+
+- Ввести в VADO **опциональный модуль состояний** (`:hasState`, `:DocumentState`, `:CreatedState`, `:ApprovedState`, `:SignedState`) с `AllDisjointClasses`.
+- Добавить **SHACL-правила**: у каждого `Document` ровно одно состояние; переходы состояний допустимы только в порядке `Created → Approved → Signed`.
+- Если нужна **история состояний**, использовать реификацию ситуации (situation) с временным интервалом, как обсуждалось ранее.
+
+---
+
+## Итог
+
+| Вопрос | Ответ |
+|---|---|
+| `has as output` vs `produces` | Разные технические связи ARIS: первая — изменение ERM-атрибута (`:=` и др.), вторая — увеличение ёмкости `Capacity resource`. В VAD-семантике выход — объект, но для совместимости с ARIS Simulation стоит оговорить или ввести отдельные предикаты. |
+| Перечисление состояний | `owl:oneOf` — для индивидов; `owl:unionOf` + `AllDisjointClasses` — для классов. |
+| `:state_approved` | Именованный индивид класса `:ApprovedState`, необходимый потому, что объектное свойство `:hasState` требует индивида, а не класс. |
+| `:doc_001 :hasState :CreatedState` | Некорректно в OWL: `:CreatedState` — класс, а не индивид. Нужен индивид состояния для каждого документа. |
+| Несколько документов | У каждого документа свой индивид состояния; это позволяет хранить метаданные и историю. |
+
+link
+- https://docs.aris.com/10.2026.10.0/yay-design-create/en-us/14431-relevant-connections-for-simulation.html#UUID-67780171-d2e1-b2cc-d6a9-5636fbc35a44
+- https://ariscommunity.com/users/terry-bunes/2019-09-11-inputoutput-relationships#1
+- https://km.bsu.by/courses/2015/bp/epc2.pdf
+- etc
+
+

@@ -12,7 +12,7 @@
 ### 6 
 Обзорная статья \ публикация семантике в BPM-системах и формализме ее представления: от таблиц как в ARIS до Semantic BPM. Semantic Repositories, граф знаний, условно: BPM-система на принципах wikidata 
 ### 7
-Описание любого направления из https://github.com/bpmbpm/doc/tree/main/BPM/notation/VAD3onto/ver1#9-evolution
+Исследование и изложение (описание) любого направления из https://github.com/bpmbpm/doc/tree/main/BPM/notation/VAD3onto/ver1#9-evolution
 
 ---
 

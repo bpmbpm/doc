@@ -31,6 +31,8 @@ BPM-система, EA-система и подобное, где есть ре�
 - Semantic Repositories https://gate.ac.uk/wiki/TrainingCourseAug2010/track4-slides/module-15.pdf
 - https://trinidata.ru/tech_tech.htm
 
+---
+
 ## 3 annex
 ### 3.1 Exporting to OWL/RDF
 Анализ BPM-систем (управление бизнес-процессами) и EA (архитектура предприятия), которые имеют выгрузку моделей или онтологий (метамоделей) в форматы RDF \ OWL или иные с формальной семантикой.

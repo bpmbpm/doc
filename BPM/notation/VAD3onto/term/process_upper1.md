@@ -49,11 +49,11 @@ SUMO: `IntentionalProcess` в Sigma  — показывает `disjoint` (вза
 
 Ниже три блока с диалогом с ИИ (perplexity тут меня разочаровал, т.е. он явно халтурил). Да, и `BPM ontology` (как формальная онтология для BPM) - еще "непаханое поле".
 
-#problem 
+## problem 
 см. https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/term/process_upper1a.md#important  
 
 ## 1
-Рассмотри известные upper онтологии и прикладные (прикладные - наиболее релевантные к BPM - business process mgmt), где есть близкий термин "business process".  
+Prompt: Рассмотри известные upper онтологии и прикладные (прикладные - наиболее релевантные к BPM - business process mgmt), где есть близкий термин "business process".  
 Составить список и его ранжируй по наиболее близкому смыслу. К каждому классу указывай родительский (толкование термина + перевод) и все дочерние.  
 Также покажи противопоставление в этих онтологиях к термину "природный процесс" (business process vs "природный процесс"), в том числе через взаимоисключение (Disjointness).    
 
@@ -209,8 +209,12 @@ BusinessProcess ⊓ NaturalProcess ⊑ ⊥
 - [Обзор верхнеуровневых онтологий: SUMO, BFO, DOLCE, UFO, GFO](https://pmc.ncbi.nlm.nih.gov/articles/PMC5816769/) [pmc.ncbi.nlm.nih](https://pmc.ncbi.nlm.nih.gov/articles/PMC5816769/)
 - [ICBO 2022: BFO, DOLCE, SUMO, UFO и natural process](https://ceur-ws.org/Vol-3805/ICBO-2022_paper_9687.pdf) [ceur-ws](https://ceur-ws.org/Vol-3805/ICBO-2022_paper_9687.pdf)
 
+---
+
 ## 2
-Сделай более глубокий анализ (этот недостаточный). Например, в SUMO есть IntentionalProcess.
+Prompt: Сделай более глубокий анализ (этот недостаточный). Например, в SUMO есть IntentionalProcess.
+
+---
 
 Вы правы: предыдущий разбор смешивал BPM-литературу с онтологиями и не раскрывал формальные иерархии. Ниже — более строгий разбор: **UFO, IOF Core, BFO/CCO, SUMO, DOLCE**; отдельно рассмотрены `Business Process` и `Automated Process`, а также место `Natural Process` в иерархии. Важно: в базовом SUMO канонического `BusinessProcess` в просмотренном ядре не обнаружено; ближайшие формальные категории — `IntentionalProcess`, `OrganizationalProcess` и `SocialInteraction`. [ontologyportal](https://www.ontologyportal.org/SUMOhistory/SUMO1.46.txt)
 
@@ -528,8 +532,12 @@ BusinessProcess ⊓ NaturalProcess ⊑ ⊥
 - В SUMO не объявляйте `BusinessProcess` без собственной аксиоматизации; корректнее построить его через `IntentionalProcess`, `OrganizationalProcess` и `SocialInteraction`. [ontologyportal](https://www.ontologyportal.org/SUMOhistory/SUMO1.46.txt)
 - Не используйте BPM-обзорные статьи как онтологии: они полезны для определений, но не дают классов, аксиом и иерархий.
 
+---
+
 ## 3
-В части SUMO: Process (Процесс) содержит подветки: IntentionalProcess и NaturalProcess (их нужно показать в одном дереве). Кроме того, у тебя непонятно определение: IntentionalProcess — интенциональный процесс (нет такого термина в русском языке): процесс, который намеренно приведён в действие когнитивным агентом. По ссылке: https://www.ontologyportal.org/SUMOhistory/SUMO1.46.txt нечего не отображает.
+Prompt: В части SUMO: Process (Процесс) содержит подветки: IntentionalProcess и NaturalProcess (их нужно показать в одном дереве). Кроме того, у тебя непонятно определение: IntentionalProcess — интенциональный процесс (нет такого термина в русском языке): процесс, который намеренно приведён в действие когнитивным агентом. По ссылке: https://www.ontologyportal.org/SUMOhistory/SUMO1.46.txt нечего не отображает.
+
+---
 
 Вы правы по всем трём пунктам. В SUMO `NaturalProcess` и `IntentionalProcess` — **сестринские подклассы `Process`**, причём между ними есть явная аксиома `disjoint`; «интенциональный процесс» — неудачный русский эквивалент, корректнее **«целенаправленный процесс»** или **«процесс, совершаемый намеренно»**. Кроме того, в SUMO есть `AutomatedProcess`, а `BusinessProcess` в базовом словаре SUMO не обнаружен. [sigma.ontologyportal](https://sigma.ontologyportal.org/sigma/Browse.jsp?kb=SUMO&term=IntentionalProcess)
 
@@ -800,9 +808,13 @@ AutomatedProcess ⊓ NaturalProcess = ∅
 
 Но `AutomatedProcess` не обязательно является бизнес-процессом: автоматизированный процесс может быть техническим, вычислительным или производственным без бизнес-цели. [raw.githubusercontent](https://raw.githubusercontent.com/ontologyportal/sumo/master/Merge.kif)
 
+---
+
 ## 3.1
-IntentionalProcess vs NaturalProcess.  Разве не более понятные определения: IntentionalProcess - намеренный процесс. Намеренный в смысле намерения человека или животного и как противопоставление NaturalProcess - Процесс, происходящий независимо от намерений людей и животных. link: https://www.site.uottawa.ca/~tcl/factguru1/sumo/index.html
+Prompt: IntentionalProcess vs NaturalProcess.  Разве не более понятные определения: IntentionalProcess - намеренный процесс. Намеренный в смысле намерения человека или животного и как противопоставление NaturalProcess - Процесс, происходящий независимо от намерений людей и животных. link: https://www.site.uottawa.ca/~tcl/factguru1/sumo/index.html
 Проверь эти определения. Если была эволюция терминов - укажи какая.
+
+---
 
 Да. Ваша формулировка **существенно точнее** прежней: `IntentionalProcess` лучше переводить как **«намеренный процесс»**, а `NaturalProcess` — как **«природный процесс», происходящий независимо от намерений людей и животных**. Но в SUMO есть важный нюанс: текущее определение говорит о **цели автономного агента** (`AutonomousAgent`), а не только человека или животного; кроме того, `NaturalProcess` не является полным дополнением к `IntentionalProcess`, поскольку в SUMO есть ещё `NonintentionalProcess`. 
 
@@ -962,4 +974,4 @@ NonintentionalProcess — не является намеренным проце�
 - [SUMO History](http://ontologyportal.org/SUMOhistory/) — архив версий SUMO. [ontologyportal](http://ontologyportal.org/SUMOhistory/)
 - [SUMO 1.1](https://ontologyportal.org/SUMOhistory/SUMO1.1.txt) — ранняя таксономия `ContinuousProcess`, `DiscreteProcess`, `Act`; `IntentionalProcess` и `NaturalProcess` в ней не показаны. [ontologyportal](https://ontologyportal.org/SUMOhistory/SUMO1.1.txt)
 
-  
+Продолжение: https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/term/process_upper1a.md  

@@ -270,6 +270,14 @@ IDEF0 схож с VAD
     - [Алгебры процессов для бизнес-процессов на примере CCS: кофе-машина-теорема](https://habr.com/ru/articles/786286/)
     - [Формализация WF2M сети на примере алгоритма Кофе-машина и два ученых](https://habr.com/ru/articles/789570/)
 ### 9.3 upper ontology
-  - "Посмотреть выше". VADO -> Process Ontology ->  [Upper Ontology](https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/ai_VADO_v1e.md#1-%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D0%BF%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5-%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F-vado-%D0%BA%D0%B0%D0%BA-%D1%84%D1%80%D0%B0%D0%B3%D0%BC%D0%B5%D0%BD%D1%82-process-ontology-%D0%B8-sumo)
+  - "Посмотреть выше". VADO -> Process Ontology ->  [Upper Ontology](https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/ai_VADO_v1e.md#1-%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D0%BF%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5-%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F-vado-%D0%BA%D0%B0%D0%BA-%D1%84%D1%80%D0%B0%D0%B3%D0%BC%D0%B5%D0%BD%D1%82-process-ontology-%D0%B8-sumo). Пока нет еще процессной Upper Ontology (процессно-ориентированной онтологии), см. Youtube [Онтология процессов vs. Онтология объектов](https://www.youtube.com/watch?v=Wsfk3BDbZNg)
 ### 9.4 ontology for notation
-notation ontology  
+notation & ontology  
+Онтологии \ МетаМодели VADO и подобные определяют только набор классов (таксономии) и отношений (предикатов), различные правила (сын\отец\внук и т.п.), включая правила вывода (reasoning). Это позволяет строить базы знаний, [Knowledge Base](https://www.lektorium.tv/sites/lektorium.tv/files/additional_files/20101003_ontology_konev_lecture08.pdf), где KB = TBox + ABox. Однако при этом сама легенда (отображение элементов на схеме, включая соединители) не формализуется. Саму легенду (нотацию) также можно формализовать онтологией, см. [описание](https://github.com/bpmbpm/rdf-grapher/blob/main/ver9d/ontology/vad-basic-ontology_tech_Appendix_nav_v2.md) и реализацию в turtle для [DaC graphviz](https://github.com/bpmbpm/rdf-grapher/blob/main/ver9d/ontology/vad-basic-ontology_tech_Appendix.trig) например, блок `DetailedChild - Детализированный процесс (подпроцесс)`  `vad:hasNodeStyle "shape=\"cds\" height=\  ...`. Это позволит одно и тоже описание модели процесса \ workflow раскашивать в нужную графическую легенду \ нотацию. На эту же тему [ВРМ. Смарт-инструменты «Таблица -> Схема» для формализации бизнес-процессов. Рестайлинг ARIS SmartDesign](https://habr.com/ru/articles/810851/). 
+### hierarchy of ontologies
+Общая иерархия онтологий:  
+- upper
+- VADO \ EPCO etc:
+  - базовая часть, основные классы и предикаты [file VADO.ttl (TBox = ontology)](https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/ai_VADO_v1e.md#6-tbox-%D1%84%D0%B0%D0%B9%D0%BB-1-vadottl-%D1%80%D0%B0%D1%81%D1%88%D0%B8%D1%80%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F-%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D1%8F-%D0%BC%D0%B5%D1%82%D0%B0%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C)
+  - прикладная часть, например, где описываем типы документов (состояния объектов конкретной области), см. [VADOapp.ttl](https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/ai_VADO_v1e.md#7-tbox-%D1%84%D0%B0%D0%B9%D0%BB-2-vadoappttl-%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D0%B0%D0%B4%D0%BD%D0%B0%D1%8F-%D1%82%D0%B8%D0%BF%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F)
+- notation   

@@ -1,7 +1,7 @@
 В развитие process_upper1.md
 
 ## important
-ИИ пугается в ответах - он перемешал разные версии SUMO и пытается их "склеить" \ связать, хотя смысл совсем иной.
+ИИ пугается в ответах - он перемешал разные версии SUMO и пытается их "склеить" \ связать, хотя смысл совсем иной. См. https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/term/process_upper1a.md#2
 
 ## 1
 В анализе есть ряд ошибок: https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/term/process_upper1.md включая несуществующий NonintentionalProcess

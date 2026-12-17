@@ -2,8 +2,7 @@
 
 ## important
 - ИИ пугается в ответах - он перемешал разные версии SUMO и пытается их "склеить" \ связать, хотя смысл совсем иной. См. https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/term/process_upper1a.md#2
-- #2.1 Process Classification
-
+- 2.1 Process Classification
   
 ## 1
 В анализе есть ряд ошибок: https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/term/process_upper1.md включая несуществующий NonintentionalProcess
@@ -361,6 +360,8 @@ PSL ориентирован на обмен процессной информа
 - исправить и дополнить process_upper1.md
 - найти онтологии (и их анализ) в которых максимально близко реализована идея процесса из ARIS \ IDEF (событие, состояния процесса, исполнитель процесса и т.п.).
 
+---
+
 ## 1. Исправления и дополнения к `process_upper1.md`
 
 ### 1.1. Ключевая правка: `NonintentionalProcess` в SUMO существует
@@ -630,7 +631,6 @@ DEMO — методология, онтологически близкая к UF
 ```lisp
 (disjoint IntentionalProcess NonintentionalProcess)
 ```
-
 
 Эта аксиома подтверждается и на страницах сравнения терминов (Comparison Table), где для `IntentionalProcess` указано: «is disjoint from NonintentionalProcess».
 

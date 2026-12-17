@@ -1,5 +1,6 @@
 ### github
 - https://docs.github.com/ru
+- https://docs.github.com/ru/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax
 - изменить имя папки в github
 https://stackoverflow.com/questions/53467217/how-to-change-a-folder-name-in-github  
 Перейдите в свой репозиторий, содержащий папку, которую вы хотите переименовать.

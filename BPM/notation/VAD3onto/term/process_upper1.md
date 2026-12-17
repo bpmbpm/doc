@@ -52,6 +52,11 @@ SUMO: `IntentionalProcess` в Sigma  — показывает `disjoint` (вза
 ## problem 
 см. https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/term/process_upper1a.md#important  
 
+## process-classification
+см. https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/term/process_upper1a.md#21-process-classification
+
+--- 
+
 ## 1
 Prompt: Рассмотри известные upper онтологии и прикладные (прикладные - наиболее релевантные к BPM - business process mgmt), где есть близкий термин "business process".  
 Составить список и его ранжируй по наиболее близкому смыслу. К каждому классу указывай родительский (толкование термина + перевод) и все дочерние.  

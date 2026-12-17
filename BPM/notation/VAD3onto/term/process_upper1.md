@@ -49,7 +49,8 @@ SUMO: `IntentionalProcess` в Sigma  — показывает `disjoint` (вза
 
 Ниже три блока с диалогом с ИИ (perplexity тут меня разочаровал, т.е. он явно халтурил). Да, и `BPM ontology` (как формальная онтология для BPM) - еще "непаханое поле".
 
-#problem# см.  
+#problem 
+см. https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/term/process_upper1a.md#important  
 
 ## 1
 Рассмотри известные upper онтологии и прикладные (прикладные - наиболее релевантные к BPM - business process mgmt), где есть близкий термин "business process".  

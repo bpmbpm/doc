@@ -1,5 +1,14 @@
-## 1
-https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md
+MetaModel: https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/readme.md
+## 1 ExternalSuperProcessRole
+Prompt: 
+В https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/ai_VADO_v1с.md
+```
+:SubProcessRole owl:disjointWith :ExternalSuperProcessRole .    # sub и externalSuper не пересекаются
+:SubProcessRole owl:disjointWith :ExternalSubProcessRole .      # sub и externalSub не пересекаются
+```
+Ты перепутал понятие Role из BPM (Role - роль \ исполнитель в процессе) и role как отношение\предикат\функция в DL. Потом ты внес понимание role из DL в онтологию, тем самым сделав путаницу.   
+
+---
 
 Вы правы: в VADO v0.1 нет и не должно быть классов `SuperProcessRole`, `SubProcessRole`, `ExternalSuperProcessRole`, `ExternalSubProcessRole`. Эти классы были введены мной по ошибке — я смешал **роль в дескрипционной логике** (role как бинарное отношение в DL) с **бизнес-ролью исполнителя** (`Role` — объект типа `ObjectT`, обозначающий исполнителя процесса, например столяра или секретаря). В VADO `Role` — это **слот `ObjectT`**, а не класс-роль процесса. Взаимоисключение ролей процесса (`super`, `sub`, `extSuper`, `extSub`) не требует отдельных классов: оно уже задаётся семантикой предикатов и может быть выражено через **ограничения на свойства** (например, `owl:maxQualifiedCardinality 1` для `:имеетРодителя`), а не через disjointness новых сущностей. Все упоминания `SuperProcessRole` и т.п. из онтологии удалены.
 

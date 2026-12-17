@@ -1,5 +1,5 @@
 # Intentional
-https://github.com/ontologyportal/sumo/blob/master/Merge.kif 111 63
+https://github.com/ontologyportal/sumo/blob/master/Merge.kif строка 111 63
 ## 1 
 
 ```

@@ -10,3 +10,6 @@
 - https://www.thriftbooks.com/a/august-wilhelm-scheer/299944/
 - https://openlibrary.org/authors/OL218130A/August-Wilhelm_Scheer /openlibrary
 - https://github.com/bpmbpm/doc/blob/main/BPM/ARIS/history.md#scheer--aris
+
+## also
+- [Anna](https://habr.com/ru/articles/1121032/)

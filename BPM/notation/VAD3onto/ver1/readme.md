@@ -277,7 +277,7 @@ notation & ontology
 ### 9.5 hierarchy of ontologies
 Общая иерархия онтологий:  
 - upper
-- VADO \ EPCO etc:
+- VADO \ EPCO (VAD \ EPC ontology), BPMN, archimate etc:
   - базовая часть, основные классы и предикаты [file VADO.ttl (TBox = ontology)](https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/ai_VADO_v1e.md#6-tbox-%D1%84%D0%B0%D0%B9%D0%BB-1-vadottl-%D1%80%D0%B0%D1%81%D1%88%D0%B8%D1%80%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F-%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D1%8F-%D0%BC%D0%B5%D1%82%D0%B0%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C)
   - прикладная часть, например, где описываем типы документов (состояния объектов конкретной области), см. [VADOapp.ttl](https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/ai_VADO_v1e.md#7-tbox-%D1%84%D0%B0%D0%B9%D0%BB-2-vadoappttl-%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D0%B0%D0%B4%D0%BD%D0%B0%D1%8F-%D1%82%D0%B8%D0%BF%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F)
 - notation

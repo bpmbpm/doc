@@ -11,6 +11,10 @@
 Показать подход как из несемантической BPM-системы сделать семантическую BPM-систему. По аналогии как из несемантической Wiki-системы MediaWiki сделана семантическая Wiki-система Semantic MediaWiki.
 ### 6 
 Обзорная статья \ публикация семантике в BPM-системах и формализме ее представления: от таблиц как в ARIS до Semantic BPM. Semantic Repositories, граф знаний, условно: BPM-система на принципах wikidata 
+### 7
+Описание любого направления из https://github.com/bpmbpm/doc/tree/main/BPM/notation/VAD3onto/ver1#9-evolution
+
+---
 
 ## 2 term
 ### DL\LD

@@ -36,6 +36,7 @@
 
 ### intro
 - [Статьи о динамиках, усилителях, и пассивных/активных монитора](https://rmmedia.ru/threads/100054/)
+- [Слово в защиту аудиофилов](https://habr.com/ru/companies/ruvds/articles/1119138/)
 
 ### S/PDIF 
 - [Преобразователь коаксиального S/PDIF в оптический](https://habr.com/ru/articles/1053154/)

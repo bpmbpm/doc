@@ -1,6 +1,6 @@
 ## 1
 exportRDF.md  
-start https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/draft/task1.md#31-exporting-to-owlrdf
+Пояснение к https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/draft/task1.md#4
 
 ## 1 Exporting to OWL/RDF
 Анализ BPM-систем (управление бизнес-процессами) и EA (архитектура предприятия), которые имеют выгрузку моделей или онтологий (метамоделей) в форматы RDF \ OWL или иные с формальной семантикой.

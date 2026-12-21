@@ -138,3 +138,105 @@ flowchart TB
 
 Замечание для честности: связи `is input for` / `has as output` в ARIS связывают функцию именно с **Information object** (документом), а не с Event — события и пары активирует/ведёт к принадлежат eEPC. Если захотите ту же модель в eEPC, документ придётся переосмыслить как событие, и предикаты сменятся. Могу показать этот же пример в eEPC для сравнения.
 
+## 1.2
+поясни почему ровно эти же предикаты и классы мы не можем использовать в SIPOC.  
+Также перерисуй VAD не сверху - вниз, а слева направо, при этом исполнителей используй в нижнем ряду, функции в среднем, документы - в верхнем. Можешь использовать группировки.   
+Показывай на схеме в подписи стрелки активную связь, а в скобках пассивную (обратную). Приводи все сокращения. Давай ссылки на источники в формате mermaid   
+
+## Сначала про то замечание
+
+Оно было не про ошибку в VAD, а про границу словаря. Связи `is input for` / `has output of` легальны именно для пары **функция–информационный объект** — в VAD и родственных моделях. Если тот же фрагмент однажды переносится в eEPC, документ там уже не Information object, а событие (изменение состояния объекта), и предикаты меняются на `activates` / `is activated by`, `leads to`. То есть предупреждение было против смешения словарей двух нотаций в одной модели. Формулировка вышла невнятной — виновата.
+
+## Почему те же предикаты не работают в SIPOC
+
+SIPOC — не нотация с метамоделью, а **шаблон таблицы** из Six Sigma/Lean: ASQ описывает его как мнемонику для очерчивания границ процесса на старте улучшений, с пятью колонками и 4–7 шагами процесса. У него нет ни словаря классов объектов, ни словаря типов связей — предикатам попросту не с чем быть. Отсюда четыре конкретных несовпадения с ARIS: [```14```](https://web.archive.org/web/20170327231608/http://asqservicequality.org/glossary/sipoc-suppliers-inputs-process-outputs-customers-diagram/)[```17```](https://www.heflo.com/guides/lean-six-sigma/measure/sipoc)
+
+1. **Отношения позиционные, а не предикатные.** Роль элемента задаётся тем, в какой колонке он стоит: «является входом» — это не ребро, а факт попадания в колонку Input. Предиката «is predecessor of» между шагами нет — есть только порядок строк, конвенция чтения, а не связь.
+2. **Классы без идентичности.** Supplier и Customer — роли относительно одного шага, а не типы организационной структуры. Один и тот же участник может быть Supplier в одной строке и Customer в другой — таблица не фиксирует, что это один объект. [```17```](https://www.heflo.com/guides/lean-six-sigma/measure/sipoc)
+3. **Состояния документа не выражаются.** `заявл.Согл` как Output строки 2 и Input строки 3 совпадают по написанию, но связь «это одно Заявление в состоянии Согл» в таблице не записана — восстановить её можно только интерпретацией, эвристикой совпадения имён.
+4. **Нет грамматики вообще.** ARIS Method Manual задаёт таблицы «типы объектов × типы связей» — по сути готовые онтологические тройки. У SIPOC аналога нет: формализовать его «как есть» — значит придумать собственные классы (Supplier, Input, ProcessStep, Output, Customer) и предикаты участия, и связность между строками всё равно не восстановится однозначно. [```8```](https://habr.com/ru/articles/795883/)
+
+Практический вывод для вашей онтологии: SIPOC-таблицу лучше рассматривать как **представление (view) над той же ARIS-онтологией** — строки таблицы как выборки по классам Function / Information object / Position и предикатам `is input for`, `has output of`, `carries out`. Тогда предикаты действительно «те же самые» — но их даёт онтология, а не SIPOC.
+
+## VAD слева направо
+
+```mermaid
+flowchart LR
+    classDef io fill:#dbeafe,stroke:#1d4ed8
+    classDef fn fill:#dcfce7,stroke:#15803d
+    classDef org fill:#fef3c7,stroke:#b45309
+
+    SH["Шаблон заявления<br/>IO"]:::io
+    D1["заявл.Создано<br/>IO"]:::io
+    D2["заявл.Согл<br/>IO"]:::io
+    D3["заявл.Утв<br/>IO"]:::io
+
+    P1["Оформление сотрудником<br/>VAE, Function"]:::fn
+    P2["Согласование руководителем<br/>VAE, Function"]:::fn
+    P3["Утверждение директором<br/>VAE, Function"]:::fn
+
+    O1["Сотрудник<br/>Position"]:::org
+    O2["Руководитель<br/>Position"]:::org
+    O3["Директор<br/>Position"]:::org
+
+    SH -->|"is input for (has as input)"| P1
+    P1 -->|"has output of (is output of)"| D1
+    D1 -->|"is input for (has as input)"| P2
+    P2 -->|"has output of (is output of)"| D2
+    D2 -->|"is input for (has as input)"| P3
+    P3 -->|"has output of (is output of)"| D3
+
+    P1 ==>|"is predecessor of (follows)"| P2
+    P2 ==>|"is predecessor of (follows)"| P3
+
+    P1 -.->|"is carried out by (обратная: carries out)"| O1
+    P2 -.->|"is carried out by (обратная: carries out)"| O2
+    P3 -.->|"is carried out by (обратная: carries out)"| O3
+```
+
+Честно про раскладку: движок mermaid (dagre) строит все рёбра в одном направлении и не умеет ни стрелок «вверх», ни жёсткого закрепления рядов. Поэтому здесь два отступления от канона ARIS, которые надо знать:
+
+- стрелка `has output of` идёт от функции **вправо**, а не вверх от функции к документу — в ARIS она рисуется вверх, как вы описали (заявл.Согл стрелкой вверх из Согласования);
+- исполнительные стрелки пришлось развернуть (от функции к должности), чтобы должности попали на нижний уровень, поэтому на стрелке стоит пассивная форма, а активная вынесена в пометку «обратная». В ARIS стрелка направлена от Position к Function.
+
+Сами триплеты от этого не зависят — раскладка косметика.
+
+## Типы связей ARIS, использованные в модели
+
+| Направление | Активная форма (на стрелке) | Пассивная (в скобках) | Типы объектов |
+|---|---|---|---|
+| Function → Function | is predecessor of | follows | VAE → VAE [```2```](https://habr.com/ru/articles/828266/) |
+| IO → Function | is input for | has as input | Cluster/IO → Function [```25```](https://ariscommunity.com/system/files/files/01_ARISArchitect_Beginner_UniversityEdition_Exercises%202_1.pdf) |
+| Function → IO | has output of | is output of (CT_HAS_OUTPUT_OF, id 839) | Function → Cluster/IO [```18```](https://ariscommunity.com/users/terry-bunes/2019-09-11-inputoutput-relationships) |
+| Position → Function | carries out | is carried out by | Position/OU → Function [```10```](https://www.idsa.cz/download/aris10_quick_start_guide_aris_connect_designer.pdf) |
+
+## Сокращения
+
+- **ARIS** — Architecture of Integrated Information Systems, методология А.-В. Шеера (IDS Scheer, ныне Software AG).
+- **VAD** — Value-added chain diagram, диаграмма цепочки создания ценности.
+- **VAE** — value-added chain element, элемент цепочки; в VAD-модели это объект типа **Function**.
+- **IO** — Information object, информационный объект; в VAD потоки изображаются объектами (тип Cluster/Data), а не стрелками.
+- **Position / OU** — Organizational unit type: Position (должность) / Organizational unit (организационная единица).
+- **eEPC** — extended Event-driven Process Chain.
+- **SIPOC** — Suppliers, Inputs, Process, Outputs, Customers.
+- **DFD** — Data Flow Diagram.
+- **CT_HAS_OUTPUT_OF** — внутренний идентификатор типа связи в ARIS (Connection Type).
+
+## Источники
+
+```mermaid
+flowchart LR
+    MM["ARIS Method Manual 10.0 SR27, 2024<br/>VAD: п. 3.2.128"]
+    HB["Хабр: Semantic BPM.<br/>Онтологическое моделирование VAD"]
+    RG["Репин: моделирование<br/>в нотации VAD, Business Studio"]
+    AC["ARIS BPM Community:<br/>Input/output Relationships"]
+    ASQ["ASQ: SIPOC Diagram<br/>(мнемоника, пять колонок)"]
+
+    click MM href "https://docs.aris.com/10.0.27.0/yaa-method-guide/en/Method-Manual.pdf" "ARIS Method Manual PDF"
+    click HB href "https://habr.com/ru/articles/828266/" "Semantic BPM. Онтологическое моделирование VAD"
+    click RG href "https://repin.guru/articles/modelirovanie-biznes-protsessov-v-notatsii-vad-v-business-studio/" "Репин: VAD в Business Studio"
+    click AC href "https://ariscommunity.com/users/terry-bunes/2019-09-11-inputoutput-relationships" "ARIS Community: Input/output Relationships"
+    click ASQ href "https://web.archive.org/web/20170327231608/http://asqservicequality.org/glossary/sipoc-suppliers-inputs-process-outputs-customers-diagram/" "ASQ: SIPOC"
+```
+
+Если хотите, следующим шагом покажу тот же пример в eEPC — там появится класс Event и предикаты `activates` / `leads to`, и станет видно, что меняется в онтологии при смене нотации, а что переносится как есть.

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>NTF_ORI — уведомления об инцидентах операционной надежности (СТО БР БФБО-1.5-2023)</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f4f6f8; color: #222; }
+  header { background: #1d3c5c; color: #fff; padding: 16px 24px; }
+  header h1 { margin: 0; font-size: 20px; }
+  header p { margin: 4px 0 0; font-size: 13px; opacity: .85; }
+  .tabs { display: flex; gap: 4px; padding: 0 24px; background: #1d3c5c; }
+  .tabs button { border: none; padding: 10px 18px; cursor: pointer; background: #16406e; color: #cfe1f5; font-size: 14px; }
+  .tabs button.active { background: #f4f6f8; color: #1d3c5c; font-weight: 600; border-radius: 8px 8px 0 0; }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px 24px 60px; }
+  fieldset { background: #fff; border: 1px solid #d5dce4; border-radius: 8px; margin: 0 0 18px; padding: 16px 20px; }
+  legend { font-weight: 600; padding: 0 8px; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; margin: 8px 0; }
+  .field { flex: 1 1 260px; min-width: 220px; }
+  label { display: block; font-size: 13px; margin-bottom: 4px; }
+  label .req { color: #c0392b; }
+  label .opt { color: #888; font-weight: 400; }
+  input, select, textarea { width: 100%; padding: 7px 9px; border: 1px solid #b9c4cf; border-radius: 5px; font-size: 14px; box-sizing: border-box; background: #fff; }
+  textarea { resize: vertical; }
+  .note { font-size: 12px; color: #667; margin-top: 3px; }
+  .obj-block { border: 1px dashed #9fb3c8; border-radius: 6px; padding: 12px; margin: 10px 0; position: relative; background: #fafcfe; }
+  .obj-block .del { position: absolute; top: 8px; right: 10px; background: none; border: none; color: #c0392b; cursor: pointer; font-size: 13px; }
+  .btn { background: #2c6fbe; color: #fff; border: none; border-radius: 6px; padding: 9px 18px; font-size: 14px; cursor: pointer; margin-right: 10px; }
+  .btn.ghost { background: #fff; color: #2c6fbe; border: 1px solid #2c6fbe; }
+  .actions { position: sticky; bottom: 0; background: #f4f6f8; padding: 12px 0; }
+  .hint { font-size: 12px; color: #556; background: #eef3f8; border-left: 3px solid #2c6fbe; padding: 8px 12px; border-radius: 4px; margin-bottom: 16px; }
+  .hidden { display: none; }
+  #out { white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>NTF_ORI — уведомление об инциденте операционной надежности</h1>
+  <p>Внутренняя форма для заполнения по СТО БР БФБО-1.5-2023 (приложения 16 и 17). Официальная отправка — только через АСОИ ФинЦЕРТ.</p>
+</header>
+
+<div class="tabs">
+  <button id="tabDetect" class="active" onclick="showForm('detect')">NTF_ORI_Detect — выявление инцидента</button>
+  <button id="tabInv" onclick="showForm('inv')">NTF_ORI_Investigation — результаты расследования</button>
+</div>
+
+<main>
+<div class="hint">Кодовые поля (вид деятельности, технологический процесс, тип и код инцидента, источник риска, типы объектов) заполняются строго по классификаторам приложений 11 и 28 к СТО БР БФБО-1.5-2023. Сроки: 3 часа с момента выявления — для участников с усиленным/стандартным уровнем защиты по ГОСТ Р 57580.1-2017, 24 часа — для остальных.</div>
+
+<!-- ================= NTF_ORI_DETECT ================= -->
+<form id="formDetect" onsubmit="return collect('detect')">
+  <fieldset>
+    <legend>Идентификация уведомления</legend>
+    <div class="row">
+      <div class="field">
+        <label>1. Тип уведомления <span class="req">*</span></label>
+        <input type="text" name="notificationType" value="NTF_ORI_Detect" readonly>
+      </div>
+      <div class="field">
+        <label>2. Дата и время выявления инцидента <span class="req">*</span></label>
+        <input type="datetime-local" name="detectionDateTime" required>
+        <div class="note">RFC 3339, московское время [UTC+03:00]</div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Классификация инцидента операционной надежности</legend>
+    <div class="row">
+      <div class="field">
+        <label>3. Код вида (направления) деятельности организации <span class="req">*</span></label>
+        <input type="text" name="activityCode" required placeholder="Код 1.Код 2 — из классификатора приложения 11">
+      </div>
+      <div class="field">
+        <label>4. Код технологического процесса <span class="req">*</span></label>
+        <input type="text" name="processCode" required placeholder="Из классификатора приложения 11 (зависит от вида деятельности)">
+      </div>
+      <div class="field">
+        <label>5. Код источника риска <span class="req">*</span></label>
+        <input type="text" name="riskSourceCode" required placeholder="Из классификатора «Источники риска» (приложение 28)">
+      </div>
+      <div class="field">
+        <label>6. Код типа инцидента <span class="req">*</span></label>
+        <input type="text" name="incidentTypeCode" required placeholder="Из классификатора приложения 11 (зависит от процесса)">
+      </div>
+      <div class="field">
+        <label>7. Код инцидента <span class="req">*</span></label>
+        <input type="text" name="incidentCode" required placeholder="Из классификатора приложения 11 (зависит от типа инцидента)">
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Сведения об объектах информационной инфраструктуры</legend>
+    <div class="note">Блок заполняется отдельно для каждого объекта, повлиявшего на простой или деградацию технологического процесса.</div>
+    <div id="detectObjects"></div>
+    <button type="button" class="btn ghost" onclick="addObject('detectObjects')">+ Добавить объект</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Сведения об инциденте</legend>
+    <div class="row">
+      <div class="field">
+        <label>11. Установленный режим осуществления услуг <span class="req">*</span></label>
+        <input type="text" name="serviceRegime" required placeholder="{дней * часов} в квартал, напр. 65*10">
+        <div class="note">Общее количество дней и часов в отчетном квартал, во время которого произошел инцидент</div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Связь с другими уведомлениями</legend>
+    <div class="row">
+      <div class="field">
+        <label>12. Вид связанного уведомления <span class="opt">— при наличии</span></label>
+        <select name="relatedType">
+          <option value="">— не указано —</option>
+          <option>NTF_OWC</option><option>NTF_ISI</option><option>NTF_ORI</option>
+          <option>NTF_CI</option><option>NTF_CA</option><option>NTF_VLN</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>13. Тип связи</label>
+        <select name="relatedLinkType">
+          <option value="">— не указано —</option>
+          <option>Предшествующее событие</option><option>Дочернее событие</option>
+          <option>Связанное событие</option><option>Уточнение сведений о событии</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>14. Регистрационный номер уведомления</label>
+        <input type="text" name="relatedRegNumber" placeholder="По формату АСОИ ФинЦЕРТ">
+      </div>
+      <div class="field">
+        <label>15. Ограничительный маркер TLP</label>
+        <select name="tlp">
+          <option>TLP:GREEN</option><option>TLP:WHITE</option><option>TLP:AMBER</option><option>TLP:RED</option>
+        </select>
+        <div class="note">По умолчанию TLP:GREEN</div>
+      </div>
+      <div class="field">
+        <label>16. Необходимость привлечения ФинЦЕРТ</label>
+        <select name="finCertRequired"><option value="Нет">Нет</option><option value="Да">Да</option></select>
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="actions">
+    <button type="submit" class="btn">Сформировать JSON</button>
+    <button type="button" class="btn ghost" onclick="downloadJson('detect')">Скачать JSON-файл</button>
+    <button type="button" class="btn ghost" onclick="printForm()">Печать</button>
+  </div>
+  <pre id="outDetect" class="hidden" style="background:#fff;border:1px solid #d5dce4;border-radius:8px;padding:14px;"></pre>
+</form>
+
+<!-- ================= NTF_ORI_INVESTIGATION ================= -->
+<form id="formInv" class="hidden" onsubmit="return collect('inv')">
+  <fieldset>
+    <legend>Идентификация уведомления</legend>
+    <div class="row">
+      <div class="field">
+        <label>1. Тип уведомления <span class="req">*</span></label>
+        <input type="text" name="notificationType" value="NTF_ORI_Investigation" readonly>
+      </div>
+      <div class="field">
+        <label>2. Идентификатор уведомления о выявлении инцидента <span class="req">*</span></label>
+        <input type="text" name="linkedNotificationId" required placeholder="Рег. номер NTF_ORI_Detect в АСОИ ФинЦЕРТ">
+      </div>
+      <div class="field">
+        <label>3. Дата и время фактического свершения инцидента <span class="req">*</span></label>
+        <input type="datetime-local" name="incidentDateTime" required>
+        <div class="note">RFC 3339, московское время [UTC+03:00]</div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Уточнение данных, содержащихся в уведомлении о выявлении</legend>
+    <div class="note">Заполняется, если нужно уточнить классификацию, ранее направленную в NTF_ORI_Detect.</div>
+    <div class="row">
+      <div class="field">
+        <label>4. Код вида (направления) деятельности</label>
+        <input type="text" name="activityCode" placeholder="Приложение 11">
+      </div>
+      <div class="field">
+        <label>5. Код технологического процесса</label>
+        <input type="text" name="processCode" placeholder="Приложение 11">
+      </div>
+      <div class="field">
+        <label>6. Код источника риска</label>
+        <input type="text" name="riskSourceCode" placeholder="Приложение 28">
+      </div>
+      <div class="field">
+        <label>7. Код типа инцидента</label>
+        <input type="text" name="incidentTypeCode" placeholder="Приложение 11">
+      </div>
+      <div class="field">
+        <label>8. Код инцидента</label>
+        <input type="text" name="incidentCode" placeholder="Приложение 11">
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Дополнительные объекты информационной инфраструктуры</legend>
+    <div class="note">Только объекты, выявленные при расследовании и не направленные ранее в уведомлении о выявлении.</div>
+    <div id="invObjects"></div>
+    <button type="button" class="btn ghost" onclick="addObject('invObjects')">+ Добавить объект</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Сведения об инциденте операционной надежности</legend>
+    <div class="row">
+      <div class="field">
+        <label>12. Дата и время восстановления услуг в полном объеме <span class="req">*</span></label>
+        <input type="datetime-local" name="recoveryDateTime" required>
+      </div>
+      <div class="field">
+        <label>13. Фактическая доля деградации технологического процесса <span class="req">*</span></label>
+        <input type="number" step="0.000001" min="0" max="1" name="degradationShare" required placeholder="0,000068">
+        <div class="note">Десятичная дробь, до 6 знаков: выполненные операции / ожидаемые операции за тот же период</div>
+      </div>
+      <div class="field">
+        <label>14. Фактическое время простоя и (или) деградации (минуты) <span class="req">*</span></label>
+        <input type="number" min="0" name="downtimeMinutes" required placeholder="В минутах, от начала до восстановления">
+      </div>
+      <div class="field">
+        <label>15. Количество невыполненных распоряжений <span class="opt">— при наличии</span></label>
+        <input type="number" min="1" name="unexecutedCount" placeholder="Целое число > 0">
+      </div>
+      <div class="field">
+        <label>16. Сумма невыполненных распоряжений</label>
+        <input type="number" step="0.01" min="0" name="unexecutedAmount" placeholder="Точность до 2 знаков">
+      </div>
+      <div class="field">
+        <label>17. Валюта</label>
+        <input type="text" name="currency" value="RUB" placeholder="Код по ОКВ">
+      </div>
+    </div>
+    <div class="field" style="margin-top:8px;">
+      <label>18. Принятые меры <span class="req">*</span></label>
+      <textarea name="measuresTaken" rows="3" required placeholder="Описание мер для нейтрализации и недопущения повторного инцидента"></textarea>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Ущерб от инцидента</legend>
+    <div class="row">
+      <div class="field">
+        <label>19. Сумма прямых потерь, руб. <span class="opt">— если можно оценить</span></label>
+        <input type="number" step="0.01" min="0" name="directLoss" placeholder="Отражено на счетах расходов и убытков">
+      </div>
+      <div class="field">
+        <label>20. Сумма косвенных потерь, руб. <span class="opt">— если можно оценить</span></label>
+        <input type="number" step="0.01" min="0" name="indirectLoss" placeholder="Расчетным методом, не отражено в учете">
+      </div>
+      <div class="field">
+        <label>21. Качественные потери <span class="opt">— если применимо по 716-П</span></label>
+        <input type="text" name="qualitativeLoss" placeholder="По шкале качественных оценок внутренних документов">
+        <div class="note">Обязательно для банков, к которым применима оценка качественных потерь по Положению 716-П (по письму ЦБ № 56-16/7144 от 15.08.2025 — иначе поле можно не заполнять)</div>
+      </div>
+      <div class="field">
+        <label>22. Сумма потенциальных потерь, руб. <span class="opt">— если можно оценить</span></label>
+        <input type="number" step="0.01" min="0" name="potentialLoss">
+      </div>
+    </div>
+    <div class="field" style="margin-top:8px;">
+      <label>23. Мероприятия по возмещению потерь <span class="opt">— если проводились</span></label>
+      <textarea name="compensationMeasures" rows="2" placeholder="Текстовое описание мероприятий по получению возмещения"></textarea>
+    </div>
+    <div class="field" style="margin-top:8px;">
+      <label>24. Уникальный порядковый идентификационный номер события операционного риска <span class="opt">— только для КО</span></label>
+      <input type="text" name="riskEventId" placeholder="Номер события в базе событий операционного риска">
+    </div>
+  </fieldset>
+
+  <div class="actions">
+    <button type="submit" class="btn">Сформировать JSON</button>
+    <button type="button" class="btn ghost" onclick="downloadJson('inv')">Скачать JSON-файл</button>
+    <button type="button" class="btn ghost" onclick="printForm()">Печать</button>
+  </div>
+  <pre id="outInv" class="hidden" style="background:#fff;border:1px solid #d5dce4;border-radius:8px;padding:14px;"></pre>
+</form>
+</main>
+
+<script>
+function showForm(which) {
+  document.getElementById('formDetect').classList.toggle('hidden', which !== 'detect');
+  document.getElementById('formInv').classList.toggle('hidden', which !== 'inv');
+  document.getElementById('tabDetect').classList.toggle('active', which === 'detect');
+  document.getElementById('tabInv').classList.toggle('active', which === 'inv');
+}
+
+let objCount = 0;
+function addObject(containerId) {
+  objCount++;
+  const div = document.createElement('div');
+  div.className = 'obj-block';
+  div.dataset.objId = objCount;
+  div.innerHTML =
+    '<button type="button" class="del" onclick="this.parentNode.remove()">удалить ✕</button>' +
+    '<div class="row">' +
+    '<div class="field"><label>Код уровня объекта инфраструктуры *</label><input type="text" placeholder="Приложение 28, «Типы объектов и субъектов»"></div>' +
+    '<div class="field"><label>Код типа объекта *</label><input type="text" placeholder="Зависит от уровня объекта"></div>' +
+    '<div class="field"><label>Описание объекта в формате CPE *</label><input type="text" placeholder="cpe:2.3:vendor:product:version:..."></div>' +
+    '</div>';
+  document.getElementById(containerId).appendChild(div);
+}
+
+function formToJson(formId) {
+  const form = document.getElementById(formId);
+  if (!form.checkValidity()) { form.reportValidity(); return null; }
+  const data = {};
+  new FormData(form).forEach((v, k) => { data[k] = v; });
+  const root = form.querySelector('#' + (formId === 'formDetect' ? 'detectObjects' : 'invObjects'));
+  const objects = [];
+  root.querySelectorAll('.obj-block').forEach(b => {
+    const inputs = b.querySelectorAll('input');
+    objects.push({
+      levelCode: inputs[0].value,
+      typeCode: inputs[1].value,
+      cpeDescription: inputs[2].value
+    });
+  });
+  data.infrastructureObjects = objects;
+  return data;
+}
+
+function collect(formId) {
+  const data = formToJson(formId);
+  if (!data) return false;
+  const out = document.getElementById(formId === 'formDetect' ? 'outDetect' : 'outInv');
+  out.textContent = JSON.stringify(data, null, 2);
+  out.classList.remove('hidden');
+  return false;
+}
+
+function downloadJson(formId) {
+  const data = formToJson(formId);
+  if (!data) return;
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = (data.notificationType || 'NTF_ORI') + '.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function printForm() { window.print(); }
+
+// Стартовый пустой объект в каждой форме
+addObject('detectObjects');
+addObject('invObjects');
+</script>
+</body>
+</html>

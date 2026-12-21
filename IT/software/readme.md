@@ -34,3 +34,6 @@
 ## RDP
 удаленный рабочий стол
 - [Бесплатное ПО, пять лет разработки и немного наглости. Как я пытаюсь попасть в реестр российского ПО](https://habr.com/ru/articles/1100860/)
+
+## net
+- https://github.com/bpmbpm/doc/blob/main/IT/network/net_mgmt.md

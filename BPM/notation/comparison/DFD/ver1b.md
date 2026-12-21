@@ -82,3 +82,6 @@
 - [Turtle Diagram — Mitti/SafetyCulture](https://mitti.com/topics/turtle-diagram)
 
 Если полезно, могу свести это обобщение в одну онтологию: классы Function, InformationObject, Position, Supplier, Customer и предикаты с domain/range в Turtle — чтобы SIPOC и VAD стали просто двумя SPARQL-выборками над одной базой.
+
+## 1.1
+DMAIC

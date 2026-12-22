@@ -13,6 +13,8 @@
 
 ##### 1
 - ARIS - Business Process Frameworks https://books.google.ru/books/about/ARIS_Business_Process_Frameworks.html 3-е
+  - https://www.researchgate.net/publication/226034000_ARIS_-_Architecture_of_Integrated_Information_Systems
+- August-Wilhelm Scheer, «ARIS Toolset: A Software Product is Born», журнал Information Systems, том 19, выпуск 7, декабрь 1994, стр. 607–624. Там Шеер сам рассказывает, как долгая концептуальная работа дала серию прототипов, которые превратились в рыночный продукт. 
 
 ## also
 - [Anna](https://habr.com/ru/articles/1121032/) Anna’s Archive — это крупнейший открытый метапоисковик и агрегатор «теневых библиотек». Проект появился в конце 2022 года после громкой блокировки Z‑Library и собрал в единый каталог базы LibGen, Sci‑Hub, Z‑Library, часть Internet Archive и ещё ряда архивов — всего десятки миллионов книг и порядка сотни миллионов научных статей.

@@ -11,6 +11,9 @@
 - https://openlibrary.org/authors/OL218130A/August-Wilhelm_Scheer /openlibrary
 - https://github.com/bpmbpm/doc/blob/main/BPM/ARIS/history.md#scheer--aris
 
+##### 1
+- ARIS - Business Process Frameworks https://books.google.ru/books/about/ARIS_Business_Process_Frameworks.html 3-е
+
 ## also
 - [Anna](https://habr.com/ru/articles/1121032/) Anna’s Archive — это крупнейший открытый метапоисковик и агрегатор «теневых библиотек». Проект появился в конце 2022 года после громкой блокировки Z‑Library и собрал в единый каталог базы LibGen, Sci‑Hub, Z‑Library, часть Internet Archive и ещё ряда архивов — всего десятки миллионов книг и порядка сотни миллионов научных статей.
 

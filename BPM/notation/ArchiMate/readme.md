@@ -78,3 +78,12 @@
 - https://www.businessstudio.ru/help/docs/current/doku.php/ru/manual/archimate/business_layer
 - ArchiMate 3.1 Specification https://university.sk/wp-content/uploads/2020/01/ARCHIMATE_v3_1_specifikacia.pdf
 - https://www.hostco.ru/news/otobrazhenie-metodologicheskikh-kontseptsiy-s-pomoshchyu-yazyka-archimate/?ysclid=mjcinjudpj490316652
+
+### 2
+- МетаМодель https://en.wikipedia.org/wiki/Metamodeling ; https://github.com/bpmbpm/doc/tree/main/METAMODEL
+- общая МетаМодель Archimate https://www.archimetric.com/ru/understanding-the-archimate-3-2-metamodel-a-guide-to-behavior-and-structure-elements/ 
+- Метамодель прикладного уровня https://habr.com/ru/articles/975300
+- ArchiMate 4.0
+  - https://cio-navigator.ru/archimate-4-0-metamodel/
+  - https://guides.visual-paradigm.com/ru/whats-new-in-archimate-4-evolution-of-enterprise-architecture/
+- ENTERPRISE ARCHITECT ArchiMate ModelingLanguage https://sparxsystems.com/resources/user-guides/16.1/model-domains/languages/archimate.pdf 

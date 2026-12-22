@@ -9,3 +9,4 @@
 
 ### term
 - МетаМодель https://en.wikipedia.org/wiki/Metamodeling
+- OpenSoul Metamodeler (OSM) https://metamodeler.sourceforge.net/user_manual.html

@@ -8,3 +8,5 @@
 ## 2
 - [Создание новой нотации в Business Studio на примере нотации Data Flow Diagram (DFD)](https://www.businessstudio.ru/upload/iblock/2c3/Pinaeva.pdf)
   
+## comparison
+- https://github.com/bpmbpm/doc/blob/main/BPM/notation/comparison/DFD/ver1b.md

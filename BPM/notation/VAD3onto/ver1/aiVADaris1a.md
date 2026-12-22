@@ -108,7 +108,7 @@ Customer симметрично: `?output :isOutputOf ?step . OPTIONAL { ?next :
 
 ## 3 Print
 
-## Таблица 1. SIPOC как МетаМодель (с предикатами)
+## Таблица. МетаМодель SIPOC с основными предикатами
 
 | № | Supplier | Input | Input → Process | Process | Process → Output | Output | Customer |
 |---|---|---|---|---|---|---|---|

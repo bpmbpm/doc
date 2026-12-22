@@ -1,7 +1,12 @@
 ## aris VAD
 - https://alice.yandex.ru/?share=97bb71b4-e3b6-abee-e4ac-543d856c17ab
 - ARIS VAD https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/494393/en/1 
-- VAD и SIPOC как два вида одной модели https://github.com/bpmbpm/doc/blob/main/BPM/notation/comparison/DFD/ver1b.md 
+- VAD и SIPOC как два вида одной модели https://github.com/bpmbpm/doc/blob/main/BPM/notation/comparison/DFD/ver1b.md
+
+also:
+- https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/aiVAD/ver1c.md
+- dia [VAD comparison/DFD/ver1a](https://github.com/bpmbpm/doc/blob/main/BPM/notation/comparison/DFD/ver1a.md#vad-%D1%81%D0%BB%D0%B5%D0%B2%D0%B0-%D0%BD%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%BE)
+
 ## 1 in
 вопрос в духе таблиц «типы объектов × типы связей» из Method Manual — проверю по источникам, чтобы не переврать номера и списки.  
 Уточню по первоисточникам — таблица допустимых типов объектов для связи 49 нужна точная.  
@@ -561,6 +566,40 @@ flowchart TB
 
 Семантика при переверстке не изменилась: все 11 триплетов на месте — 6 по входам/выходам, 2 по порядку, 3 по исполнителям.
 
+## 6.3
+Понял вас — один-единственный subgraph PROCESS, без отдельного блока документов; всё внутри него:
+
+```mermaid
+flowchart TB
+    subgraph PROCESS["Функции (Function), Исполнители (Role) и Документы (MI-Object)"]
+        direction LR
+
+        P1["Оформление<br/>сотрудником"] ==>|"is predecessor of (follows)"| P2["Согласование<br/>руководителем"] ==>|"is predecessor of (follows)"| P3["Утверждение<br/>директором"]
+
+        O1["Сотрудник"]
+        O2["Руководитель"]
+        O3["Директор"]
+        O1 -->|"carries out (is carried out by)"| P1
+        O2 -->|"carries out (is carried out by)"| P2
+        O3 -->|"carries out (is carried out by)"| P3
+
+        SH["Шаблон заявления"]
+        D1["заявл.Создано"]
+        D2["заявл.Согл"]
+        D3["заявл.Утв"]
+
+        SH -->|"is input for (has as input)"| P1
+        P1 -->|"is output of (has as output)"| D1
+        D1 -->|"is input for (has as input)"| P2
+        P2 -->|"is output of (has as output)"| D2
+        D2 -->|"is input for (has as input)"| P3
+        P3 -->|"is output of (has as output)"| D3
+    end
+```
+
+Что изменилось структурно: остался один контейнер PROCESS, документы больше не вынесены в отдельный подграф — все 13 узлов и 11 триплетов внутри него.
+
+По компоновке честная оговорка: в одном subgraph ранги узлов определяют только рёбра, поэтому «документы строго сверху» гарантировать нельзя — узлы без связей (или с конфликтующими направлениями) dagre размещает по своей логике. Если нужно принудительно разровнять узлы по горизонтали, добавьте невидимые связи между документами (SH ~~~ D1 ~~~ D2 ~~~ D3) — они вытянут их в ряд, но не нарисуют линий. Скажите, если добавить.
 
 
 

@@ -112,6 +112,6 @@ Customer симметрично: `?output :isOutputOf ?step . OPTIONAL { ?next :
 
 | № | Supplier | Input | Input → Process | Process | Process → Output | Output | Customer |
 |---|---|---|---|---|---|---|---|
-| k | S = исполнитель процесса-производителя \ поставщика Input | MI-Object заготовка | **is input for (has as input)** является входом | Function, Output=Function(Input)| **has output of (is output of)** является выходом | MI-Object результат функции| C = исполнитель процесса-потребителя Output, потребитель продукта |
+| k | S = исполнитель процесса-производителя \ поставщика Input | MI-Object заготовка, аргумент функции | **is input for (has as input)** является входом | Function, Output=Function(Input)| **has output of (is output of)** является выходом | MI-Object результат функции, продукт| C = исполнитель процесса-потребителя Output, потребитель продукта |
 
 Считается, что Исполнитель самого процесса (Function) неизменный и в таблице не указан, т.е. указывается только окружение процесса (вход - выход) без его внутреннего содержания (читай внешние интерфейсы).  

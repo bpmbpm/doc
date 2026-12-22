@@ -1,6 +1,6 @@
 ## 1
 - https://github.com/bpmbpm/doc/blob/main/BPM/notation/comparison/DFD/ver1a.md
-
+- https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/494393/en/1
   
 Теперь собери таблицу SIPOC - вначале как МетаМодель, потом по примеру.  
 При этом:  

@@ -1,6 +1,7 @@
 ## aris VAD
 - https://alice.yandex.ru/?share=97bb71b4-e3b6-abee-e4ac-543d856c17ab
-- https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/494393/en/1
+- ARIS VAD https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/494393/en/1 
+- VAD и SIPOC как два вида одной модели https://github.com/bpmbpm/doc/blob/main/BPM/notation/comparison/DFD/ver1b.md 
 ## 1 in
 вопрос в духе таблиц «типы объектов × типы связей» из Method Manual — проверю по источникам, чтобы не переврать номера и списки.  
 Уточню по первоисточникам — таблица допустимых типов объектов для связи 49 нужна точная.  
@@ -221,11 +222,194 @@ Product/service — не «выход вообще», а **передаваем�
 2. **Идентичность объекта.** При is input for объект на входе и объект-носитель информации — одна и та же сущность, она просто прочитана. При consumes объект-вход и объект-выход — **разные** состояния (заявл.Согл ≠ заявл.Утв). Для вашей онтологии это значит: модель consumes/produces честно выражает смену состояний документа, а is input for — нет.
 3. **Не путать с составным «входом-данными о продукте».** Если функция работает *со сведениями* о товаре (проверяет остатки по БД), это is input for с Cluster/Information carrier. Если она *тратит* сам товар — consumes с Product/service. Одновременность обеих связей у одной функции — норма, как в примере с комплектацией заказа.
 
-### 3.1 input vs consumes
+### input vs consumes
 вход vs потребляет  
 Короткий ответ на «почему продукт на входе»: потому что «вход» — это позиция в потоке, а не тип сущности. Продукт стоит на выходе у того, кто его произвёл, и на входе у того, кто его израсходовал; а «input» и «consumes» различаются не направлением, а тем, что поток с данными неуничтожим, а поток с ресурсом — нет.
 
 Если хотите, могу свести все четыре пары (input/output, consumes/produces, activates/leads to, carries out) в одну итоговую таблицу словаря ARIS-типов — она закроет весь разбор.
+
+## 4
+Собираю весь разбор в один словарь.
+
+## Итоговая таблица словаря ARIS-типов
+
+Формат строки, как договаривались: **класс (субъект) — прямой предикат — обратный предикат — класс (объект)**.
+
+| Субъект | Прямой предикат | Перевод | Обратный предикат | Перевод | Объект |
+|---|---|---|---|---|---|
+| Function | is predecessor of | является предшественником | follows | следует за | Function |
+| Information object | is input for | является входом для | has as input | имеет как вход | Function |
+| Function | has output of | имеет как выход | is output of | является выходом у | Information object |
+| Product/service | is consumed by | потребляется | consumes | потребляет | Function |
+| Function | produces | производит | is produced by | производится | Product/service |
+| Event | activates | активирует | is activated by | активируется | Function |
+| Function | leads to | ведёт к | is triggered by | инициируется | Event |
+| Position / Organizational unit | carries out | выполняет | is carried out by | выполняется | Function |
+
+## Характеристика каждой пары
+
+| Пара | Поток | Что происходит | Атрибут связи | Классы-партнёры | Где встречается |
+|---|---|---|---|---|---|
+| is predecessor of / follows | Последовательность | Задаёт порядок функций в цепочке | Нет | Function | VAD (основа диаграммы) |
+| is input for / has as input | Данные | Функция **читает**: объект цел и остаётся на месте | Нет | Information object, Cluster, Information carrier, Entity type, Technical term, Knowledge object | VAD, eEPC, FAD |
+| has output of / is output of | Данные | Функция **порождает** информацию | Нет (в симуляции — оператор присваивания с ERM attribute) | То же + ERM attribute | VAD, eEPC, FAD |
+| is consumed by / consumes | Ресурс | Функция **расходует**: исходное состояние преобразуется/исчезает | Quantity (сколько единиц); current capacity у объекта падает | Product/service | Product/Service exchange diagram, симуляция |
+| produces / is produced by | Ресурс | Функция **создаёт** новое состояние | Quantity; current capacity растёт | Product/service | Product/Service exchange diagram, симуляция |
+| activates / is activated by | Управление (событие → функция) | Событие запускает функцию | Нет | Event | eEPC |
+| leads to / is triggered by | Управление (функция → событие) | Выполнение функции порождает событие | Нет | Event | eEPC |
+| carries out / is carried out by | Исполнение | Кто выполняет функцию | Нет | Position, Organizational unit (также Person type, Role) | VAD (нижний ряд), eEPC, FAD |
+
+## Правило несмешиваемости
+
+Четыре пары описывают четыре несмешиваемых потока — это правило словаря, которое закрывает весь разбор:
+
+1. **Данные** — через input/output: информация неуничтожима, её читают и порождают.
+2. **Ресурс** — через consumes/produces: состояние расходуется и создаётся, есть количество.
+3. **События** — через activates/leads to: изменение состояния, а не данные и не ресурс.
+4. **Исполнители** — через carries out: роли, не потоки.
+
+Одна функция в общей модели может одновременно иметь все виды связей: читать данные, расходовать продукт, порождать событие — и выполняться должностью. Ошибка — подменять один поток другим: «заявл.Согл» как Event (это не событие, а состояние документа — Information object или Product/service), «мука» как is input for (это ресурс — consumes), руководитель как поток данных (это исполнитель — carries out).
+
+## Наш пример во всех четырёх прочтениях
+
+Триплеты «Согласования заявления» — по одной паре на строку:
+
+```
+# Последовательность (VAD)
+:Оформление_сотрудником  :isPredecessorOf :Согласование_руководителем .
+:Согласование_руководителем :isPredecessorOf :Утверждение_директором .
+
+# Данные (VAD)
+:заявл_Создано :isInputFor :Согласование_руководителем .
+:Согласование_руководителем :hasOutputOf :заявл_Согл .
+:заявл_Согл   :isInputFor :Утверждение_директором .
+:Утверждение_директором :hasOutputOf :заявл_Утв .
+
+# Ресурс/состояния (Product/Service view — второе прочтение того же документа)
+:Оформление_сотрудником :produces    :заявл_Создано .
+:заявл_Создано          :isConsumedBy :Согласование_руководителем .
+:Согласование_руководителем :produces :заявл_Согл .
+:заявл_Согл             :isConsumedBy :Утверждение_директором .
+:Утверждение_директором :produces    :заявл_Утв .
+
+# События (eEPC — третье прочтение)
+:заявл_Создано_зафиксировано :activates :Согласование_руководителем .
+:Согласование_руководителем :leadsTo :заявл_Согл_зафиксировано .
+:заявл_Согл_зафиксировано   :activates :Утверждение_директором .
+
+# Исполнители (везде)
+:Сотрудник    :carriesOut :Оформление_сотрудником .
+:Руководитель :carriesOut :Согласование_руководителем .
+:Директор     :carriesOut :Утверждение_директором .
+```
+
+Обратите внимание: строки «Данные» и «Ресурс» — два легальных прочтения **одного и того же** заявл.*. Выбираете одно per модель: в VAD — Information object с input/output, в Product/Service view — Product/service с consumes/produces. Строка «События» живёт только в eEPC: там документ превращается в события «состояние зафиксировано», и пары меняются — это та самая граница словарей из начала разбора.
+
+## Turtle-скелет всего словаря
+
+```turtle
+# Поток последовательности
+:isPredecessorOf owl:inverseOf :follows .          # Function ↔ Function
+
+# Поток данных
+:isInputFor  owl:inverseOf :hasAsInput .           # IO ↔ Function
+:hasOutputOf owl:inverseOf :isOutputOf .           # Function ↔ IO
+
+# Поток ресурса
+:isConsumedBy owl:inverseOf :consumes .            # Product/Service ↔ Function
+:isProducedBy owl:inverseOf :produces .            # Function ↔ Product/Service
+
+# Поток событий
+:activates owl:inverseOf :isActivatedBy .          # Event ↔ Function
+:leadsTo   owl:inverseOf :isTriggeredBy .          # Function ↔ Event
+
+# Исполнение
+:carriesOut owl:inverseOf :isCarriedOutBy .        # Position/OU ↔ Function
+```
+
+Этого словаря достаточно, чтобы SIPOC и VAD были выборками над одной онтологией, eEPC — расширением с Event, а Product/Service view — альтернативным прочтением документных состояний. Если двинетесь к верификации по Method Reference — пришлите фрагмент таблицы типов связей вашей версии, и я сверю идентификаторы CT для всех восьми предикатов.
+
+## 5
+Аксиомы:
+- MI-Object is input for (has as input) Function
+- MI-Object is output of (has as output) Function
+- Role carries out (is carried out by) Function
+- Function is predecessor of (follows) Function
+
+Где «MI-Object» = material or informational object (материальный или информационный объект) – как обобщение Продукт/услуга, Кластер (данных), Объект знаний, Информационный объект и других элементов, которые могут быть одновременно на Входе и Выходе функции, т.е. быть аргументом и значением функции. 
+
+---
+
+Обобщение удачное, и вот почему: оно чинит ровно ту асимметрию, которая мешала сопоставлению с SIPOC. У канонического ARIS вход-данные (Cluster, Information object) и вход-ресурс (Product/service) живут в разных классах, а SIPOC этого различия не делает — в его Input колонке лежит и сырьё, и сведения. Ваш MI-Object делает словарь и SIPOC-семантику совпадающими по охвату. И формула «аргумент и значение функции» — математически чистая: `isInputFor` и `isOutputOf` теперь симметричны относительно одного класса, как у настоящей функции f: MI → MI.
+
+Что добавил бы я.
+
+## 1. Сохранить след различия «данные vs ресурс» как метку, а не предикат
+
+Склеивая классы, вы теряете различие между «прочитал и оставил целым» (is input for) и «израсходовал» (is consumed by). Для SIPOC это неважно, но для эволюции онтологии — потеря. Дешёвое решение: не заводить пару consumes/produces, а повесить на MI-Object булев признак:
+
+```turtle
+:MIObject a owl:Class .
+:заявл_Создано a :MIObject ; :consumable false .
+:Комплект_заказа a :MIObject ; :consumable true .
+```
+
+Позже, если появится симуляция или материальные потоки, признак поднимет пару consumes/produces без переименования всего словаря. Заявл.* при этом корректно остаются разными MI-Object'ами: заявл.Согл ≠ заявл.Утв, тождество состояний не разрушается.
+
+## 2. Двух пар не хватает для полного покрытия колонок SIPOC
+
+С вашими четырьмя парами закрываются Process, Input, Output и порядок шагов. Но Supplier и Customer остаются без предикатов: SIPOC-поставщик может вообще не выполнять никаких функций (внешняя организация), и сводить его к `carries out` нельзя. Предлагаю добрать пару:
+
+| Субъект | Прямой предикат | Перевод | Обратный предикат | Перевод | Объект |
+|---|---|---|---|---|---|
+| Supplier (Role/OU/внешний) | supplies | поставляет | is supplied by | поставляется | MI-Object |
+| Customer (Role/OU/внешний) | receives | получает | is received by | получен от/кем | MI-Object |
+
+Это не канонические CT из Method Reference — ваше расширение, и так честно и назвать. Зато колонки SIPOC ложатся целиком: Supplier — это субъект `supplies` для входов строки, Customer — субъект `receives` для выходов. Заметьте симметрию с вашим «предшествующий»-приёмом: связь Supplier→Input восстанавливается из таблицы позиционно, но фиксируется явно тем же способом, что и порядок.
+
+Важный побочный эффект: `supplies`/`receives` вносят идентичность объектов, которой у SIPOC не было. «Руководитель supplies заявл.Согл» + «Директор receives заявл.Согл» — это уже утверждённая связность «один документ», а не совпадение имён.
+
+## 3. Ввести иерархию классов, а не плоский MI-Object
+
+Чтобы не потерять ARIS-верифицируемость (то, что метод-фильтр делает запрещёнными неправильные пары), сделайте MI-Object суперклассом:
+
+```turtle
+:MIObject a owl:Class .
+:InformationObject  rdfs:subClassOf :MIObject .
+:Cluster            rdfs:subClassOf :MIObject .
+:InformationCarrier rdfs:subClassOf :MIObject .
+:ProductService     rdfs:subClassOf :MIObject .
+:KnowledgeObject    rdfs:subClassOf :MIObject .
+:MaterialType       rdfs:subClassOf :MIObject .
+
+:isInputFor  owl:inverseOf :hasAsInput ;
+             rdfs:domain :MIObject ; rdfs:range :Function .
+:isOutputOf  owl:inverseOf :hasAsOutput ;
+             rdfs:domain :MIObject ; rdfs:range :Function .
+```
+
+Тогда SIPOC-выборка работает по суперклассу (SPARQL с `rdfs:subClassOf*`), а проверка корректности конкретных экземпляров — по подклассам. Если однажды понадобится отличить документ от материала в запросе — это уже будет, а не придётся перестраивать.
+
+## 4. Две мелочи по терминологии и границе словаря
+
+- Имя MI-Object оправдано, но у него есть почти-двойник в литературе — **business object / business entity**. Если планируете публиковать онтологию, стоит одним комментарием зафиксировать соответствие: MI-Object ≈ business object (у Шеера обе группы — «объекты» в данных и продуктовом видах архитектуры).
+- Граница с eEPC сохраняется: Event по-прежнему не является MI-Object, потому что событие не бывает ни аргументом, ни значением функции — оно её запускает (`activates`). Ваш отбор это уже подразумевает, просто зафиксируйте явно: заявл.Согл — MI-Object, «заявление согласовано» — Event, и это разные узлы.
+
+## Итоговый словарь сопоставления SIPOC ↔ VAD
+
+| SIPOC-колонка | Предикат | Субъект → Объект |
+|---|---|---|
+| Process | (класс Function) | строка → Function |
+| № / Предшествующий | is predecessor of | Function → Function |
+| Input | is input for | MI-Object → Function |
+| Output | is output of | MI-Object → Function |
+| Supplier | supplies | Supplier → MI-Object |
+| Customer | receives | Customer ← MI-Object |
+| (нет аналога в SIPOC) | carries out | Role → Function |
+
+Последняя строка — напоминание: VAD несёт на одну пару больше, чем SIPOC; Position в базовом SIPOC не живёт. Так что ваша выгрузка «SIPOC → онтология → VAD» будет полной, а обратная («VAD → SIPOC») — с потерей исполнителей, если не добавить им колонку (SIPOC-R-стиль).
+
+Собрать всё это в один Turtle-файл с SIPOC- и VAD-выборками (два SPARQL-запроса над одной базой)?
 
 
 

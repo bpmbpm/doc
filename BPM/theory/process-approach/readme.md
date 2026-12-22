@@ -7,3 +7,6 @@ https://pix.ru/upload/files/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D1%87%D0%B5%D1%
 - https://github.com/bpmbpm/doc/blob/main/IT/BOK/ISO9000/process
 - https://habr.com/ru/articles/820109/#comment_29368188
 - [Не мучайте друг друга процессами!](https://ria-stk.ru/mmq/adetail.php?ID=62718)
+
+## 1
+- https://trim.ru/sites/default/files/files/pdf/process.pdf

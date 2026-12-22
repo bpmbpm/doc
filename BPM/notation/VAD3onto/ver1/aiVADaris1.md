@@ -768,5 +768,47 @@ flowchart LR
 
 Семантика по-прежнему целиком в триплетах, компоновка — только синтаксис. Если при рендере ленты всё же перемешаются, следующий рычаг — убрать `~~~` у шаблона (он единственный, кто цепляется не к функции) — скажите, поправлю.
 
+## 6.7
+
+Вы правы — причина в моих невидимых связях-выравнивателях: цепочки `~~~` между документами и между исполнителями меняли ранги узлов, и dagre переставил исполнителей выше функций. Убираю их — ваша раскладка восстанавливается:
+
+```mermaid
+flowchart LR
+    classDef io fill:#dbeafe,stroke:#1d4ed8
+    classDef fn fill:#dcfce7,stroke:#15803d
+    classDef org fill:#fef3c7,stroke:#b45309
+
+    SH["Шаблон заявления<br/>MI-Object"]:::io
+    D1["заявл.Создано<br/>MI-Object"]:::io
+    D2["заявл.Согл<br/>MI-Object"]:::io
+    D3["заявл.Утв<br/>MI-Object"]:::io
+
+    P1["Оформление сотрудником<br/>VAE, Function"]:::fn
+    P2["Согласование руководителем<br/>VAE, Function"]:::fn
+    P3["Утверждение директором<br/>VAE, Function"]:::fn
+
+    O1["Сотрудник<br/>Position"]:::org
+    O2["Руководитель<br/>Position"]:::org
+    O3["Директор<br/>Position"]:::org
+
+    SH -->|"is input for (has as input)"| P1
+    P1 -->|"has output of (is output of)"| D1
+    D1 -->|"is input for (has as input)"| P2
+    P2 -->|"has output of (is output of)"| D2
+    D2 -->|"is input for (has as input)"| P3
+    P3 -->|"has output of (is output of)"| D3
+
+    P1 ==>|"is predecessor of (follows)"| P2
+    P2 ==>|"is predecessor of (follows)"| P3
+
+    P1 -.->|"is carried out by (обратная: carries out)"| O1
+    P2 -.->|"is carried out by (обратная: carries out)"| O2
+    P3 -.->|"is carried out by (обратная: carries out)"| O3
+```
+
+Отличие от моей прошлой версии — только отсутствие двух цепочек `~~~`; всё остальное (цвета, классы MI-Object в подписях, направления и подписи стрелок) сохранено. Семантика по-прежнему те же 11 триплетов, исполнители возвращены вниз под свои функции.
+
+Если в вашем рендерере и без цепочек что-то поплывёт — скажите, какой рендерер используете (mermaid.live, VS Code, Confluence), подстрою код под него.
+
 
 

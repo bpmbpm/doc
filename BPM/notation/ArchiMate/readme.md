@@ -86,4 +86,5 @@
 - ArchiMate 4.0
   - https://cio-navigator.ru/archimate-4-0-metamodel/
   - https://guides.visual-paradigm.com/ru/whats-new-in-archimate-4-evolution-of-enterprise-architecture/
-- ENTERPRISE ARCHITECT ArchiMate ModelingLanguage https://sparxsystems.com/resources/user-guides/16.1/model-domains/languages/archimate.pdf 
+- ENTERPRISE ARCHITECT ArchiMate ModelingLanguage https://sparxsystems.com/resources/user-guides/16.1/model-domains/languages/archimate.pdf
+- https://online.visual-paradigm.com/ru/diagrams/templates/archimate-diagram/metamodel/

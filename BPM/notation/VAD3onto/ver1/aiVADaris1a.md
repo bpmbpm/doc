@@ -106,3 +106,11 @@ Customer симметрично: `?output :isOutputOf ?step . OPTIONAL { ?next :
 
 Теперь обе таблицы (метамодель и пример) различаются только конкретизацией строк — колонки идентичны, как и договаривались: пример — выборка над метамоделью. SPARQL-запросы из прошлого ответа остаются рабочими без изменений, а колонки с предикатами в них соответствуют корневым паттернам `?input :isInputFor ?step` и `?step :hasOutputOf ?output`.
 
+## 3 Print
+
+## Таблица 1. SIPOC как МетаМодель (с предикатами)
+
+| № | Supplier | Input | Input → Process | Process | Process → Output | Output | Customer |
+|---|---|---|---|---|---|---|---|
+| k | S = исполнитель процесса-производителя Input | MI-Object: `isInputFor` → Process | **is input for (has as input)** | Function: экземпляр Process | **has output of (is output of)** | MI-Object: `isOutputOf` ← Process | C = исполнитель процесса-потребителя Output |
+

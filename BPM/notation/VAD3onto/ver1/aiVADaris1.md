@@ -411,5 +411,77 @@ Product/service — не «выход вообще», а **передаваем�
 
 Собрать всё это в один Turtle-файл с SIPOC- и VAD-выборками (два SPARQL-запроса над одной базой)?
 
+## 6
+собери таблицу с указанными четырьмя аксиомами.   
+В шапке таблицы укажи Source object type (subject) | Relationship type (active) | Relationship type (passive) | Target object type (RDF-object) | Comment
+В поле Comment дай краткий комментарий к аксиоме.  
+
+---
+
+## Словарь: четыре аксиомы
+
+| Source object type (subject) | Relationship type (active) | Relationship type (passive) | Target object type (RDF-object) | Comment |
+|---|---|---|---|---|
+| MI-Object | is input for | has as input | Function | Вход функции: MI-Object как аргумент. Данные читаются, объект остаётся цел; материал — расходуется (признак `consumable true`) |
+| MI-Object | is output of | has as output | Function | Выход функции: MI-Object как значение. Порождается функцией; может совпадать с входом следующей (цепочка «аргумент → значение») |
+| Role | carries out | is carried out by | Function | Исполнитель: должность/роль выполняет функцию. В SIPOC аналога нет — пары carry out нет в колонках; теряется при обратной трансляции VAD → SIPOC |
+| Function | is predecessor of | follows | Function | Порядок шагов: явная связь, а не позиция строки. То, чего нет в базовом SIPOC и что появляется при добавлении колонок № / Предшествующий |
+
+## Наш пример — напомню словами
+
+Три процесса, один документ «Заявление», три его состояния. Сотрудник оформляет заявление по шаблону и подписывает — возникает **заявл.Создано**. Руководитель согласует: принимает заявл.Создано, производит **заявл.Согл**. Директор утверждает: принимает заявл.Согл, производит **заявл.Утв**. На этом документная цепочка завершена.
+
+## Пример в табличной форме той же структуры
+
+| Source object type (subject) | Relationship type (active) | Relationship type (passive) | Target object type (RDF-object) | Comment |
+|---|---|---|---|---|
+| Шаблон заявления | is input for | has as input | Оформление сотрудником | Внешний MI-Object; единственный вход, не являющийся чьим-то выходом |
+| заявл.Создано | is output of | has as output | Оформление сотрудником | Значение функции оформления — первое состояние документа |
+| заявл.Создано | is input for | has as input | Согласование руководителем | Тот же объект, вторая роль: аргумент согласования. Тождество «выход = вход» фиксируется явно |
+| заявл.Согл | is output of | has as output | Согласование руководителем | Второе состояние документа |
+| заявл.Согл | is input for | has as input | Утверждение директором | Аргумент утверждения |
+| заявл.Утв | is output of | has as output | Утверждение директором | Итоговое состояние; далее в примере не потребляется |
+| Сотрудник | carries out | is carried out by | Оформление сотрудником | Роль-исполнитель первого шага |
+| Руководитель | carries out | is carried out by | Согласование руководителем | Роль-исполнитель второго шага |
+| Директор | carries out | is carried out by | Утверждение директором | Роль-исполнитель третьего шага |
+| Оформление сотрудником | is predecessor of | follows | Согласование руководителем | Порядок: 1 → 2 |
+| Согласование руководителем | is predecessor of | follows | Утверждение директором | Порядок: 2 → 3 |
+
+## Схема в mermaid
+
+```mermaid
+flowchart TB
+    subgraph DOC["Документы (MI-Object)"]
+        direction LR
+        SH["Шаблон заявления"] ~~~ D1["заявл.Создано"] ~~~ D2["заявл.Согл"] ~~~ D3["заявл.Утв"]
+    end
+    subgraph FUN["Функции (Function)"]
+        direction LR
+        P1["Оформление<br/>сотрудником"] ==>|"is predecessor of (follows)"| P2["Согласование<br/>руководителем"] ==>|"is predecessor of (follows)"| P3["Утверждение<br/>директором"]
+    end
+    subgraph ROLES["Исполнители (Role)"]
+        direction LR
+        O1["Сотрудник"] ~~~ O2["Руководитель"] ~~~ O3["Директор"]
+    end
+
+    SH -->|"is input for (has as input)"| P1
+    P1 -->|"is output of (has as output)"| D1
+    D1 -->|"is input for (has as input)"| P2
+    P2 -->|"is output of (has as output)"| D2
+    D2 -->|"is input for (has as input)"| P3
+    P3 -->|"is output of (has as output)"| D3
+
+    O1 -->|"carries out (is carried out by)"| P1
+    O2 -->|"carries out (is carried out by)"| P2
+    O3 -->|"carries out (is carried out by)"| P3
+```
+
+Структура каноническая: документы сверху, функции в среднем ряду слева направо, исполнители снизу; на каждой стрелке активная связь, в скобках пассивная. Единственная оговорка — та же, что и раньше: dagre расставляет ранги сам, поэтому три ряда получаются приближённо, а не жёстко закреплёнными (в ARIS-инструменте ряды фиксированы). Невидимые связи `~~~` внутри подграфов служат только для разравнивания узлов в ряду.
+
+Дальше по плану — собрать это в Turtle с двумя SPARQL-выборками (SIPOC и VAD над одной базой)?
+
+
+
+
 
 

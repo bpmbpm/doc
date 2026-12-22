@@ -10,3 +10,6 @@
 ### term
 - МетаМодель https://en.wikipedia.org/wiki/Metamodeling
 - OpenSoul Metamodeler (OSM) https://metamodeler.sourceforge.net/user_manual.html
+
+## example
+- https://bm-symma.ru/models.html ; https://bm-symma.ru/diagramms.html

@@ -13,3 +13,4 @@
 
 ## example
 - https://bm-symma.ru/models.html ; https://bm-symma.ru/diagramms.html
+- https://marcus-aurelius.ru/articles/Data_modeling.html

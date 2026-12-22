@@ -12,7 +12,7 @@
     - Публикация "Архитектура интегрированных информационных систем (ARIS)" декабрь 1992
   - ARIS Toolset 1.0
     - прототипы в Саарбрюккене в 1990–1991
-    - показан на CeBIT март 1993 
+    - показан на CeBIT март 1993, также см. [Rob Davis , Eric Brabänder ARIS Design Platform](https://link.springer.com/book/10.1007/978-1-84628-613-1) 
 - 1999 IPO на Франкфуртской бирже  
 - 2006 (2 августа)  Oracle покупает ARIS и продает то же самое под новой торговой маркой: **Oracle Business Process Analysis Suite** дополняет существующие основанные на стандартах продукты Oracle BPM, включая Oracle SOA Suite и Oracle BPEL Process Manager. [Oracle расширяет возможности Oracle Fusion Middleware по управлению бизнес-процессами с помощью платформы ARIS от IDS Scheer](https://web.archive.org/web/20061021045147/http://www.oracle.com/corporate/press/2006_aug/oracle_business_process_analysis_suite_0.html). Фактически на рынке продаются два идентичных продукта под разными названиями.     
 - 2009 (июль) [Software AG](https://ru.wikipedia.org/wiki/Software_AG) покупает IDS Scheer за 487 миллионов евро. Интересно, что менее года назад в интервью CNews Август Шеер отрицал возможность продажи компании: [Сейчас этот вопрос не стоит на повестке дня](https://www.cnews.ru/news/top/software_ag_pokupaet_ids_scheer)  

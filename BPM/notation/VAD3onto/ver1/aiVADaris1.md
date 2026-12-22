@@ -1,7 +1,7 @@
 ## aris VAD
 - https://alice.yandex.ru/?share=97bb71b4-e3b6-abee-e4ac-543d856c17ab
 - https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/494393/en/1
-## 1
+## 1 in
 вопрос в духе таблиц «типы объектов × типы связей» из Method Manual — проверю по источникам, чтобы не переврать номера и списки.  
 Уточню по первоисточникам — таблица допустимых типов объектов для связи 49 нужна точная.  
 Метод Reference — тот источник, где таблица Connection types целиком. Проверю его копию на GitHub.  
@@ -54,4 +54,50 @@ Function (22) (OT_FUNC) — has as input (49) — is input of — XX
 
 Если пришлёте фрагмент таблицы из вашей версии Method Reference (скриншот или текст строки), я сверю перечень и поправлю domain/range точно.
 
+## 2 out
+Есть и общее, и отличия. Сразу оговорка: полную таблицу «тип объекта × тип связи» даёт только ARIS Method Reference, а по открытым источникам я вижу картину по Method Manual и материалам ARIS Community — спорные места помечаю.
+
+## Тот же формат строки, но связь другая
+
+```
+Function (22) (OT_FUNC) — has output of (839) — is output of — XX
+Функция (22)            — имеет как выход     — является выходом у — XX
+```
+
+Сначала заметка по идентификатору: у входа и выхода **разные типы связи с разными номерами**. По данным ARIS Community, «has output of / is output of» — это CT_HAS_OUTPUT_OF, идентификатор **839** [ARIS Community: Input/output Relationships](https://ariscommunity.com/users/terry-bunes/2019-09-11-inputoutput-relationships). Так что «has as output (49)» — вероятно, опечатка: 49 вы указали для входа, а выход живёт под своим номером. В онтологии это всё равно одна инверсивная пара, но два разных предиката.
+
+## Перечень XX для has output of
+
+| Класс (ARIS) | Перевод | Обратный предикат | Характеристика |
+|---|---|---|---|
+| Cluster / Data model | Кластер (данных) / модель данных | is output of | Бизнес-объект, порождённый функцией: «Данные заказа». В классическом примере Method Manual функция «Обработать заказ» создаёт выходом именно кластер [Method Manual 10.0 SR6](https://bpmbpm.github.io/doc/BPM/ARIS/SCHEER/BASE/10-0sr6_Method_Manual.pdf) |
+| Information carrier | Носитель информации | is output of | Форма доставки: документ, список, файл. Выход-носитель, если важен не смысл, а носитель |
+| Entity type | Тип сущности | is output of | Элемент модели данных eERM; выход на уровне структуры БД |
+| Product/service | Продукт/услуга | is output of | **Ключевое отличие от входного списка.** Method Manual: «Выполнение функции "Принять заказ клиента" породило продукт/услугу, которая используется — в сочетании с человеческими и техническими ресурсами — как вход для последующих процедур». Продукт/услуга — это прежде всего *результат* функции, а Method Manual прямо связывает состояния окружения объектов именно с продуктами/услугами [Method Manual, docs.aris.com](https://docs.aris.com/10.0.27.0/yaa-method-guide/en/Method-Manual.pdf) |
+| Material type | Тип материала | is output of | Выход материального потока (диаграммы материалов); по умолчанию материал чаще вход, но выход тоже допустим |
+| Technical term | Технический термин | is output of | Термин предметной области; в цепочках процессов отображает и входные, и выходные данные функции |
+| Knowledge object | Объект знаний | is output of | Порождённая единица знаний (модели управления знаниями) |
+| ERM attribute | Атрибут ERM | is output of | **Второе отличие.** В контексте симуляции связь «has output of» соединяет функцию с атрибутом ERM и оператором присваивания (:=, +, −, ×): функция устанавливает значение атрибута, которым «токен» несётся по процессу [ARIS Community: Input/output Relationships](https://ariscommunity.com/users/terry-bunes/2019-09-11-inputoutput-relationships) |
+
+## Чем выход отличается от входа
+
+1. **Product/service — «выходной» класс по определению.** В ARIS продукт/услуга — то, что функция *создаёт*; на входе он встречается реже (как передаваемая промежуточная услуга). Вход же семантически тяготеет к Cluster/Information carrier.
+2. **ERM attribute на стороне выхода.** Со входа функция атрибут читает, на выход — присваивает (оператор в атрибуте связи). На стороне входа атрибут ERM работает через условия проверки, а не через «has input» с оператором.
+3. **Симуляционный контекст.** Для выхода определена ещё связь «produces» к Capacity resource (количество через атрибут Quantity) — про потребление/производство ресурсов, отдельно от потока данных [ARIS Community](https://ariscommunity.com/users/terry-bunes/2019-09-11-inputoutput-relationships).
+4. **Event по-прежнему запрещён.** Состояние-результат («Order confirmed») в ARIS описывается не связью «has output of», а через события (activates/leads to) или через продукт/услугу как носитель состояния. Это та же граница словарей, что мы обсуждали для входа.
+
+Для Turtle это даёт симметричное расширение вашего domain/range:
+
+```turtle
+:hasAsOutput a owl:ObjectProperty ;
+    rdfs:domain :Function ;
+    rdfs:range [
+        owl:unionOf (
+            :Cluster :InformationCarrier :InformationObject
+            :EntityType :ProductService :MaterialType
+            :TechnicalTerm :KnowledgeObject :ERMAttribute ) ] ;
+    owl:inverseOf :isOutputOf .
+```
+
+Если хотите, сверю обе строки (input и output) по вашей копии Method Reference — пришлите фрагмент таблицы, и я сведу перечень к точному составу для вашего фильтра.
 

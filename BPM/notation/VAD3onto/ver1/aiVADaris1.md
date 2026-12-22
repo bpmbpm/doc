@@ -683,5 +683,90 @@ flowchart TB
 
 Семантика не тронута: 13 узлов, 11 триплетов; единственное концептуальное изменение — исполнительная стрелка теперь направлена от функции (пассивная форма на стрелке), что и отражено в подписи.
 
+## 6.6
+Сделай на основе этого:
+```mermaid
+flowchart LR
+classDef io fill:#dbeafe,stroke:#1d4ed8
+classDef fn fill:#dcfce7,stroke:#15803d
+classDef org fill:#fef3c7,stroke:#b45309
+
+SH["Шаблон заявления<br/>IO"]:::io
+D1["заявл.Создано<br/>IO"]:::io
+D2["заявл.Согл<br/>IO"]:::io
+D3["заявл.Утв<br/>IO"]:::io
+
+P1["Оформление сотрудником<br/>VAE, Function"]:::fn
+P2["Согласование руководителем<br/>VAE, Function"]:::fn
+P3["Утверждение директором<br/>VAE, Function"]:::fn
+
+O1["Сотрудник<br/>Position"]:::org
+O2["Руководитель<br/>Position"]:::org
+O3["Директор<br/>Position"]:::org
+
+SH -->|"is input for (has as input)"| P1
+P1 -->|"has output of (is output of)"| D1
+D1 -->|"is input for (has as input)"| P2
+P2 -->|"has output of (is output of)"| D2
+D2 -->|"is input for (has as input)"| P3
+P3 -->|"has output of (is output of)"| D3
+
+P1 ==>|"is predecessor of (follows)"| P2
+P2 ==>|"is predecessor of (follows)"| P3
+
+P1 -.->|"is carried out by (обратная: carries out)"| O1
+P2 -.->|"is carried out by (обратная: carries out)"| O2
+P3 -.->|"is carried out by (обратная: carries out)"| O3
+```
+
+---
+
+Взял вашу основу, доработал три вещи: выровнял документы и исполнителей в свои ленты невидимыми связями (без subgraph), привёл подпись класса документов к словарю (MI-Object вместо IO) и сохранил ваши цвета и стиль стрелок:
+
+```mermaid
+flowchart LR
+    classDef io fill:#dbeafe,stroke:#1d4ed8
+    classDef fn fill:#dcfce7,stroke:#15803d
+    classDef org fill:#fef3c7,stroke:#b45309
+
+    SH["Шаблон заявления<br/>MI-Object"]:::io
+    D1["заявл.Создано<br/>MI-Object"]:::io
+    D2["заявл.Согл<br/>MI-Object"]:::io
+    D3["заявл.Утв<br/>MI-Object"]:::io
+
+    P1["Оформление сотрудником<br/>VAE, Function"]:::fn
+    P2["Согласование руководителем<br/>VAE, Function"]:::fn
+    P3["Утверждение директором<br/>VAE, Function"]:::fn
+
+    O1["Сотрудник<br/>Position"]:::org
+    O2["Руководитель<br/>Position"]:::org
+    O3["Директор<br/>Position"]:::org
+
+    SH -->|"is input for (has as input)"| P1
+    P1 -->|"has output of (is output of)"| D1
+    D1 -->|"is input for (has as input)"| P2
+    P2 -->|"has output of (is output of)"| D2
+    D2 -->|"is input for (has as input)"| P3
+    P3 -->|"has output of (is output of)"| D3
+
+    P1 ==>|"is predecessor of (follows)"| P2
+    P2 ==>|"is predecessor of (follows)"| P3
+
+    P1 -.->|"is carried out by (обратная: carries out)"| O1
+    P2 -.->|"is carried out by (обратная: carries out)"| O2
+    P3 -.->|"is carried out by (обратная: carries out)"| O3
+
+    SH ~~~ D1 ~~~ D2 ~~~ D3
+    O1 ~~~ O2 ~~~ O3
+```
+
+Что даёт каждая правка:
+
+- **невидимые связи** `SH ~~~ D1 ~~~ D2 ~~~ D3` и `O1 ~~~ O2 ~~~ O3` раскладывают документы и исполнителей в горизонтальные ленты, синхронно с цепочкой функций — каждый документ и каждый исполнитель оказывается примерно под/над «своей» функцией. Линий они не рисуют;
+- **MI-Object** в подписях узлов — чтобы схема соответствовала нашему словарю (ваш класс-обобщение), а не сокращению IO, которое осталось только в цвете;
+- всё остальное — ваша основа без изменений: направление `LR`, толстые стрелки порядка, пунктир исполнителей от функции (пассивная на стрелке, активная в скобках), триплеты — те же 11.
+
+Семантика по-прежнему целиком в триплетах, компоновка — только синтаксис. Если при рендере ленты всё же перемешаются, следующий рычаг — убрать `~~~` у шаблона (он единственный, кто цепляется не к функции) — скажите, поправлю.
+
 
 

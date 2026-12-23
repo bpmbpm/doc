@@ -12,7 +12,12 @@
 - https://studfile.net/preview/6354117/page:21/
 - Синергия. Интернет-курс по дисциплине «Реструктуризация бизнес-процессов» https://e-biblio.ru/book/bib/Sinergia/restruk-bp/sg.html
 - Слои моделирования данных в ARIS https://ariscommunity.com/users/uro/2009-08-25-data-modeling-layers-aris
+
+### Role, Product etc 
 - Role в ARIS - это роли в RACI
+- Продукт потребляется функцией (расходуется)
+https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD/bs_vad.md#36
+
 
 ## 1
 цитата из «ARIS. Method Manual»:  
@@ -427,5 +432,36 @@ ARIS_VAD.xlsx
 
 Если хотите, могу разобрать структуру самой диаграммы обмена продуктами (4.5.1) — там тоже есть свои CT, и она целиком кладётся в Turtle, замыкая «клиентскую» половину, которой в VAD не хватает.
 
+Соберу список — для точности прогоню пару поисков, чтобы восстановить ссылки на источники, которые я цитировал по сноскам (ARIS Community, «Методы ARIS», Habr).
+Вот полный список источников, на которые я опиралась в нашем разговоре, сгруппированный по типам.
 
+## Первоисточники ARIS (метод)
+
+- **ARIS Method Reference 10.0** — онлайн-справочник по типам моделей и таблицам типов связей (раздел 3.2, п. 3.2.128 Value-added chain diagram); ссылку на раздел вы подгрузили сами: [docs.aris.com/10.0.27.0/yay-method-reference](https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/494393/en/1)
+- **ARIS Method Manual 10.0 SR6** (PDF) — определения пяти взглядов ARIS, Product/Service view, раздел 4.5 «Product/Service modeling»: [bpmbpm.github.io/doc/BPM/ARIS/SCHEER/BASE/10-0sr6_Method_Manual.pdf](https://bpmbpm.github.io/doc/BPM/ARIS/SCHEER/BASE/10-0sr6_Method_Manual.pdf)
+- **ARIS Method Guide (Method Manual, PDF)** — раздел 3.3 Organization view, оргструктура и связи оргединиц: [docs.aris.com/10.0.27.0/yaa-method-guide/en/Method-Manual.pdf](https://docs.aris.com/10.0.27.0/yaa-method-guide/en/Method-Manual.pdf)
+- **«Инструментарий ARIS. Методы»** (русский перевод, Весть-МетаТехнология, 2000) — раздел 4.5.1 «Диаграмма обмена продукт/услуга», принцип разделения взглядов, кластеры как входы/выходы функций: [pqm-online.com/assets/files/lib/books/vest-mt.pdf](https://pqm-online.com/assets/files/lib/books/vest-mt.pdf)
+
+## Business Studio
+
+- **Репин В. В. «Моделирование бизнес-процессов в нотации VAD в Business Studio»** — пример на рис. 11 с клиентами, связанными с документами (Заказ клиента, Счёт, УПД): [businessstudio.ru — статья](https://www.businessstudio.ru/articles/article/modelirovanie_biznes_protsessov_v_notatsii_vad_v_b/)
+- **Репин В. В. «IDEF0. Умер да здравствует VAD»** — критика декоративных связей, сравнение с типом «Состоит из»: [businessstudio.ru — статья](https://www.businessstudio.ru/articles/article/idef0_umer_da_zdravstvuet_vad/)
+
+## Дискуссии и разборы
+
+- **ARIS BPM Community, тред «cluster modeling»** (2015, консультант M. Zschuckelt) — обсуждение, как на VACD показывать происхождение кластера-каталога; рекомендация вести источник в FAD и свойствах объекта: [ariscommunity.com — cluster modeling](https://ariscommunity.com/users/hoviedo/2015-05-25-cluster-modeling)
+- **Хабр, «Semantic BPM. Онтологическое моделирование верхнеуровневых процессов. VAD»** — разбор п. 3.2.128 Method Reference как триплетов, Turtle-примеры для VAD: [habr.com/ru/articles/828266/](https://habr.com/ru/articles/828266/)
+- **Хабр, «Semantic BPM. Семантика и синтаксис бизнес-процессов»** — тезис о том, что таблицы Object types \ Connection types в ARIS — «свёрнутые» триплеты Linked Data: [habr.com/ru/articles/795883/](https://habr.com/ru/articles/795883/)
+- **BPM3.RU, «Моделирование бизнес-процессов в нотации VAD в SILA Union»** — критика связи «Is process-oriented superior» как «имитации наукообразия», отсылка к Method Manual и к Шееру: [bpm3.ru — статья](https://bpm3.ru/articles/modelirovanie-protsessov-v-notatsii-vad-v-sila-union/)
+
+## Стандарты и определения IDEF0
+
+- **РД IDEF0-2000 «Методология функционального моделирования» (полное описание)** — определения входа, управления, выхода, механизма, правила стыковки ICOM-стрелок: [advanced-quality-tools.ru/assets/idef0-rus.pdf](https://advanced-quality-tools.ru/assets/idef0-rus.pdf) (дублируется также в [выкладке Business Studio](https://www.businessstudio.ru/upload/files/notation_idef0.pdf))
+- **Методология ARIS (учебное пособие, ПензГУ)** — сравнение ARIS и IDEF, положение об обязательном управляющем воздействии в IDEF: [elib.pnzgu.ru — PDF](https://elib.pnzgu.ru/files/eb/oqunj0EcBQGW.pdf)
+
+## С использованной выпиской пользователя
+
+- **ARIS_VAD_v1.xlsx** — ваша выписка по VAD из Method Reference: строки CT_PROVIDES (399), CT_IS_USED_OF (400), CT_IS_INP_FOR (49), CT_HAS_OUT (50), CT_PROCUCES (442), CT_IS_PRCS_ORNT_SUPER (39) и связи Product/Service только с Function.
+
+Два уточнения для честности: цитаты про переименование связей ARIS (`is process-oriented superior` → `aggregates`, `is predecessor of` → `triggers`) и определение External person я приводила по ARIS Community и справке ARIS без сохранённого прямого URL — при необходимости восстановлю точные ссылки отдельным поиском.
 

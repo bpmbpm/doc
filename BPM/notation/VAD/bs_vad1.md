@@ -584,4 +584,164 @@ Method Manual вводит этот тип целевым образом:
 
 Если снимете с фильтра полную таблицу связей OT_TECH_TRM (вся секция 3.2 по этому типу), впишем в выписку и номер присвоительного CT — тогда словарный контур вашей онтологии закроется с точностью до констант, и правило «что где моделировать» можно будет записать как SHACL-ограничение.
 
+## 4
+Укажи все предикаты к Technical term в разных нотациях. Приведи примеры с Technical term в VAD 
+
+Проверю ещё, есть ли в открытом доступе готовые картинки VAD с техническими терминами.
+Собрал всё по первоисточникам — включая полный список связей Technical term, найденный в методических материалах ARIS. По ходу уточню и свою прежнюю догадку: мост от термина к объекту данных называется не «is assigned to», а **depicts** — теперь это подтверждено двумя независимыми источниками.
+
+## 1. Все предикаты Technical term по нотациям
+
+**A. Родная нотация — Technical terms model (словарь).** Полный список из методички по архитектуре предприятия (уч. курс ARIS Business Architect):
+
+| Предикат | Русский | Семантика | Между какими объектами |
+|---|---|---|---|
+| `has relation with` | имеет отношение к | Основные однозначно классифицируемые отношения между терминами | только TT ↔ TT |
+| `is part of` | является частью | Один термин — составная часть другого | только TT ↔ TT |
+| `is a` | является | Однозначное соответствие (эквивалентность/синонимия) терминов | только TT ↔ TT |
+| `classifies` | классифицирует | Группировка: один термин — подмножество экземпляров другого; родительский термин выступает **типом или классом** | только TT ↔ TT |
+| `is feature of` | является свойством | Один термин — характеристика другого | только TT ↔ TT |
+| `can be` | может являться | Один термин может являться экземпляром из множества значений другого | только TT ↔ TT |
+| `is specimen of` | является экземпляром | Отражение возможных экземпляров терминов | только TT ↔ TT |
+| `depicts` | отображает | **Мост к объектам данных**: термин ↔ entity type, кластер и др. | TT ↔ прочие объекты [```2```](https://dgunh.ru/content/files/15doc/lp-bi-eb-9.pdf) |
+
+Формулировка источника точная: «Существует несколько типов связи между данными объектами (**все они, кроме depicts (отображает), существуют только между объектами типа "технический термин"**)».  
+Независимое подтверждение с ARIS Community: «you could do mapping in detail, like with **"depicts" between a technical term and an entity type**, and display these connections in compact form in matrices».  
+«Можно выполнить детализированное сопоставление — например, используя отношение "изображает" (depicts) между техническим термином и типом сущности, — а затем представить эти связи в компактном виде в форме матриц».  
+Это и есть ответ на ваш прошлый вопрос про TT ↔ Cluster: штатный предикат метода — **`depicts`** (в Turtle я его ранее записал как `:names` — исправляю на канонический `depicts`). [```2```](https://dgunh.ru/content/files/15doc/lp-bi-eb-9.pdf)[```21```](https://ariscommunity.com/users/scott-wilson/2011-02-01-technical-term-ie-data-model-how-do-i-make-it-work)
+
+**B. Процессные нотации — EPC, VAD/VACD, PCD.** Method Manual: «технические термины, определённые в модели технических терминов, могут также использоваться в других типах моделей, содержащих информационные объекты, например, в процессных цепочках для иллюстрации входных/выходных данных функции». Предикаты — те же два, что у кластера: [```8```](https://docs.aris.com/10.0.27.0/yaa-method-guide/en/Method-Manual.pdf)
+
+- `Technical term — is input for (49) — Function`
+- `Function — has as output (50) — Technical term`
+
+**C. FAD (Function allocation diagram).** Связи наследуются из процесса: Method Manual описывает FAD как модель, «в которой используются типы объектов и типы связей, повторно используемые из процесса» — термин, привязанный к функции в EPC/VAD, автоматически попадает и в FAD.
+
+Номера CT для группы A (внутрисловарные связи) в ваших выписках нет — снимите с фильтра секцию 3.2 по OT_TECH_TRM; семантика всех восьми предикатов, впрочем, уже зафиксирована выше.
+
+## 2. Найденные примеры с Technical term
+
+Честно о том, что нашлось, а что нет:
+
+- **Лабораторная работа 6.3 (DGUNH, курс «Архитектура предприятия»)** — явный рабочий пример: при построении окружения функции указано «Используйте следующие объекты: Position… **Technical term (из Модели технических терминов «Документы предприятия»)**; Objective…; Document…». Это FAD, но наследующий связи процесса. [```2```](https://dgunh.ru/content/files/15doc/lp-bi-eb-9.pdf)
+- **Method Reference 3.2.128 (ваша выписка)** — строка «Technical term (58) — is input for — Function» — документальное подтверждение легальности TT именно в VAD.
+- **Публичных скриншотов именно VAD с фигурами TT** я не нашла; в учебных VAD-примерах над шевронами чаще стоят кластеры-документы. Вот такой пример (лекторский курс, VACD: функции «Закупить → Произвести → Продать», над ними документы «Договор», «План-график платежей» и т. п., снизу — исполнители):
+
+
+[![Нотация ARIS VACD: примеры ERP-системы и КИС (словарь) #erp #кис #pmo #sap #1с #agile - YouTube](https://avatars.mds.yandex.net/i?id=89e050caa9b0729cb3051aeea6f20452_l-13288255-images-thumbs&n=13)](https://www.youtube.com/watch?v=R-OTisHFQuA)
+
+- Тип объектов на таких схемах по рисунку не отличить (кластер или термин выглядят похоже) — это ровно та «условность выбора», о которой писал учебник: «так можно было бы показать все потоки (информационные и материальные) при помощи объектов типа Technical term. Выбор типов объектов… в достаточной степени условен».
+
+## 3. Брусок и табуретка в EPC
+
+**EPC стандарт** (без материального расширения):
+
+```turtle
+### КЛАССЫ
+:Брусок        a :TechnicalTerm .   # OT_TECH_TRM: именованный поток
+:НакладнаяНаБруски a :Cluster .     # OT_CLST: документ
+:РаспилитьБруски   a :Function .
+:БрускиРаспилены   a :Event .       # событие-факт смены состояния
+
+### СВЯЗИ EPC
+:НакладнаяНаБруски :isInputFor :РаспилитьБруски .   # CT_IS_INP_FOR (49)
+:РаспилитьБруски   :activates   :БрускиРаспилены .  # функция генерирует событие
+```
+
+Здесь «Брусок» как TT — просто имя потока. А статусы документа — вторая штатная практика TT: «Каждый статус обозначается отдельным объектом Technical term. При изменении функцией статуса документа (диаграмма ЕРС) с функцией соединяется документ, а с ним соединяется соответствующий статусный Technical term». [```2```](https://dgunh.ru/content/files/15doc/lp-bi-eb-9.pdf)
+
+**EPC (material flow)** — вот где материальные объекты получают собственный тип. Object types расширения: *Material type, Packaging material type, Operating resource type, Operating resource, Technical operating supply type, Technical operating supply, Warehouse equipment type, Warehouse equipment, Transport system type, Transport system*. Цитата по механике: [```5```](https://ariscommunity.com/users/fauziahhasan/2018-01-31-epc-model-type-aris-architect)
+
+> «The Material type object type can be linked to the Function object type by means of an incoming or outgoing connection. In the case of an incoming connection, the materials that a function requires as input are defined. In this context, by selecting the corresponding connection type, you can define whether the function uses none, part, or all of the material. An outgoing connection specifies the material types created by the function» [```5```](https://ariscommunity.com/users/fauziahhasan/2018-01-31-epc-model-type-aris-architect)
+
+То есть:
+
+```turtle
+### КЛАССЫ
+:БрусокЗаготовка    a :MaterialType .        # «Брусок» — тип материала
+:БрусокРаспиленный  a :MaterialType .        # результат переработки — новый тип
+:ТабуреткаИзделие   a :MaterialType .        # исходящая связь функции «Собрать»
+:ТабуреткаСобрана   a :Event .               # событие в стандартной части EPC
+:СобратьТабуретку   a :Function .
+
+### EPC (material flow)
+:БрусокЗаготовка   :isInputForUsedInPart :РаспилитьБруски .  # потребление части
+:РаспилитьБруски   :hasAsOutputMaterial  :БрусокРаспиленный .  # создан новый материал
+:БрусокРаспиленный :isInputForUsedInPart :СобратьТабуретку .
+:СобратьТабуретку  :hasAsOutputMaterial  :ТабуреткаИзделие .
+:СобратьТабуретку  :activates            :ТабуреткаСобрана .
+```
+
+Имена «used in part / used in total» — это варианты входной связи, о которых говорит цитата выше; точные константы CT для material flow снимите с фильтра (в выписке по VAD их нет, потому что Material type в VACD не входит).
+
+## 4. Семейство «term» против семейства «type»
+
+**Ключевое различие — интенсионал против экстенсионала.** Член команды ARIS формулирует это для процессных объектов, но правило общее: «EPC describe process **types** that are expected to be executed repeatedly. The counterpart of a "type" is an "**instance**" of the type, which means a specific occurrence of a type». Type — это класс с экземплярами; term — имя, у которого экземпляров нет вовсе. [```5```](https://ariscommunity.com/users/fauziahhasan/2018-01-31-epc-model-type-aris-architect)
+
+| Параметр | Technical term | Material type |
+|---|---|---|
+| Природа | **Имя/понятие** (элемент глоссария) | **Класс экземпляров** физических предметов |
+| Отношение к экземплярам | Экземпляров нет (`is specimen of` лишь *обозначает* возможность экземпляра) | Есть: конкретные бруски, табуретки — реализации типа |
+| Связи | Словарные (TT↔TT) + `depicts` к данным + вход/выход функции | Вход/выход функции **с семантикой потребления** (целиком/частично/не используется) и производства |
+| Иерархия | Синонимия, `is part of`, `classifies` | Присвоение классам материалов (специализация типов) |
+| Модели | Technical terms model | Material flow diagram, EPC (material flow) |
+| Может ли «расходоваться» | Нет — термин нельзя потратить | Да — в этом его смысл |
+| Символ на схеме | Лексикон/знак термина | Цветной прямоугольник материального потока (отличается по форме и цвету от информационных объектов) |
+
+Остальные «*type»-объекты ARIS, найденные в тех же источниках, для полноты картины: **Packaging material type** (упаковка), **Operating resource type / Operating resource** (средства производства), **Technical operating supply type** (техническое обеспечение), **Warehouse equipment type** (складское оборудование), **Transport system type** (транспорт) — материальное семейство в EPC(material flow); **Application system type, Module type, IT function type** — ИТ-семейство (Method Manual: «тип ПС формируется посредством объединения всех прикладных систем, базирующихся на одной и той же технологии»); **Activity type, Subprocess type** — BPMN-семейство; **Person type** — тип сотрудника с ролями-обязанностями. Общий знаменатель: суффикс *type* в ARIS всегда означает «класс, типизирующий свои конкретные реализации», а суффикс *term* — «принятое в компании имя». [```5```](https://ariscommunity.com/users/fauziahhasan/2018-01-31-epc-model-type-aris-architect)[```20```](https://pqm-online.com/assets/files/lib/books/vest-mt.pdf)[```2```](https://dgunh.ru/content/files/15doc/lp-bi-eb-9.pdf)
+
+Замечу занятное: у TT есть предикат `classifies`, где «родительский термин выступает в роли типа или класса» — то есть словарный слой ARIS умеет имитировать типизацию, но без экземплярности. Это лишний аргумент, почему «брусок = Technical term» годится только для обозначения потока на схеме, а не для учёта ресурсов.
+
+## 5. Turtle (итоговая картина)
+
+```turtle
+### ============ КЛАССЫ ============
+:ТерминБрусок      a :TechnicalTerm .   # OT_TECH_TRM (58)
+:БрусокЗаготовка   a :MaterialType .    # EPC (material flow)
+:НакладнаяНаБруски a :Cluster .         # OT_CLST (14)
+:РаспилитьБруски   a :Function .
+
+### ===== A. Словарь (Technical terms model, только TT↔TT) =====
+:ТерминБрусок :isPartOf :ГлоссарийМатериалов .
+:ТерминБрусок :hasClassifiedBy :ТерминПиломатериал .   # classifies
+
+### ===== B. Мост термин → объект данных (depicts) =====
+:ТерминБрусок :depicts :НакладнаяНаБруски .
+
+### ===== C. Процесс: термин как именованный поток (легально и в VAD, и в EPC) =====
+:НакладнаяНаБруски :isInputFor :РаспилитьБруски .      # CT_IS_INP_FOR (49)
+
+### ===== D. Материал (только EPC material flow, не VAD) =====
+:БрусокЗаготовка :isInputForUsedInPart :РаспилитьБруски .
+```
+
+## Ссылки (markdown, проверены)
+
+```markdown
+## Первоисточники ARIS
+- ARIS Method Manual 10.0 (Technical terms model, материал. потоки): https://bpmbpm.github.io/doc/BPM/ARIS/SCHEER/BASE/10-0sr6_Method_Manual.pdf
+- ARIS Method Manual (docs.aris.com, SR28): https://docs.aris.com/10.0.27.0/yaa-method-guide/en/Method-Manual.pdf
+- ARIS Method Reference 10.0 (раздел 3.2, онлайн): https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/494393/en/1
+
+## Учебные материалы (полный список связей TT, примеры в VAD/FAD)
+- Лабораторные работы «Архитектура предприятия», ДГИНХ (Technical terms model, depicts, статусы, VAD-метамодель): https://dgunh.ru/content/files/15doc/lp-bi-eb-9.pdf
+- Методические указания, ЮЗГУ (та же методичка по TT и EPC): https://swsu.ru/sveden/files/MU_LB_Inform._podderghka.pdf
+
+## Дискуссии ARIS Community
+- EPC Model Type in ARIS Architect (список object types EPC material flow, type/instance): https://ariscommunity.com/users/fauziahhasan/2018-01-31-epc-model-type-aris-architect
+- Data modeling layers in ARIS (TT как Business Terms, term ≠ info object): https://ariscommunity.com/users/uro/2009-08-25-data-modeling-layers-aris
+- Technical term - IE Data model How do I make it work? (depicts между TT и entity type): https://ariscommunity.com/users/scott-wilson/2011-02-01-technical-term-ie-data-model-how-do-i-make-it-work
+
+## Примеры VAD и материальных потоков
+- VAD «Транспортировка готовой продукции» (объекты потоков на схеме): https://web.snauka.ru/issues/2016/01/61616
+- Системный анализ производства с ARIS (VACD, материальные и информационные потоки): https://cyberleninka.ru/article/n/sistemnyy-analiz-proizvodstva-c-ispolzovaniem-vizualnyh-instrumentov-metodologii-aris
+- Видео-пример VACD с документами над функциями (лекция): https://www.youtube.com/watch?v=aysdKp_qyo0
+- Русский перевод «Методов ARIS» (кластеры как входы/выходы): https://pqm-online.com/assets/files/lib/books/vest-mt.pdf
+
+## Онтологический разбор
+- Хабр, «Semantic BPM. Семантика и синтаксис» (таблицы CT как триплеты): https://habr.com/ru/articles/795883/
+- Хабр, «Semantic BPM. Онтологическое моделирование VAD» (3.2.128, is input for): https://habr.com/ru/articles/828266/
+```
+
+Оговорка по точности: список внутрисловарных предикатов TT и семантика `depicts` взяты из учебных методичек, работающих по официальной мета-модели ARIS (рис. «Мета-модель диаграммы технических терминов» там воспроизведён); номера CT для этих связей снимите с вашего фильтра. Варианты потребления материала (целиком/частично) — это классы входной связи Material type–Function из Method Manual; их константы тоже фиксируйте по своей версии Method Reference.
 

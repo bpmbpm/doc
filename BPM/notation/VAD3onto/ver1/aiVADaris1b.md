@@ -1,8 +1,7 @@
 aiVADaris1b.md
 
 ## 1 
-
-[Итоговый словарь сопоставления SIPOC ↔ VAD](https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/aiVADaris1.md#%D0%B8%D1%82%D0%BE%D0%B3%D0%BE%D0%B2%D1%8B%D0%B9-%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8C-%D1%81%D0%BE%D0%BF%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F-sipoc--vad)
+bp aiVADaris1.md  [Итоговый словарь сопоставления SIPOC ↔ VAD](https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/ver1/aiVADaris1.md#%D0%B8%D1%82%D0%BE%D0%B3%D0%BE%D0%B2%D1%8B%D0%B9-%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8C-%D1%81%D0%BE%D0%BF%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F-sipoc--vad)
 - SIPOC-колонка Предикат Субъект → Объект
 - Process (класс Function) строка → Function
 - № / Предшествующий is predecessor of Function → Function
@@ -26,7 +25,7 @@ aiVADaris1b.md
 
 Последняя строка — напоминание: VAD несёт на одну пару больше, чем SIPOC; Position в базовом SIPOC не живёт. Так что ваша выгрузка «SIPOC → онтология → VAD» будет полной, а обратная («VAD → SIPOC») — с потерей исполнителей, если не добавить им колонку (SIPOC-R-стиль).
 
-Дополнить: 
+Prompt: Дополнить: 
 - supplies - дополнительно в таблице будет дополнен новым "составным предикатом" (вычисляемым supplies): являетсяИсполнителемПредыдущегоПроцесса (процесса поставки для текущего процесса), т.е. Supplier
 - receives - новым являетсяИсполнителемПоследующегоПроцесса (процесса потребления результата текущего процесса), т.е. Customer
 

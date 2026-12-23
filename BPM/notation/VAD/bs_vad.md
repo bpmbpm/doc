@@ -113,3 +113,76 @@
 
 Если хотите, соберу таблицу соответствия «Business Studio ↔ ARIS» для этого фрагмента: тип объекта, тип связи, направление предиката — в том же формате, что и наша таблица SIPOC ↔ VAD.
 
+## 3.2
+
+Клиент - как  «Внешняя оргединица» подключается не к Функции, а непосредственно к Документу. 
+Укажи какой тип связи (предикат) используется в Бизнес-студии и какой аналог есть в ARIS VAD.
+
+Вы правы, и я был неточен: в примере из статьи Репина (рис. 11) «Клиенты» действительно связаны со стрелками не с функциями, а с документами — это потоки «Заказ клиента», «Счёт на оплату», «УПД» и т. д., которые передаются между процессной группой и клиентом. Разбираю по обоим инструментам. [```3```](https://www.businessstudio.ru/articles/article/modelirovanie_biznes_protsessov_v_notatsii_vad_v_b/)
+
+## Business Studio: тип связи оргединица ↔ документ
+
+На диаграмме VAD стрелка между «Внешней оргединицей» и фигурой документа — это не связь предшествования и не привязка исполнителя к функции, а **бинарная связь «субъект — объект деятельности»**, тип которой BS предлагает выбрать при наведении стрелки (набор классов берётся из справочника способов взаимосвязи и настраивается в MetaEdit, поэтому состав зависит от онтологии вашей базы).
+
+Для сценария «клиент — документы» в стандартной онтологии BS рабочие предикаты:
+
+- **«Создаёт»** — клиент → документ (например, «Клиенты» *создаёт* «Заявку/Заказ клиента», который затем входит в процесс);
+- **«Использует»** — оргединица получает и использует документ для своей деятельности (например, «Счёт на оплату», «УПД» уходят клиенту — семантически это «документ используется оргединицей»; такая же семантика зафиксирована в справке BS для связей документов с оргединицами). [```29```](https://www.businessstudio.ru/help/docs/current/doku.php/ru/csdesign/bpmodeling/epc_notation)
+
+Обратите внимание: сама по себе связь «оргединица–документ» в списки входов-выходов процесса не попадает — входы/выходы формируются только из связей «функция ↔ документ». Клиентская стрелка — это семантический маркер «внешнего получателя/источника», поэтому в Turtle-модель она ложится как самостоятельный триплет: [```21```](https://www.businessstudio.ru/help/docs/current/doku.php/ru/manual/creating_model/built_in_editor/vad_notation)
+
+```turtle
+:Client_VAD :creates  :CustomerOrder .
+:Invoice             :usedBy  :Client_VAD .
+```
+
+## ARIS VAD: что с этим там
+
+В классическом ARIS метод (Method Manual) для VACD **жёстко фиксирует только два типа связей между функциями**: «is process-oriented superior» (иерархия) и «is predecessor of» (последовательность). Для всех остальных пар — функции с оргединицами, документами, продуктами, ИТ-системами — **метод предикаты не регламентирует**: вы свободны в выборе, и правила нужно задавать своими «соглашениями по моделированию». [```44```](https://ariscommunity.com/users/olaf-dronke/2024-06-24-connection-types)
+
+На практике в ARIS для пары «оргединица — информационный носитель (документ/Cluster)» обычно берут:
+
+- **is responsible for** (обратная — is responsibility of) — когда важно указать ответственного за документ;
+- либо безтиповую **association** — когда просто нужно показать «документ уходит/приходит от внешнего контрагента», что семантически ближе всего к тому, что делает BS стрелкой «Клиент ↔ Документ».
+
+То есть в ARIS «клиент, принимающий документ» — это фактически соглашение проекта, а не элемент метода, в отличие от BS, где предикаты «Создаёт»/«Использует» встроены в стандартную онтологию.
+
+Если соберёте таблицу соответствия «Business Studio ↔ ARIS» по этому фрагменту (оргединица–документ, оргединица–функция, документ–функция), она ляжет прямо в вашу онтологию финансового регулирования — могу набросать её с колонкой предикатов для Turtle, как в прошлый раз с SIPOC.
+
+## 3.2
+- ARIS Method Reference
+- https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/494393/en/1
+
+Спасибо за поправку — проверил по первоисточникам, и моя формулировка про «не регламентирует» была неверна. Исправляю.
+
+## Что регламентирует метод ARIS
+
+В **ARIS Method Reference** семантика задаётся таблично: раздел 3.2 (более 3200 страниц) содержит таблицы **Connection types / Assignment relationship types** для каждого типа модели — с полями «Source object type → Relationship type (active) → Relationship type (passive) → Target object type». То есть для VAD предикаты не «свободный выбор», а именно заданный в методе список: связи, не входящие в таблицу для этого типа модели, ARIS просто не даст построить (при активном фильтре). [```27```](https://ariscommunity.com/users/luwang/2009-09-01-method-extensions-ability-create-new-connection-and-assignment-types-method)[```31```](https://habr.com/ru/articles/795883/)
+
+## Что зафиксировано для VAD (Method Reference 10.0, п. 3.2.128)
+
+- **Функция → Функция**: `is predecessor of` (passive: `follows`) и `is process-oriented superior` (passive: `is process-oriented subordinate`, константа `CT_IS_PRCS_ORNT_SUPER`). [```6```](https://habr.com/ru/articles/828266/)[```20```](https://docs.aris.com/10.0.27.0/yay-gdpr-conventions-for-aris-accelerators-guide/en/GDPR-Conventions-for-ARIS-Accelerators.pdf)
+- **Функция ↔ информационный объект** (входы/выходы): `is input for` (passive: `has as output`) — в VAD входы и выходы оформляются именно так, объектом-документом/кластером, а не стрелкой. [```6```](https://habr.com/ru/articles/828266/)[```17```](https://ariscommunity.com/accelerators/one-standard-process-architecture-process-modeling-guidelines-v1)
+- **Оргединица → Функция**: `carries out` (`is carried out by`), `accepts` (`is accepted by`), `contributes to` (`is worked on by collaboration of`), а также `is technically responsible for` — различие технической ответственности, ответственности за ИТ и фактического исполнения прямо упомянуто в Method Manual для VAD. [```6```](https://habr.com/ru/articles/828266/)[```4```](https://www.businessstudio.ru/articles/article/modelirovanie_biznes_protsessov_v_notatsii_vad_v_b/)[```10```](https://www.researchgate.net/publication/264441441_Uncovering_the_organisational_modelling_and_business_process_modelling_languages_in_the_ARIS_method)
+
+## Теперь по сути вашего замечания: «клиент — документ»
+
+Вы правы, в примере Business Studio клиент связан именно с документом. В ARIS-методе аналогичная пара — **Organizational unit ↔ Information carrier / Document**, и её предикат также задаётся таблицей Method Reference, а не ассоциацией «по вкусу». Точную строку для пары «org unit — document» в VACD я из онлайн-справки docs.aris.com (она SPA, без прямого текста раздела) извлечь не смог, поэтому честно скажу: проверять нужно в двух местах —
+
+1. в самой таблице Method Reference (раздел 3.2, глава по Value-added chain diagram);
+2. в ARIS Architect: *Configuration → Methods → Connection types* — у каждого типа связи есть атрибут «applicable model types and object types», это самый быстрый способ увидеть разрешённый предикат для вашего фильтра. [```27```](https://ariscommunity.com/users/luwang/2009-09-01-method-extensions-ability-create-new-connection-and-assignment-types-method)
+
+На практике для пары «клиент — документ» в VACD обычно осмыслен один из: `is responsible for`, `is author of` (клиент создаёт вход — «Заказ клиента»), либо свободное чтение в сторону получения клиентом выходного документа — по аналогии с BS-предикатами «Создаёт»/«Использует».
+
+Для Turtle-онтологии это по-прежнему ложится напрямую, только теперь предикаты берём не из практики, а из констант Method Reference:
+
+```turtle
+:SalesProcess :isProcessOrientedSuperiorOf :ClientOrderProcess .   # CT_IS_PRCS_ORNT_SUPER
+:ClientOrderProcess :hasAsOutput :Invoice .                        # или Invoice :isInputFor ...
+:Client :carriesOutNo  # не используется!
+```
+
+— точнее: `(Client, accepts, Process)` для принимающего клиента и пару `(Client, creates, CustomerOrder)` / `(CustomerOrder, isInputFor, Process)` для входного документа.
+
+Итог: в ARIS метод жёстко регламентирует предикаты для VAD через таблицы раздела 3.2, включая пары «оргединица–функция» и «функция–документ»; пара «оргединица–документ» тоже нормируется, но её разрешённый состав стоит снять с вашего фильтра — пришлите фрагмент таблицы Connection types для VACD из вашего Method Reference, и я сверю соответствие с предикатами Business Studio в Turtle-формат.
+

@@ -1,11 +1,11 @@
 Моделирование бизнес-процессов в нотации VAD в Business Studio https://bpm3.ru/articles/modelirovanie-biznes-protsessov-v-notatsii-vad-v-business-studio  
 ### Is process-oriented superior
 - https://pqm-online.com/assets/files/lib/books/kamennova.pdf
-  - Is object-oriented superior. Подчиняется по объекту.
-  - Is process-oriented superior. Подчиняется по процессу. 
+  - `Is object-oriented superior` Подчиняется по объекту.
+  - `Is process-oriented superior` Подчиняется по процессу. 
 - https://битек.рф/secure/downloads/processmethod/files/file4.docx
 - https://tstu.ru/book/elib/pdf/2009/kirisov_h.pdf
-  - is execution-oriented superior подчиняет по способу выполнения (стр. 42)
+  - `is execution-oriented superior` подчиняет по способу выполнения (стр. 42)
 - https://www.npi-tu.ru/vikon/sveden/files/090303-PI-21_MO-4.pdf ТЕХНОЛОГИИ РЕИНЖИНИРИНГА И БИЗНЕС-ИНЖИНИРИНГА (вкл. IDEF)
   - стр. 67  Механизм (Mechanism) – ресурсы, которые выполняют работу, например, персонал предприятия, станки, устройства и т.д. Стрелка механизма рисуется как входящая в нижнюю грань работы.
 Очень часто сложно определить, являются ли данные входом или управлением. В этом случае подсказкой может служить то, перерабатываются/изменяются ли данные в работе или нет. Если изменяются, то скорее всего это вход, а если нет – управление.

@@ -532,7 +532,8 @@ Method Manual вводит этот тип целевым образом:
 
 Уровень второй — **семантический (определение типа)**. Здесь строго: **термин — это слово, а не предмет**. Definition Method Manual: TT введён для «управления терминами в форме синонимии для объектов данных и задания отношений между объектами моделей данных и терминами, принятыми в компании». Позиция консультантов ARIS жёстче: «термины не должны использоваться как входные или выходные объекты шагов процесса, потому что термин не является информационным объектом». Если даже документ — «не информационный объект» для TT, то физический брусок — тем более. [```8```](https://docs.aris.com/10.0.27.0/yaa-method-guide/en/Method-Manual.pdf)[```1```](https://ariscommunity.com/users/uro/2009-08-25-data-modeling-layers-aris)
 
-Уровень третий — **практика (соглашение проекта)**. Русский учебник это фиксирует честно: «Между процессами могут быть отображены потоки материальных ресурсов и информации, для описания которых можно воспользоваться объектами типа Cluster и Technical term… Так можно было бы показать все потоки (информационные и материальные) при помощи объектов типа Technical term. **Выбор типов объектов для отображения реальных потоков является в достаточной степени условным**». То есть «Брусок» на VAD как TT — не методическая ошибка в смысле синтаксиса, а условность, которую вы сами фиксируете в соглашениях по моделированию. [```2```](https://studfile.net/preview/12770842/page:11/)
+Уровень третий — **практика (соглашение проекта)**. Русский учебник это фиксирует честно: «Между процессами могут быть отображены потоки материальных ресурсов и информации, для описания которых можно воспользоваться объектами типа Cluster и Technical term… Так можно было бы показать все потоки (информационные и материальные) при помощи объектов типа Technical term.  
+**Выбор типов объектов для отображения реальных потоков является в достаточной степени условным**». То есть «Брусок» на VAD как TT — не методическая ошибка в смысле синтаксиса, а условность, которую вы сами фиксируете в соглашениях по моделированию. [```2```](https://studfile.net/preview/12770842/page:11/)
 
 **Итог:** под TT понимать брусок — *легально по палитре, условно по семантике*. TT позволяет показать поток «именованно»: на входе шага фигурирует *понятие* «Брусок», а не экземпляр заготовки. Если вам нужен предмет с идентичностью, количеством и расходом — это уже Material type.
 
@@ -583,7 +584,9 @@ Method Manual вводит этот тип целевым образом:
 
 ## Общая картина (лестница)
 
-Итоговая лестница, собранная из Method Manual и практики: **Technical term (слово/понятие) → Cluster (именованная информация) → Product/Service (состояние результата) → Material type (физический тип ресурса)**. TT — самая верхняя, «словарная» ступень: он не моделирует ни предмет, ни документ, а фиксирует, *как их называть*. Поэтому «брусок = TT» допустимо лишь как именование потока; «брусок = Material type» — точная модель предмета, но вне VAD; «бруски распилены = Product/Service» — легальная модель в VAD через состояния.
+Итоговая лестница, собранная из Method Manual и практики:  
+**Technical term (слово/понятие) → Cluster (именованная информация) → Product/Service (состояние результата) → Material type (физический тип ресурса)**.  
+TT — самая верхняя, «словарная» ступень: он не моделирует ни предмет, ни документ, а фиксирует, *как их называть*. Поэтому «брусок = TT» допустимо лишь как именование потока; «брусок = Material type» — точная модель предмета, но вне VAD; «бруски распилены = Product/Service» — легальная модель в VAD через состояния.
 
 Если снимете с фильтра полную таблицу связей OT_TECH_TRM (вся секция 3.2 по этому типу), впишем в выписку и номер присвоительного CT — тогда словарный контур вашей онтологии закроется с точностью до констант, и правило «что где моделировать» можно будет записать как SHACL-ограничение.
 
@@ -653,7 +656,7 @@ Method Manual вводит этот тип целевым образом:
 
 Здесь «Брусок» как TT — просто имя потока. А статусы документа — вторая штатная практика TT: «Каждый статус обозначается отдельным объектом Technical term. При изменении функцией статуса документа (диаграмма ЕРС) с функцией соединяется документ, а с ним соединяется соответствующий статусный Technical term». [```2```](https://dgunh.ru/content/files/15doc/lp-bi-eb-9.pdf)
 
-**EPC (material flow)** — вот где материальные объекты получают собственный тип. Object types расширения: *Material type, Packaging material type, Operating resource type, Operating resource, Technical operating supply type, Technical operating supply, Warehouse equipment type, Warehouse equipment, Transport system type, Transport system*. Цитата по механике: [```5```](https://ariscommunity.com/users/fauziahhasan/2018-01-31-epc-model-type-aris-architect)  
+**EPC (material flow)** — вот где материальные объекты получают собственный тип. Object types расширения: *Material type, Packaging material type, Operating resource type, Operating resource, Technical operating supply type, Technical operating supply, Warehouse equipment type, Warehouse equipment, Transport system type, Transport system*. Цитата по механике: [```5```](https://ariscommunity.com/users/fauziahhasan/2018-01-31-epc-model-type-aris-architect)   
 Тип материала, тип упаковочного материала, тип производственного ресурса, производственный ресурс, тип вспомогательного технического материала, вспомогательный технический материал, тип складского оборудования, складское оборудование, тип транспортной системы, транспортная система
 
 > «The Material type object type can be linked to the Function object type by means of an incoming or outgoing connection. In the case of an incoming connection, the materials that a function requires as input are defined. In this context, by selecting the corresponding connection type, you can define whether the function uses none, part, or all of the material. An outgoing connection specifies the material types created by the function» [```5```](https://ariscommunity.com/users/fauziahhasan/2018-01-31-epc-model-type-aris-architect)
@@ -696,7 +699,15 @@ Type — это класс с экземплярами; term — имя, у ко
 | Может ли «расходоваться» | Нет — термин нельзя потратить | Да — в этом его смысл |
 | Символ на схеме | Лексикон/знак термина | Цветной прямоугольник материального потока (отличается по форме и цвету от информационных объектов) |
 
-Остальные «*type»-объекты ARIS, найденные в тех же источниках, для полноты картины: **Packaging material type** (упаковка), **Operating resource type / Operating resource** (средства производства), **Technical operating supply type** (техническое обеспечение), **Warehouse equipment type** (складское оборудование), **Transport system type** (транспорт) — материальное семейство в EPC(material flow); **Application system type, Module type, IT function type** — ИТ-семейство (Method Manual: «тип ПС формируется посредством объединения всех прикладных систем, базирующихся на одной и той же технологии»); **Activity type, Subprocess type** — BPMN-семейство; **Person type** — тип сотрудника с ролями-обязанностями. Общий знаменатель: суффикс *type* в ARIS всегда означает «класс, типизирующий свои конкретные реализации», а суффикс *term* — «принятое в компании имя». [```5```](https://ariscommunity.com/users/fauziahhasan/2018-01-31-epc-model-type-aris-architect)[```20```](https://pqm-online.com/assets/files/lib/books/vest-mt.pdf)[```2```](https://dgunh.ru/content/files/15doc/lp-bi-eb-9.pdf)
+Остальные «*type»-объекты ARIS, найденные в тех же источниках, для полноты картины: 
+- **Packaging material type** (упаковка),
+- **Operating resource type / Operating resource** (средства производства),
+- **Technical operating supply type** (техническое обеспечение),
+- **Warehouse equipment type** (складское оборудование),
+- **Transport system type** (транспорт) — материальное семейство в EPC(material flow);
+- **Application system type, Module type, IT function type** — ИТ-семейство (Method Manual: «тип ПС формируется посредством объединения всех прикладных систем, базирующихся на одной и той же технологии»);
+- **Activity type, Subprocess type** — BPMN-семейство;
+- **Person type** — тип сотрудника с ролями-обязанностями. Общий знаменатель: суффикс *type* в ARIS всегда означает «класс, типизирующий свои конкретные реализации», а суффикс *term* — «принятое в компании имя». [```5```](https://ariscommunity.com/users/fauziahhasan/2018-01-31-epc-model-type-aris-architect)[```20```](https://pqm-online.com/assets/files/lib/books/vest-mt.pdf)[```2```](https://dgunh.ru/content/files/15doc/lp-bi-eb-9.pdf)
 
 Замечу занятное: у TT есть предикат `classifies`, где «родительский термин выступает в роли типа или класса» — то есть словарный слой ARIS умеет имитировать типизацию, но без экземплярности. Это лишний аргумент, почему «брусок = Technical term» годится только для обозначения потока на схеме, а не для учёта ресурсов.
 

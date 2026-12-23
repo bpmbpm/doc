@@ -274,7 +274,10 @@ Cluster/Data model (OT_CLST)
       └── Information carrier diagram — носители информации
 ```
 
-Ключевой мост между двумя списками — та самая цитата сообщества: состояние бизнес-объекта моделируется **символом Object state, который имеет тип Product/Service**, то есть ARIS явно соединяет «кластер (объект) → состояния (продукты)»: «If you want to model something like states for a Cluster… use the "Object state" symbol, which is of type "Product/Service"… the outcome of a process (processing clusters accumulating value) is a product or service (in its final state)». Это, по сути, формализация того самого «моста между взглядами», который мы обсуждали в Turtle как `:manifests` — только в ARIS он уже предвосхищен связью «кластер имеет состояния». [```21```](https://ariscommunity.com/users/m3b/2019-03-25-modeling-informationdata-state)
+Ключевой мост между двумя списками — та самая цитата сообщества: состояние бизнес-объекта моделируется **символом Object state, который имеет тип Product/Service**, то есть ARIS явно соединяет «кластер (объект) → состояния (продукты)»: «If you want to model something like states for a Cluster… use the "Object state" symbol, which is of type "Product/Service"… the outcome of a process (processing clusters accumulating value) is a product or service (in its final state)».  
+«Если вы хотите моделировать что-то вроде состояний для кластера… используйте символ "Состояние объекта" (Object state), который относится к типу "Продукт/Услуга" (Product/Service)… результатом процесса (обработки кластеров, в ходе которой создается ценность) является продукт или услуга (в своем конечном состоянии)».
+
+Это, по сути, формализация того самого «моста между взглядами», который мы обсуждали в Turtle как `:manifests` — только в ARIS он уже предвосхищен связью «кластер имеет состояния». [```21```](https://ariscommunity.com/users/m3b/2019-03-25-modeling-informationdata-state)
 
 Пример схемы в продуктовом взгляде можно посмотреть в разделе 4.5 Method Manual, а практический пример того, как кластеры и документы навешиваются на функции VAD — на приведённом выше рисунке из лекции. [```1```](https://bpmbpm.github.io/doc/BPM/ARIS/SCHEER/BASE/10-0sr6_Method_Manual.pdf)
 
@@ -650,9 +653,12 @@ Method Manual вводит этот тип целевым образом:
 
 Здесь «Брусок» как TT — просто имя потока. А статусы документа — вторая штатная практика TT: «Каждый статус обозначается отдельным объектом Technical term. При изменении функцией статуса документа (диаграмма ЕРС) с функцией соединяется документ, а с ним соединяется соответствующий статусный Technical term». [```2```](https://dgunh.ru/content/files/15doc/lp-bi-eb-9.pdf)
 
-**EPC (material flow)** — вот где материальные объекты получают собственный тип. Object types расширения: *Material type, Packaging material type, Operating resource type, Operating resource, Technical operating supply type, Technical operating supply, Warehouse equipment type, Warehouse equipment, Transport system type, Transport system*. Цитата по механике: [```5```](https://ariscommunity.com/users/fauziahhasan/2018-01-31-epc-model-type-aris-architect)
+**EPC (material flow)** — вот где материальные объекты получают собственный тип. Object types расширения: *Material type, Packaging material type, Operating resource type, Operating resource, Technical operating supply type, Technical operating supply, Warehouse equipment type, Warehouse equipment, Transport system type, Transport system*. Цитата по механике: [```5```](https://ariscommunity.com/users/fauziahhasan/2018-01-31-epc-model-type-aris-architect)  
+Тип материала, тип упаковочного материала, тип производственного ресурса, производственный ресурс, тип вспомогательного технического материала, вспомогательный технический материал, тип складского оборудования, складское оборудование, тип транспортной системы, транспортная система
 
 > «The Material type object type can be linked to the Function object type by means of an incoming or outgoing connection. In the case of an incoming connection, the materials that a function requires as input are defined. In this context, by selecting the corresponding connection type, you can define whether the function uses none, part, or all of the material. An outgoing connection specifies the material types created by the function» [```5```](https://ariscommunity.com/users/fauziahhasan/2018-01-31-epc-model-type-aris-architect)
+
+Тип объекта «Материал» может быть связан с типом объекта «Функция» посредством входящей или исходящей связи. Входящая связь определяет материалы, необходимые функции на входе. При этом, выбрав соответствующий тип связи, можно указать, использует ли функция часть материала, весь материал или не использует его вовсе. Исходящая связь определяет типы материалов, создаваемые функцией.
 
 То есть:
 
@@ -676,7 +682,9 @@ Method Manual вводит этот тип целевым образом:
 
 ## 4. Семейство «term» против семейства «type»
 
-**Ключевое различие — интенсионал против экстенсионала.** Член команды ARIS формулирует это для процессных объектов, но правило общее: «EPC describe process **types** that are expected to be executed repeatedly. The counterpart of a "type" is an "**instance**" of the type, which means a specific occurrence of a type». Type — это класс с экземплярами; term — имя, у которого экземпляров нет вовсе. [```5```](https://ariscommunity.com/users/fauziahhasan/2018-01-31-epc-model-type-aris-architect)
+**Ключевое различие — интенсионал против экстенсионала.** Член команды ARIS формулирует это для процессных объектов, но правило общее: «EPC describe process **types** that are expected to be executed repeatedly. The counterpart of a "type" is an "**instance**" of the type, which means a specific occurrence of a type».  
+EPC описывает типы процессов, выполнение которых предполагается осуществлять многократно. Понятию «тип» соответствует «экземпляр» этого типа — то есть его конкретная реализация.  
+Type — это класс с экземплярами; term — имя, у которого экземпляров нет вовсе. [```5```](https://ariscommunity.com/users/fauziahhasan/2018-01-31-epc-model-type-aris-architect)
 
 | Параметр | Technical term | Material type |
 |---|---|---|

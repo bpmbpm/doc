@@ -1,5 +1,7 @@
 ## 1
 - https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/419262/en/1
+- https://docs.aris.com/latest/yaa-method-guide-en-us.pdf#1
+  
 - https://www.mann-ivanov-ferber.ru/assets/files/bookparts/the-process-approach-to-management/glava_2.pdf
 
 

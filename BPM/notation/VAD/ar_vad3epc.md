@@ -142,3 +142,93 @@
 [ARIS_10-0sr3_Method_Reference.pdf (GitHub)](https://github.com/bpmbpm/doc/blob/main/BPM/ARIS/SCHEER/BASE/ARIS_10-0sr3_Method_Reference.pdf)
 ```
 
+## 3
+Для Product/Service (153) (OT_PERF) - укажи какие атрибуты доступны (как в VAD так и в EPC)
+
+Привожу запрошенную выписку с переводом и перечень атрибутов `Product/Service (153) (OT_PERF)`, доступных в VAD и EPC.
+
+---
+
+## 1. Выписка и перевод: «используется полностью, частично или не используется»
+
+Фраза находится в **ARIS 10 Method Manual**, раздел **3.4.1.10. EPC (material flow)**. Оригинал:
+
+> “The **Material type** object type can be linked to the **Function** object type by means of an incoming or outgoing connection. In the case of an incoming connection, the materials that a function requires as input are defined. In this context, by selecting the corresponding connection type, you can define whether the function uses **none, part, or all** of the material. An outgoing connection specifies the material types created by the function.”
+
+**Перевод:**
+
+> «Объектный тип **Material type** может быть связан с объектным типом **Function** посредством входящего или исходящего соединения. В случае входящего соединения определяются материалы, которые функция требует в качестве входа. При этом, выбирая соответствующий **тип соединения**, можно определить, использует ли функция **ничего, часть или весь** материал. Исходящее соединение определяет типы материалов, создаваемые функцией».
+
+Ключевой момент: «none, part, or all» — это **не отдельный атрибут**, а **выбор типа входящего соединения (connection type)** между `Material type` и `Function`. То есть при создании входящей связи вы выбираете один из типов, который семантически означает: материал не используется, используется частично или используется полностью. Это относится именно к **EPC (material flow)**, где `Material type` — «родной» объектный тип для материалов.
+
+---
+
+## 2. Атрибуты `Product/Service (153) (OT_PERF)` в VAD и EPC
+
+`Product/Service` — это единый объектный тип. Набор его атрибутов **не различается между VAD и EPC**: он определяется метамоделью объекта, а не типом диаграммы. Различия касаются **контекста использования** (в EPC (material flow) чаще применяется `Material type`, а `Product/Service` — в VAD, EPC и продуктовых моделях).
+
+### 2.1. Общие атрибуты (доступны для всех объектов, включая `Product/Service`)
+
+К общим атрибутам объекта в ARIS относятся:
+
+- **Name** (наименование);
+- **Description/Definition** (описание/определение);
+- **Remark/Example** (замечание/пример);
+- **Identifier** (идентификатор);
+- **Full name** (полное имя);
+- **Type** (тип);
+- **Creator** (создатель).
+
+Эти атрибуты перечислены в учебных и справочных материалах по ARIS как общие для объектов модели. В API ARIS им соответствуют, например, `AT_NAME`, `AT_DESC`, `AT_STATE_1`.
+
+### 2.2. Специальные атрибуты `Product/Service`: Simulation (capacity resource)
+
+`Product/Service` может выступать как **capacity resource** (ресурс с ёмкостью). Для этого используются атрибуты группы **Simulation**:
+
+| Атрибут | Назначение | Значение по умолчанию / диапазон |
+|---|---|---|
+| **Minimum capacity** | Минимальная ёмкость; `Current capacity` не может стать меньше этого значения | +∞ (integer 0…+∞) |
+| **Maximum capacity** | Максимальная ёмкость; `Current capacity` не может стать больше этого значения | +∞ (integer 0…+∞) |
+| **Startup capacity** | Начальная ёмкость на старте симуляции | 0 |
+| **Current capacity** | Текущая ёмкость; рассчитывается автоматически в ходе симуляции | — |
+
+Эти атрибуты доступны для `Product/Service` в **любой модели**, где объект используется как ресурс с ёмкостью, — включая VAD и EPC.
+
+### 2.3. Атрибут `Quantity` на связи (connection attribute)
+
+Помимо атрибутов самого объекта, при связи `Function` ↔ `Product/Service` может использоваться **атрибут соединения `Quantity`** (группа Simulation). Он управляет тем, насколько изменяется ёмкость ресурса при выполнении функции:
+
+> “You can control the quantity by which it is increased using the **Quantity connection attribute** of the Simulation attribute type group. If the Quantity attribute has not been specified, the capacity of the resource is not increased when the function is carried out.”
+
+**Перевод:** «Вы можете управлять величиной, на которую увеличивается ёмкость, используя **атрибут соединения Quantity** группы Simulation. Если атрибут Quantity не задан, ёмкость ресурса не увеличивается при выполнении функции».
+
+Именно этот атрибут (в сочетании с выбранным типом связи `is consumed by` / `is used by` / `is input for`) определяет, **как именно** расходуется или изменяется ёмкость ресурса.
+
+### 2.4. Атрибут `Sales product` (для продуктовых моделей)
+
+В контексте продуктовых моделей (Product allocation diagram, Product tree) у `Product/Service` может использоваться атрибут **Sales product** — он идентифицирует продукт или услугу, предлагаемые компанией на рынке. Этот атрибут не является частью «ядра» VAD/EPC, но доступен для `Product/Service` в соответствующих моделях.
+
+---
+
+## 3. Краткое резюме
+
+- **«None, part, or all»** — это выбор **типа входящего соединения** между `Material type` и `Function` в **EPC (material flow)**, а не отдельный атрибут.
+- **`Product/Service (153) (OT_PERF)`** имеет:
+  - **общие атрибуты** (Name, Description, Remark/Example и др.);
+  - **Simulation-атрибуты** (Minimum capacity, Maximum capacity, Startup capacity, Current capacity) — как capacity resource;
+  - **атрибут соединения `Quantity`** — для управления изменением ёмкости;
+  - **Sales product** — в продуктовых моделях.
+- Набор атрибутов **не зависит от того, используется ли `Product/Service` в VAD или EPC**: это единый объектный тип.
+
+---
+
+### Итоговый блок ссылок
+
+```markdown
+[ARIS 10 Method Manual — EPC (material flow), Material type, none/part/all](https://docs.aris.com/latest/yaa-method-guide-en-us.pdf#6)
+[ARIS Help — Capacity resources (Minimum/Maximum/Startup/Current capacity)](https://docs.aris.com/)
+[ARIS Community — Input/output Relationships, Quantity connection attribute](https://ariscommunity.com/)
+[Учебный источник — атрибуты Product/Service (capacity)](https://study.urfu.ru/Aid/Publication/88/1/Aris.pdf#4)
+[ARIS Repository API — общие атрибуты (Name, Description)](https://docs.aris.com/)
+```
+

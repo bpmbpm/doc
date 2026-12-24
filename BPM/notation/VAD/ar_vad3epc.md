@@ -232,3 +232,146 @@
 [ARIS Repository API — общие атрибуты (Name, Description)](https://docs.aris.com/)
 ```
 
+---
+
+## 3
+
+Ключевой момент: «none, part, or all» — это не отдельный атрибут, а выбор типа входящего соединения (connection type) между Material type и Function. То есть при создании входящей связи вы выбираете один из типов, который семантически означает: материал не используется, используется частично или используется полностью. Это относится именно к EPC (material flow), где Material type — «родной» объектный тип для материалов.
+
+но ведь в VAD есть схожие предикаты. Сделай сравнение
+
+Сходство действительно есть, но реализовано оно по-разному: в **EPC (material flow)** выбор «не используется / частично / полностью» — это **один тип соединения с настраиваемой семантикой**, а в **VAD** те же три смысловых режима разнесены по **трём отдельным предикатам** (`is input for`, `is used by`, `is consumed by`). Ниже — детальное сравнение.
+
+---
+
+## 1. Как это работает в EPC (material flow)
+
+В EPC (material flow) объект **`Material type`** (отдельный объектный тип, «родной» для материалов) связывается с `Function` входящим или исходящим соединением. При входящем соединении **выбирается тип соединения**, который и определяет, используется ли материал полностью, частично или не используется.
+
+Ключевая цитата из Method Manual (в русском переводе учебного пособия ARIS):
+
+> «Посредством выбора соответствующего типа соединения можно определить, будет ли функция использовать **все материалы, их часть или не будет использовать их вовсе**».
+
+То есть в EPC (material flow) **один объект `Material type` и один тип связи**, а степень использования задаётся **выбором конкретного типа соединения** из доступного набора. Это компактно, но менее явно: чтобы понять, потребляется материал или просто используется, нужно знать, какой именно тип соединения выбран.
+
+---
+
+## 2. Как это работает в VAD
+
+В VAD **нет отдельного типа `Material type`**; материалы моделируются через **`Product/Service (153) (OT_PERF)`**. Степень использования материала функцией задаётся **выбором одного из трёх входных предикатов**, каждый из которых имеет собственную семантику в симуляции:
+
+| Предикат (активный / пассивный) | Семантика в симуляции | Аналог в EPC (material flow) |
+|---|---|---|
+| **`is input for` / `has as input`** | Общий вход. Степень использования не детализируется; зависит от дополнительных настроек (например, `Quantity` на связи). | «Не используется / частично / полностью» — в зависимости от выбранного типа соединения |
+| **`is used by` / `uses`** | Ресурс **требуется** для выполнения функции, но его **ёмкость не уменьшается** (не расходуется). Несколько функций могут использовать ресурс одновременно. | «Частично используется» (без потребления) |
+| **`is consumed by` / `consumes`** | Ресурс **потребляется**: его ёмкость **уменьшается** на указанную величину в начале выполнения функции. | «Полностью используется» (с потреблением) |
+
+Для выходного направления в VAD аналогично: **`has as output`** — общий выход, **`produces`** — функция **создаёт** ресурс (ёмкость увеличивается).
+
+Важно: в VAD **`is input for`** — это не «ничего не используется», а **общий случай**, который может покрывать любую степень использования в зависимости от контекста и настроек симуляции. Три предиката VAD — это **не прямая проекция** «none / part / all», а **более дифференцированная система**, где `is used by` и `is consumed by` явно различают **использование без расхода** и **потребление с уменьшением ёмкости**.
+
+---
+
+## 3. Сводное сравнение
+
+| Аспект | **EPC (material flow)** | **VAD** |
+|---|---|---|
+| **Объект материала** | `Material type` (отдельный тип) | `Product/Service (153) (OT_PERF)` (общий тип, включающий material types) |
+| **Способ задания степени использования** | Выбор **типа входящего соединения** из набора, семантически означающего «none / part / all» | Выбор **одного из трёх предикатов**: `is input for`, `is used by`, `is consumed by` |
+| **Явность семантики** | Менее явная: нужно знать, какой тип соединения соответствует «частично» или «полностью» | Более явная: `is used by` = используется без расхода; `is consumed by` = потребляется с уменьшением ёмкости |
+| **Различие «используется» vs «потребляется»** | Реализуется через разные типы соединений (детали зависят от версии и настроек) | Реализуется через **разные предикаты**: `is used by` vs `is consumed by` — прямое и однозначное |
+| **Выходное направление** | Исходящее соединение определяет создаваемые материалы | `has as output` (общий выход) или `produces` (создание с увеличением ёмкости) |
+
+---
+
+## 4. Вывод
+
+**В VAD есть аналоги «none / part / all», но они выражены не одним выбором, а тремя предикатами с разной семантикой.** `is input for` — общий вход (может соответствовать любой степени использования), `is used by` — использование без расхода, `is consumed by` — потребление с уменьшением ёмкости. Это даёт **более явную и дифференцированную** модель, чем выбор одного типа соединения в EPC (material flow), где степень использования закодирована в самом типе связи и менее очевидна при чтении диаграммы. Однако плата за это — **необходимость выбирать между тремя предикатами** и понимать их различия, тогда как в EPC (material flow) выбор типа соединения может быть интуитивнее для пользователя, привыкшего к «родному» типу `Material type`.
+
+---
+
+### Итоговый блок ссылок
+
+```markdown
+[ARIS 10 Method Manual — EPC (material flow), Material type, none/part/all](https://docs.aris.com/latest/yaa-method-guide/en/Method-Manual.pdf)
+[ARIS Help — Capacity resources in simulated models (is used by / is consumed by / produces)](https://docs.aris.com/latest/yay-design-create/en-us/14425-capacity-resources-in-simulated-models.html#1)
+[Учебное пособие ARIS — EPC (material flow), типы материалов](https://vdoc.pub/documents/aris-4hdmnmupva20#13)
+[ARIS Community — EPC Model Type in ARIS Architect](https://ariscommunity.com/)
+```
+
+---
+
+## 4
+
+По вашему вопросу о различиях между моделированием материалов и документов в EPC и VAD в интернете (прежде всего в сообществе ARIS Community) можно найти несколько релевантных обсуждений. Они подтверждают, что **прямого обсуждения «Material type vs. Product/Service» в явном виде немного**, но есть темы, которые раскрывают смежные аспекты: семантику предикатов в симуляции, замену `Product/Service` на `Technical term`, моделирование состояний через `Product/Service` и связи `Cluster/Data model` с организацией.
+
+### 💬 Обсуждение семантики `is consumed by` и `is used by` в симуляции
+
+Это ключевое обсуждение для понимания различий между предикатами VAD. В официальной справке ARIS (раздел «Capacity resources in simulated models») прямо разъясняется семантика каждого предиката:
+
+> “The **produces** connection shows that the function **increases the capacity** by a specific amount when the function is carried out. The **is consumed by** connection shows that the capacity of the resource is **reduced by the specified amount** at the beginning of the orientation time during function execution. The **is used by** connection type indicates that a specific capacity of the resource is **required to carry out the function. This neither changes nor exclusively commits the resource capacity**.”
+
+**Перевод:** «Связь produces показывает, что функция увеличивает ёмкость на определённую величину при выполнении. Связь is consumed by показывает, что ёмкость ресурса уменьшается на указанную величину в начале выполнения функции. Тип связи is used by указывает, что для выполнения функции требуется определённая ёмкость ресурса. Это не изменяет и не резервирует ресурс навсегда».
+
+Это обсуждение (фактически — официальное руководство) подтверждает вашу гипотезу: **в VAD `is used by` и `is consumed by` — это не просто разные названия, а принципиально разные семантические режимы**, аналогичные выбору «part» и «all» в EPC (material flow). При этом `is input for` в этой логике является более общим предикатом, не имеющим прямой симуляционной семантики изменения ёмкости.
+
+### 🔄 Обсуждение замены `Product/Service` на `Technical term`
+
+В теме ARIS Community «Products and Risks» (2010) пользователь спрашивает, почему нельзя связать риск с продуктом. В ответе предлагается использовать `Technical term` вместо `Product/Service`:
+
+> “The good thing is that the **allowed connection types between Technical Term and other objects include most if not all connection types of Product/Service** and many more, some of them very useful.”
+
+**Перевод:** «Хорошая новость в том, что допустимые типы связей между Technical Term и другими объектами включают большинство, если не все, типы связей Product/Service, и даже больше».
+
+Однако тут же следует важное предостережение:
+
+> “Unfortunately **replacing the object type would not be appropriate** in our situation because it would **break the meta-model**. Technical terms do not have the same relationships as products. E.g. a technical term cannot be related to a distribution channel.”
+
+**Перевод:** «К сожалению, замена типа объекта была бы неприемлемой в нашей ситуации, потому что это нарушило бы метамодель. Технические термины не имеют тех же связей, что и продукты. Например, технический термин нельзя связать с каналом сбыта».
+
+Это обсуждение показывает, что **`Technical term` — не «замена» `Product/Service`**, а объект с другим набором связей. В контексте вашего вопроса это означает: если вы хотите смоделировать «Доску» как `Technical term`, вы **не сможете** использовать те же предикаты (`is used by`, `is consumed by`, `produces`), что и для `Product/Service`. Это ещё раз подтверждает, что **`Product/Service` — «родной» тип для материальных потоков**, а `Technical term` — это обходной путь с ограничениями.
+
+### 🧩 Обсуждение `Product/Service` и `Cluster/Data model` для состояний и данных
+
+В теме «Modeling information/data state ?» (2019) обсуждается, как моделировать состояния объекта. Автор пытается использовать `Cluster/Data model`, но в ответе предлагается иной подход:
+
+> “If you want to model something like **states for a Cluster** (which usually is stateless) you could use the **‘Object state’ symbol, which is of type ‘Product/Service’**. That makes perfect sense, since the **outcome of a process** (processing clusters accumulating value) **is a product or service** (in its final state).”
+
+**Перевод:** «Если вы хотите смоделировать состояния для Cluster (который обычно не имеет состояний), вы можете использовать символ “Object state”, который относится к типу “Product/Service”. Это имеет полный смысл, поскольку результат процесса (обработка кластеров, накапливающих ценность) — это продукт или услуга (в конечном состоянии)».
+
+Это обсуждение подтверждает, что **`Product/Service` может использоваться для моделирования промежуточных состояний** (через символ `Object state`), тогда как `Cluster/Data model` — это именно **набор данных**, а не объект, проходящий через состояния. Оно также косвенно подтверждает, что `Cluster` и `Product/Service` принадлежат **разным уровням метамодели**: `Cluster` — это данные (stateless), `Product/Service` — это объект, который может иметь состояния.
+
+### 🏢 Обсуждение связей `Cluster/Data model` с `Organizational unit`
+
+В академическом источнике (диссертация, Universidade Federal do Espírito Santo) прямо описаны отношения между организационными элементами и `Cluster`:
+
+> “O relacionamento **is specimen owner of** entre **Organization Unit** e **Cluster** representa que um ou mais unidades organizacionais são os **proprietários de um Cluster**.”
+
+**Перевод:** «Отношение “is specimen owner of” между Organization Unit и Cluster означает, что одна или несколько организационных единиц являются **владельцами Кластера**».
+
+Это подтверждает, что **прямая связь `Organizational unit` — `Cluster/Data model` семантически обоснована** (организация может владеть набором данных). Для `Product/Service` такой прямой связи в метамодели VAD нет — это и есть та асимметрия, которую вы отметили.
+
+### 💎 Итог по найденным обсуждениям
+
+Прямого обсуждения «почему `Material type` есть в EPC, но нет в VAD» в открытом доступе найти не удалось. Однако найденные темы **косвенно подтверждают** все ключевые тезисы:
+
+1. **Семантика предикатов VAD** (`is used by` vs `is consumed by` vs `is input for`) **прямо разъяснена в официальной справке ARIS** и соответствует логике «частичного использования / полного потребления».
+2. **`Technical term` — не эквивалент `Product/Service`**: у него другой набор связей, и его использование для материальных объектов — это компромисс, а не полноценная замена.
+3. **`Cluster/Data model` может быть напрямую связан с `Organizational unit`** (отношение владения/предоставления данных), тогда как `Product/Service` — нет.
+4. **`Product/Service` может моделировать состояния** (через `Object state`), а `Cluster` — это статичный набор данных.
+
+Таким образом, найденные обсуждения не столько отвечают на вопрос «почему Material type отсутствует в VAD», сколько **подтверждают, что метамодель VAD последовательно разделяет информационный (`Cluster/Data model`) и продуктовый (`Product/Service`) уровни**, и это разделение определяет как набор допустимых предикатов, так и возможности прямых связей с организацией.
+
+---
+
+### 📚 Итоговый блок ссылок
+
+```markdown
+[ARIS Help — Capacity resources in simulated models](https://docs.aris.com/latest/yay-design-create/en-us/14425-capacity-resources-in-simulated-models.html#1)
+[ARIS Community — Products and Risks (Technical Term vs Product/Service)](https://ariscommunity.com/users/bentise/2010-07-01-products-and-risks#1)
+[ARIS Community — Modeling information/data state? (Object state, Cluster vs Product/Service)](https://ariscommunity.com/users/m3b/2019-03-25-modeling-informationdata-state#1)
+[Академический источник — отношения Organization Unit и Cluster (is specimen owner of)](https://nemo.inf.ufes.br/wp-content/papercite-data/pdf/uma_abordagem_de_desenvolvimento_baseada_em_modelos_de_arquitetura_organizacional_de_ti__da_semantica_ao_desenvolvimento_de_sistemas_2009.pdf#9)
+[ARIS Community — Metamodel containing the object 'Product'](https://ariscommunity.com/users/geertbrandt/2012-08-02-metamodel-containing-object-product#1)
+```
+
+

@@ -635,5 +635,237 @@ ARIS Community рекомендует моделировать потребле�
 
 В тексте выше ссылки соответствуют разделам `3.1.198` (стр. 251–252) и `3.2.128` (стр. 2882–2889) файла [ARIS_10-0sr3_Method_Reference.pdf (GitHub)](https://github.com/bpmbpm/doc/blob/main/BPM/ARIS/SCHEER/BASE/ARIS_10-0sr3_Method_Reference.pdf) и онлайн-версии [ARIS 10 Method Reference (online)](https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/419262/en/1).
 
+## 5
+
+Ниже — ответ по всем пунктам. CSV переведены на русский с дублированием колонок, разделитель `;`, без кавычек для объектов. Для `Technical term`, `Cluster` и EPC даны определения, цитаты и сравнение. В конце — анализ выбора класса для «Доски» и «Табуретки» в VAD и EPC.
+
+---
+
+## 1. CSV-таблицы из ARIS_10-0sr3_Method_Reference.pdf (с переводами)
+
+### 1.1. Таблица 3.1.198 «Value-added chain diagram — Model type / Object type» (стр. 251–252)
+
+```csv
+Model type;Object type;Object type (рус.)
+Value-added chain diagram;Application system type;Тип прикладной системы
+Value-added chain diagram;Assumption;Допущение
+Value-added chain diagram;Business rule;Бизнес-правило
+Value-added chain diagram;Class;Класс
+Value-added chain diagram;Cluster/Data model;Кластер / Модель данных
+Value-added chain diagram;Customer touchpoint;Точка контакта с клиентом
+Value-added chain diagram;Environment;Окружение
+Value-added chain diagram;Function;Функция
+Value-added chain diagram;Gap;Разрыв
+Value-added chain diagram;Group;Группа
+Value-added chain diagram;KPI instance;Экземпляр KPI
+Value-added chain diagram;Objective;Цель
+Value-added chain diagram;Organizational unit;Организационная единица
+Value-added chain diagram;Organizational unit type;Тип организационной единицы
+Value-added chain diagram;Package;Пакет
+Value-added chain diagram;Policy;Политика
+Value-added chain diagram;Product/Service;Продукт / Услуга
+Value-added chain diagram;Questionnaire template;Шаблон опросника
+Value-added chain diagram;Requirement;Требование
+Value-added chain diagram;Risk;Риск
+Value-added chain diagram;Role;Роль
+Value-added chain diagram;Service type;Тип услуги
+Value-added chain diagram;Success factor;Фактор успеха
+Value-added chain diagram;Task;Задача
+Value-added chain diagram;Technical term;Технический термин
+```
+
+### 1.2. Таблица 3.2.128 «Value-added chain diagram — Connection types» (стр. 2882–2889)
+
+```csv
+Source object type;Relationship type (active);Relationship type (active) (рус.);Relationship type (passive);Relationship type (passive) (рус.);Target object type;Target object type (рус.);Possible number of connections;Possible number of connections (рус.)
+Application system type(6) (OT_APPL_SYS_TYPE);supports;поддерживает;is supported by(221) (CT_CAN_SUPP_1);поддерживается(221);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Assumption(396) (OT_ASSUMPTION);concerns;касается;is involved in(763) (CT_CONC_3);участвует в(763);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Business rule(360) (OT_BUSINESS_RULE);describes;описывает;is described by(688) (CT_DESCRIBES);описывается(688);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Class(90) (OT_CLS);is input for;является входом для;has as input(49) (CT_IS_INP_FOR);имеет на входе(49);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Cluster/Data model(14) (OT_CLST);is input for;является входом для;has as input(49) (CT_IS_INP_FOR);имеет на входе(49);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Cluster/Data model(14) (OT_CLST);is used by;используется;uses(400) (CT_IS_USED_OF);использует(400);Organizational unit(43) (OT_ORG_UNIT);Организационная единица(43);Unique;Уникальная
+Cluster/Data model(14) (OT_CLST);is used by;используется;uses(400) (CT_IS_USED_OF);использует(400);Organizational unit type(44) (OT_ORG_UNIT_TYPE);Тип организационной единицы(44);Unique;Уникальная
+Customer touchpoint(467) (OT_CUSTOMER_TOUCHPOINT);is related to;связано с;is related to(846) (CT_IS_RELATED_TO_1);связано с(846);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Function(22) (OT_FUNC);has as output;имеет на выходе;is output of(50) (CT_HAS_OUT);является выходом для(50);Class(90) (OT_CLS);Класс(90);Unique;Уникальная
+Function(22) (OT_FUNC);has as output;имеет на выходе;is output of(50) (CT_HAS_OUT);является выходом для(50);Cluster/Data model(14) (OT_CLST);Кластер / Модель данных(14);Unique;Уникальная
+Function(22) (OT_FUNC);has as output;имеет на выходе;is output of(50) (CT_HAS_OUT);является выходом для(50);Package(187) (OT_PACK);Пакет(187);Unique;Уникальная
+Function(22) (OT_FUNC);has as output;имеет на выходе;is output of(50) (CT_HAS_OUT);является выходом для(50);Product/Service(153) (OT_PERF);Продукт / Услуга(153);Unique;Уникальная
+Function(22) (OT_FUNC);has as output;имеет на выходе;is output of(50) (CT_HAS_OUT);является выходом для(50);Technical term(58) (OT_TECH_TRM);Технический термин(58);Unique;Уникальная
+Function(22) (OT_FUNC);inhabits;населяет;is inhabited by(746) (CT_INHABITS);населён(746);Environment(393) (OT_ENVIRONMENT);Окружение(393);Unique;Уникальная
+Function(22) (OT_FUNC);is carried out at;выполняется в;is controlled by(628) (CT_IS_PERFORMED_AT);контролируется(628);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Function(22) (OT_FUNC);is measured by;измеряется;measures(486) (CT_MEASURED_BY);измеряет(486);KPI instance(244) (OT_KPI);Экземпляр KPI(244);Unique;Уникальная
+Function(22) (OT_FUNC);is predecessor of;предшествует;follows(118) (CT_IS_PREDEC_OF_1);следует(118);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Function(22) (OT_FUNC);is process-oriented superior;процессно-ориентированный вышестоящий;is process-oriented subordinate(39) (CT_IS_PRCS_ORNT_SUPER);процессно-ориентированный подчинённый(39);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Function(22) (OT_FUNC);is responsible for;ответственный за;is under responsibility of(168) (CT_IS_RESP_1);под ответственностью(168);Application system type(6) (OT_APPL_SYS_TYPE);Тип прикладной системы(6);Unique;Уникальная
+Function(22) (OT_FUNC);produces;производит;is produced by(442) (CT_PROCUCES);производится(442);Product/Service(153) (OT_PERF);Продукт / Услуга(153);Unique;Уникальная
+Function(22) (OT_FUNC);supports;поддерживает;is supported by(147) (CT_SUPP_3);поддерживается(147);Objective(86) (OT_OBJECTIVE);Цель(86);Unique;Уникальная
+Gap(397) (OT_GAP);concerns;касается;is involved in(763) (CT_CONC_3);участвует в(763);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Group(128) (OT_GRP);accepts;принимает;is accepted by(435) (CT_AGREES);принимается(435);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Group(128) (OT_GRP);carries out;выполняет;is carried out by(65) (CT_EXEC_1);выполняется(65);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Group(128) (OT_GRP);contributes to;способствует;is worked on by collaboration of(233) (CT_CONTR_TO_1);обрабатывается в сотрудничестве с(233);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Group(128) (OT_GRP);decides on;решает;is decided by(232) (CT_DECID_ON);решается(232);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Group(128) (OT_GRP);has consulting role in;имеет консультационную роль в;is supported by consulting role of(355) (CT_HAS_CONSLT_ROLE_IN_1);поддерживается консультационной ролью(355);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Group(128) (OT_GRP);is responsible (IT responsibility) for;ответственный (ИТ) за;is under IT responsibility of(148) (CT_IS_DP_RESP_1);под ИТ-ответственностью(148);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Group(128) (OT_GRP);is technically responsible for;технически ответственный за;is under technical responsibility of(10) (CT_IS_TECH_RESP_1);под технической ответственностью(10);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Group(128) (OT_GRP);must be informed about;должен быть проинформирован о;result is forwarded to(266) (CT_MUST_BE_INFO_ABT_1);результат направляется(266);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Group(128) (OT_GRP);must be informed on cancellation;должен быть проинформирован об отмене;sends information on cancellation to(316) (CT_MUST_BE_INFO_ON_CNC_1);отправляет информацию об отмене(316);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Group(128) (OT_GRP);must inform about result of;должен информировать о результате;result is forwarded by(255) (CT_MUST_INFO_ABT_RES);результат направляется(255);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Organizational unit(43) (OT_ORG_UNIT);accepts;принимает;is accepted by(435) (CT_AGREES);принимается(435);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Organizational unit(43) (OT_ORG_UNIT);carries out;выполняет;is carried out by(65) (CT_EXEC_1);выполняется(65);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Organizational unit(43) (OT_ORG_UNIT);contributes to;способствует;is worked on by collaboration of(233) (CT_CONTR_TO_1);обрабатывается в сотрудничестве с(233);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Organizational unit(43) (OT_ORG_UNIT);decides on;решает;is decided by(232) (CT_DECID_ON);решается(232);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Organizational unit(43) (OT_ORG_UNIT);has consulting role in;имеет консультационную роль в;is supported by consulting role of(355) (CT_HAS_CONSLT_ROLE_IN_1);поддерживается консультационной ролью(355);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Organizational unit(43) (OT_ORG_UNIT);is responsible (IT responsibility) for;ответственный (ИТ) за;is under IT responsibility of(148) (CT_IS_DP_RESP_1);под ИТ-ответственностью(148);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Organizational unit(43) (OT_ORG_UNIT);is technically responsible for;технически ответственный за;is under technical responsibility of(10) (CT_IS_TECH_RESP_1);под технической ответственностью(10);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Organizational unit(43) (OT_ORG_UNIT);must be informed about;должен быть проинформирован о;result is forwarded to(266) (CT_MUST_BE_INFO_ABT_1);результат направляется(266);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Organizational unit(43) (OT_ORG_UNIT);must be informed on cancellation;должен быть проинформирован об отмене;sends information on cancellation to(316) (CT_MUST_BE_INFO_ON_CNC_1);отправляет информацию об отмене(316);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Organizational unit(43) (OT_ORG_UNIT);must inform about result of;должен информировать о результате;result is forwarded by(255) (CT_MUST_INFO_ABT_RES);результат направляется(255);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Organizational unit(43) (OT_ORG_UNIT);provides;предоставляет;is provided by(399) (CT_PROVIDES);предоставляется(399);Cluster/Data model(14) (OT_CLST);Кластер / Модель данных(14);Unique;Уникальная
+Organizational unit type(44) (OT_ORG_UNIT_TYPE);carries out;выполняет;is carried out by(218) (CT_EXEC_2);выполняется(218);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Organizational unit type(44) (OT_ORG_UNIT_TYPE);is responsible (IT responsibility) for;ответственный (ИТ) за;is under IT responsibility of(219) (CT_IS_DP_RESP_2);под ИТ-ответственностью(219);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Organizational unit type(44) (OT_ORG_UNIT_TYPE);is technically responsible for;технически ответственный за;is under technical responsibility of(220) (CT_IS_TECH_RESP_3);под технической ответственностью(220);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Organizational unit type(44) (OT_ORG_UNIT_TYPE);provides;предоставляет;is provided by(399) (CT_PROVIDES);предоставляется(399);Cluster/Data model(14) (OT_CLST);Кластер / Модель данных(14);Unique;Уникальная
+Package(187) (OT_PACK);contains;содержит;is contained by(421) (CT_CONTAINS);содержится(421);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Package(187) (OT_PACK);is input for;является входом для;has as input(49) (CT_IS_INP_FOR);имеет на входе(49);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Policy(237) (OT_POLICY);affects;влияет;is affected by(629) (CT_AFFECTS);подвергается влиянию(629);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Policy(237) (OT_POLICY);concerns;касается;is involved in(763) (CT_CONC_3);участвует в(763);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Product/Service(153) (OT_PERF);is consumed by;потребляется;consumes(443) (CT_IS_USED_BY_1);потребляет(443);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Product/Service(153) (OT_PERF);is input for;является входом для;has as input(49) (CT_IS_INP_FOR);имеет на входе(49);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Product/Service(153) (OT_PERF);is used by;используется;uses(441) (CT_IS_USED_BY);использует(441);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Requirement(387) (OT_REQUIREMENT);refers to;ссылается на;is referred to by(728) (CT_REFS_TO_2);на который ссылаются(728);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Risk(159) (OT_RISK);occurs at;происходит в;has(507) (CT_OCCUR);имеет(507);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Role(78) (OT_PERS_TYPE);accepts;принимает;is accepted by(435) (CT_AGREES);принимается(435);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Role(78) (OT_PERS_TYPE);carries out;выполняет;is carried out by(218) (CT_EXEC_2);выполняется(218);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Role(78) (OT_PERS_TYPE);contributes to;способствует;is worked on by collaboration of(324) (CT_CONTR_TO_2);обрабатывается в сотрудничестве с(324);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Role(78) (OT_PERS_TYPE);decides on;решает;is decided by(323) (CT_DECD_ON);решается(323);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Role(78) (OT_PERS_TYPE);has consulting role in;имеет консультационную роль в;is supported by consulting role of(358) (CT_HAS_CONSLT_ROLE_IN_2);поддерживается консультационной ролью(358);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Role(78) (OT_PERS_TYPE);is responsible (IT responsibility) for;ответственный (ИТ) за;is under IT responsibility of(219) (CT_IS_DP_RESP_2);под ИТ-ответственностью(219);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Role(78) (OT_PERS_TYPE);is technically responsible for;технически ответственный за;is under technical responsibility of(220) (CT_IS_TECH_RESP_3);под технической ответственностью(220);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Role(78) (OT_PERS_TYPE);must be informed about;должен быть проинформирован о;result is forwarded to(326) (CT_MUST_BE_INFO_ABT_2);результат направляется(326);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Role(78) (OT_PERS_TYPE);must be informed on cancellation;должен быть проинформирован об отмене;sends information on cancellation to(352) (CT_MUST_BE_INFO_ON_CNC_2);отправляет информацию об отмене(352);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Role(78) (OT_PERS_TYPE);must inform about result of;должен информировать о результате;result is forwarded by(325) (CT_MUST_INFO_ABT_RES_OF);результат направляется(325);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Service type(294) (OT_FUNC_CLUSTER);supports;поддерживает;is supported by(221) (CT_CAN_SUPP_1);поддерживается(221);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Success factor(108) (OT_CRIT_FACT);is success factor for;является фактором успеха для;has success factor(256) (CT_IS_CRIT_FACT_FOR);имеет фактор успеха(256);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Task(137) (OT_FUNC_INST);refers to;ссылается на;is referred to by(728) (CT_REFS_TO_2);на который ссылаются(728);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+Technical term(58) (OT_TECH_TRM);is input for;является входом для;has as input(49) (CT_IS_INP_FOR);имеет на входе(49);Function(22) (OT_FUNC);Функция(22);Unique;Уникальная
+```
+
+---
+
+## 2. Что такое `Technical term(58) (OT_TECH_TRM)` и что значит «term»
+
+`Technical term` — это **технический термин** (term = термин, понятие). В ARIS это объект, который представляет **понятие предметной области**, используемое для единообразного наименования элементов модели. Он **не является физическим объектом** и не описывает материал напрямую. Его основное назначение — **семантическая стандартизация терминологии**:
+
+> «The Technical term object is used for modelling information from a business perspective» — **«Объект Technical term используется для моделирования информации с точки зрения бизнеса»** (ARIS Design Platform: Getting Started with BPM). 
+
+> «Technical term should not be used for data modeling anymore, their role is to describe the available terms that should be used to name the modeling elements in a consistent way» — **«Technical term больше не следует использовать для моделирования данных; его роль — описывать доступные термины, которые должны применяться для единообразного наименования элементов модели»** (ARIS Community, обсуждение «Modeling interfaces»).
+
+В контексте VAD и материальных потоков `Technical term` может применяться как **условный способ** обозначения материального входа/выхода. Учебные материалы прямо указывают:
+
+> «Для описания материальных потоков можно воспользоваться объектами типа **Technical term**» (mann-ivanov-ferber.ru).
+
+> «Technical term — для описания материальных потоков; Cluster — для описания информации» (studfile.net).
+
+Однако это **проектное соглашение**, а не жёсткое правило метамодели: в таблице 3.2.128 для `Technical term(58)` с функцией разрешена только связь `is input for / has as input(49) (CT_IS_INP_FOR)`, и нет, например, `is used by` или `produces`. Это делает `Technical term` менее гибким для материальных потоков, чем `Product/Service`.
+
+---
+
+## 3. Можно ли «Доску» и «Табуретку» представить как `Cluster/Data model(14) (OT_CLST)`?
+
+**Технически — да, метамодель VAD это допускает.** В таблице 3.1.198 `Cluster/Data model(14) (OT_CLST)` входит в список разрешённых объектов VAD. В таблице 3.2.128 для него есть связи с функцией:
+
+- `Cluster/Data model(14)` → `Function(22)`: активный предикат **`is input for`**, пассивный **`has as input(49) (CT_IS_INP_FOR)`**;
+- `Function(22)` → `Cluster/Data model(14)`: активный предикат **`has as output`**, пассивный **`is output of(50) (CT_HAS_OUT)`**.
+
+**Семантически — это менее точный выбор для материальных объектов.** `Cluster/Data model` в ARIS традиционно используется для **информации и данных**, а не для физических материалов:
+
+> «Cluster (для описания информации) и Technical Term (для описания материальных потоков)» (mann-ivanov-ferber.ru; studfile.net).
+
+> «The Technical term object is used for modelling information from a business perspective and the **Cluster, Entity type and Attribute objects for more formal data modelling**» — **«Technical term используется для моделирования информации с бизнес-перспективы, а Cluster, Entity type и Attribute — для более формального моделирования данных»** (ARIS Design Platform).
+
+То есть `Cluster` — это скорее «коллекция сущностей» или «модель данных», а не «доска» как физический предмет. Поэтому для «Доски» и «Табуретки» **рекомендуется `Product/Service(153) (OT_PERF)`**, который явно поддерживает material types и имеет более богатый набор связей с функцией (`is used by`, `is input for`, `is consumed by`, `has as output`, `produces`).
+
+---
+
+## 4. Как указать «Доску» и «Табуретку» в EPC и какой предикат использовать для `Function(22) (OT_FUNC)`
+
+В EPC (включая расширенный тип **EPC (material flow)**) для материальных потоков используются **`Product/Service(153) (OT_PERF)`** как **material types**. Это подтверждается Method Manual:
+
+> «Goods can be consumable products, **material types**, operating resource types, technical operating supply types, or packaging material types… Products/Services that are the input for and/or output of functions can be connected with the start and/or end events of these functions» — **«Товары могут быть расходуемыми продуктами, материальными типами, типами операционных ресурсов… Продукты/услуги, являющиеся входом и/или выходом функций, могут соединяться со стартовыми и/или конечными событиями этих функций»** (ARIS 10 Method Manual, docs.aris.com).
+
+**Предикаты для `Function(22) (OT_FUNC)` в EPC (material flow) — те же, что в таблице 3.2.128:**
+
+- **Функция → Продукт/Услуга (выход):** активный **`has as output`**, пассивный **`is output of(50) (CT_HAS_OUT)`**; альтернативно активный **`produces`**, пассивный **`is produced by(442) (CT_PROCUCES)`**.
+- **Продукт/Услуга → Функция (вход):** активный **`is used by`**, пассивный **`uses(441) (CT_IS_USED_BY)`**; активный **`is input for`**, пассивный **`has as input(49) (CT_IS_INP_FOR)`**; активный **`is consumed by`**, пассивный **`consumes(443) (CT_IS_USED_BY_1)`**.
+
+В EPC (material flow) эти связи отображаются как материальные потоки (стрелки с соответствующими символами). `Cluster/Data model(14)` в EPC тоже допустим, но он чаще применяется для **информационных** потоков (данных), а не для физических материалов.
+
+---
+
+## 5. Анализ выбора класса для «Доски» и «Табуретки» в VAD и EPC
+
+### 5.1. Сравнение трёх кандидатов
+
+| Критерий | `Product/Service(153) (OT_PERF)` | `Technical term(58) (OT_TECH_TRM)` | `Cluster/Data model(14) (OT_CLST)` |
+|---|---|---|---|
+| **Официальное назначение** | Продукты/услуги, включая **material types** (товары, расходуемые продукты, упаковка) | Термины предметной области, семантическая стандартизация | Информация/данные, коллекции сущностей, модель данных |
+| **Связи с Function в VAD** | Богатый набор: `is used by(441)`, `is input for(49)`, `is consumed by(443)`, `has as output(50)`, `produces(442)` | Только `is input for(49)` / `has as input(49)` | `is input for(49)` / `has as input(49)`; `has as output(50)` / `is output of(50)` |
+| **Подходит для «Доски» (вход)** | **Да, наилучшим образом** | Условно (только `is input for`) | Технически да, но семантически — это данные, не материал |
+| **Подходит для «Табуретки» (выход)** | **Да, наилучшим образом** | Нет прямой связи «выход» в таблице 3.2.128 | Технически да (`has as output`), но семантически — данные |
+| **Гибкость в EPC (material flow)** | **Стандартный объект** для material flow | Ограничен | Возможен, но чаще для информации |
+
+### 5.2. Что говорят источники и обсуждения
+
+**Официальное определение `Product/Service`:**
+
+> «The term product/service refers to the supply of either services or goods. Goods can be consumable products, **material types**, operating resource types, technical operating supply types, or packaging material types» — **«Термин product/service относится к предоставлению услуг или товаров. Товары могут быть расходуемыми продуктами, материальными типами, типами операционных ресурсов…»** (ARIS 10 Method Manual, docs.aris.com).
+
+Это прямо подтверждает, что «Доска» как material type и «Табуретка» как готовый товар **корректно обозначать через `Product/Service(153) (OT_PERF)`**.
+
+**Об условности выбора:**
+
+> «Выбор типов объектов для отображения реальных потоков в достаточной степени **условный**» (studfile.net; mann-ivanov-ferber.ru).
+
+То есть методология не запрещает `Technical term` или `Cluster`, но **не делает их предпочтительными** для физических материалов.
+
+**Обсуждение в ARIS Community о потоках данных и материальных потоках:**
+
+> «I'm leaning towards an EPC material flow as the template contains everything I need… just OrgUnit-Function>output>Cluster/Data Model>input for>Function-OrgUnit… Of course **TechnicalTerm, Class, ERM attribute and other data-related objects can be used instead of Cluster** as appropriate» — **«Я склоняюсь к EPC material flow… OrgUnit → Function → output → Cluster/Data Model → input for → Function → OrgUnit… Конечно, TechnicalTerm, Class, ERM attribute и другие объекты, связанные с данными, могут использоваться вместо Cluster по мере необходимости»** (ARIS Community, «Data Flow»).
+
+Это показывает, что в сообществе `Cluster` и `Technical term` рассматриваются скорее как **объекты, связанные с данными**, а не как замена `Product/Service` для физических материалов.
+
+**О `Technical term` как о терминологическом объекте:**
+
+> «Technical term should not be used for data modeling anymore, their role is to describe the available terms that should be used to name the modeling elements in a consistent way» — **«Technical term больше не следует использовать для моделирования данных; его роль — описывать термины для единообразного наименования элементов модели»** (ARIS Community, «Modeling interfaces»).
+
+Это ещё раз подтверждает: `Technical term` — это **не физический объект**, а средство семантической стандартизации.
+
+### 5.3. Итоговая рекомендация
+
+Для процесса «Табуретка» в **VAD** и **EPC (material flow)**:
+
+- **«Доска»** → **`Product/Service(153) (OT_PERF)`**, связь с `Изготовление из досок табуретки` через **`is used by` / `uses(441) (CT_IS_USED_BY)`** (или `is input for` / `has as input(49) (CT_IS_INP_FOR)`, или `is consumed by` / `consumes(443)`).
+- **«Табуретка»** → **`Product/Service(153) (OT_PERF)`**, связь от `Изготовление` через **`has as output` / `is output of(50) (CT_HAS_OUT)`** (или `produces` / `is produced by(442)`).
+- `Technical term(58)` и `Cluster/Data model(14)` **технически допустимы**, но семантически менее точны для физических материалов; их использование требует явной оговорки в модели.
+
+---
+
+## 6. Нужно ли загружать дополнительные данные из PDF?
+
+Для ответа на текущие вопросы **достаточно** выписки `VAD_ref1.docx` (таблицы 3.1.198 и 3.2.128). Для более глубокого анализа **EPC (material flow)** можно было бы посмотреть раздел **3.1.63 EPC (material flow)** (стр. 54–56 PDF) и раздел **3.2.61 EPC (material flow)** (стр. 2061 PDF), где перечислены допустимые объекты и связи именно для материальных потоков. Если вы хотите, чтобы я проанализировал эти разделы с точными цитатами, **загрузите, пожалуйста, страницы 54–56 и 2061–2065** (или соответствующий фрагмент). Это можно сделать **в этом же диалоге**, не дожидаясь следующего ответа.
+
+---
+
+### Ссылки (Markdown + дублирование для GitHub)
+
+```markdown
+[ARIS 10 Method Reference (online)](https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/419262/en/1)
+[ARIS 10 Method Manual (PDF)](https://docs.aris.com/latest/yaa-method-guide-en-us.pdf)
+[ARIS_10-0sr3_Method_Reference.pdf (GitHub)](https://github.com/bpmbpm/doc/blob/main/BPM/ARIS/SCHEER/BASE/ARIS_10-0sr3_Method_Reference.pdf)
+[ARIS Community — Modeling interfaces](https://ariscommunity.com/modeling-interfaces)
+[ARIS Community — Data Flow](https://ariscommunity.com/data-flow)
+[Учебный источник (mann-ivanov-ferber.ru)](http://www.mann-ivanov-ferber.ru/assets/files/bookparts/the-process-approach-to-management/glava_2.pdf)
+```
+
 
 

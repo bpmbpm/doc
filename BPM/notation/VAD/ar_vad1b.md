@@ -314,3 +314,221 @@ Function (22) (OT_FUNC)	has as output	is output of (50) (CT_HAS_OUT)	Technical t
 
 Таблица связей приведена по вашей выписке `VAD_ref1.docx` (раздел 3.2.128, стр. 2882–2889 файла `ARIS_10-0sr3_Method_Reference.pdf`). Ошибка с отсутствием `has as output` для `Technical term` исправлена: эта связь есть в направлении `Function → Technical term`.
 
+## 4
+
+Ниже — исправленная сравнительная таблица с `Cluster/Data model(14) (OT_CLST)` вместо `Group(128) (OT_GRP)`, примеры использования `Class`, `Package`, `Technical term` в VAD и схема процесса «Табуретка» с явным выделением трёх шагов.
+
+---
+
+## 1. Сравнительная таблица: «Доска» и «Накладная» в разных типах (с `Cluster/Data model`)
+
+| Критерий | `Product/Service(153) (OT_PERF)` | `Technical term(58) (OT_TECH_TRM)` | `Class(90) (OT_CLS)` | `Package(187) (OT_PACK)` | `Cluster/Data model(14) (OT_CLST)` |
+|---|---|---|---|---|---|
+| **Семантика** | Товар/услуга, включая material types | Термин предметной области | Класс/тип данных | Контейнер группировки | Кластер/модель данных, информационный объект |
+| **Вход в функцию** | `is used by(441)`, `is input for(49)`, `is consumed by(443)` | `is input for(49)` | `is input for(49)` | `is input for(49)`, `contains(421)` | `is input for(49)` |
+| **Выход из функции** | `has as output(50)`, `produces(442)` | `has as output(50)` | `has as output(50)` | `has as output(50)` | `has as output(50)` |
+| **«Доска» как вход** | **Да, рекомендуется** | Условно (только `is input for`) | Семантически неверно | Нет | Семантически неверно (данные, не материал) |
+| **«Доска» как выход** | **Да** | Условно (как термин-выход) | Семантически неверно | Нет | Семантически неверно |
+| **«Накладная» как вход** | **Да** (как информационная услуга) | Условно (как термин-вход) | Условно (как данные) | Нет | **Да** (как информационный объект) |
+| **«Накладная» как выход** | **Да** | Условно (как термин-выход) | Условно (как данные) | Нет | **Да** (как информационный объект) |
+| **Поддержка `Object state`** | **Да** (символ внутри `Product/Service`) | Нет | Нет | Нет | Нет |
+
+**Практический вывод:** для «Доски» предпочтителен `Product/Service`; для «Накладной» допустимы `Product/Service` (информационная услуга), `Cluster/Data model` (как информационный объект) или `Technical term` (как термин), но не `Class`/`Package` в качестве основного типа.
+
+---
+
+## 2. Примеры использования `Class`, `Package`, `Technical term` в VAD
+
+### 2.1. `Class(90) (OT_CLS)`
+
+`Class` в VAD используется как **класс/тип данных**, который может быть входом или выходом функции. Пример:
+
+- **Функция «Оформление накладной» → `Class` «Накладная»**  
+  Связь: `Function --has as output--> Class` (пассивный: `is output of(50) (CT_HAS_OUT)`).  
+  Смысл: функция порождает документ как класс данных.
+
+- **`Class` «Накладная» → Функция «Приёмка»**  
+  Связь: `Class --is input for--> Function` (пассивный: `has as input(49) (CT_IS_INP_FOR)`).  
+  Смысл: документ используется как входные данные.
+
+`Class` не подходит для «Доски», поскольку доска — физический материал, а не класс данных.
+
+### 2.2. `Package(187) (OT_PACK)`
+
+`Package` в VAD — это **контейнер для группировки** функций или других объектов. Пример:
+
+- **`Package` «Производство» содержит функции «Изготовление» и «Контроль»**  
+  Связь: `Package --contains--> Function` (пассивный: `is contained by(421) (CT_CONTAINS)`).  
+  Смысл: пакет группирует функции по логическому признаку.
+
+- **`Package` «Производство» как вход функции «Планирование»**  
+  Связь: `Package --is input for--> Function` (пассивный: `has as input(49) (CT_IS_INP_FOR)`).  
+  Смысл: пакет передаётся как вход (например, перечень функций для планирования).
+
+`Package` не является ни материалом, ни документом; это средство структурирования модели.
+
+### 2.3. `Technical term(58) (OT_TECH_TRM)`
+
+`Technical term` в VAD — это **термин предметной области**, который может быть входом или выходом функции. Пример:
+
+- **`Technical term` «Доска» → Функция «Изготовление»**  
+  Связь: `Technical term --is input for--> Function` (пассивный: `has as input(49) (CT_IS_INP_FOR)`).  
+  Смысл: термин «Доска» используется как входное понятие.
+
+- **Функция «Изготовление» → `Technical term` «Табуретка»**  
+  Связь: `Function --has as output--> Technical term` (пассивный: `is output of(50) (CT_HAS_OUT)`).  
+  Смысл: функция порождает термин «Табуретка» как выходное понятие.
+
+`Technical term` семантически слабее `Product/Service` для физических материалов, но допустим как условный способ обозначения входа/выхода.
+
+---
+
+## 3. Схема VAD для процесса «Табуретка» (три шага)
+
+```text
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         ПРОЦЕСС «ТАБУРЕТКА»                                │
+│                                                                             │
+│  ШАГ 1: ДОСТАВКА              ШАГ 2: ИЗГОТОВЛЕНИЕ           ШАГ 3: ПРИЁМКА │
+│                                                                             │
+│  ┌──────────────────┐         ┌──────────────────┐         ┌──────────────┐ │
+│  │ Доставка         │         │ Изготовление     │         │ Приёмка      │ │
+│  │ поставщиком      │────────▶│ из досок         │────────▶│ заказчиком   │ │
+│  │ досок            │         │ табуретки        │         │ продукции    │ │
+│  └──────────────────┘         └──────────────────┘         └──────────────┘ │
+│         ▲                             ▲                            ▲        │
+│         │                             │                            │        │
+│  ┌──────┴──────┐               ┌──────┴──────┐              ┌──────┴──────┐ │
+│  │ Поставщик1  │               │ Цех1        │              │ Заказчик1   │ │
+│  │ (Org.unit)  │               │ (Org.unit)  │              │ (Org.unit)  │ │
+│  └─────────────┘               └─────────────┘              └─────────────┘ │
+│                                                                             │
+│  Материальный поток:                                                        │
+│  ┌─────────┐    ┌──────────────────┐    ┌──────────┐                       │
+│  │ Доски   │───▶│ Изготовление     │───▶│ Табуретка│                       │
+│  │(Product)│    │ (Function)       │    │(Product) │                       │
+│  └─────────┘    └──────────────────┘    └──────────┘                       │
+│                                                                             │
+│  Связи между шагами:                                                        │
+│  Доставка ──is predecessor of──▶ Изготовление ──is predecessor of──▶ Приёмка│
+│  (пассивный: follows(118) (CT_IS_PREDEC_OF_1))                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Пояснение к схеме
+
+- **Шаг 1 «Доставка»**: `Поставщик1` выполняет функцию `Доставка поставщиком досок` (`carries out` / `is carried out by(65) (CT_EXEC_1)`). Выход функции — `Доски` (`has as output` / `is output of(50) (CT_HAS_OUT)`).
+- **Шаг 2 «Изготовление»**: `Цех1` выполняет функцию `Изготовление из досок табуретки` (`carries out` / `is carried out by(65) (CT_EXEC_1)`). Вход — `Доски` (`is used by` / `uses(441) (CT_IS_USED_BY)`), выход — `Табуретка` (`has as output` / `is output of(50) (CT_HAS_OUT)`).
+- **Шаг 3 «Приёмка»**: `Заказчик1` выполняет функцию `Приёмка заказчиком продукции` (`carries out` / `is carried out by(65) (CT_EXEC_1)`). Вход — `Табуретка` (`is used by` / `uses(441) (CT_IS_USED_BY)`).
+- **Последовательность шагов**: `is predecessor of` с пассивным предикатом **`follows(118) (CT_IS_PREDEC_OF_1)`** (по таблице 3.2.128 ARIS Method Reference).
+
+---
+
+## 4. Ссылки
+
+```markdown
+[ARIS 10 Method Reference (online)](https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/419262/en/1)
+[ARIS_10-0sr3_Method_Reference.pdf (GitHub)](https://github.com/bpmbpm/doc/blob/main/BPM/ARIS/SCHEER/BASE/ARIS_10-0sr3_Method_Reference.pdf)
+[ARIS 10 Method Manual (PDF)](https://docs.aris.com/latest/yaa-method-guide-en-us.pdf)
+[Учебный источник — Cluster и Technical term в VAD](https://studfile.net/preview/12770842/page:11/)
+[Учебный источник — объекты VAD и связи](https://studfile.net/preview/6354117/page:18/)
+[ARIS Community (корень для поиска)](https://ariscommunity.com/)
+```
+
+Таблица связей и предикатов приведена по вашей выписке `VAD_ref1.docx` (раздел 3.2.128, стр. 2882–2889 файла `ARIS_10-0sr3_Method_Reference.pdf`). Примеры использования `Class`, `Package`, `Technical term` даны на основе допустимых связей из той же таблицы; примеры `Cluster` и `Technical term` для потоков подтверждаются учебными материалами.
+
+## 5
+Ниже представлена чистая схема VAD для процесса «Табуретка» без дополнительных вставных блоков (вроде отдельной «Материальный поток»), с указанием всех объектов и предикатов-отношений (активный и пассивный, номер, API-имя) строго по таблице 3.2.128 из `ARIS_10-0sr3_Method_Reference.pdf`.
+
+---
+
+## 1. Чистая схема VAD процесса «Табуретка»
+
+```text
+[Поставщик1]
+Organizational unit(43) (OT_ORG_UNIT)
+      │
+      │ carries out
+      │ (пассивный: is carried out by(65) (CT_EXEC_1))
+      ▼
+[Доставка поставщиком досок]
+Function(22) (OT_FUNC)
+      │
+      ├──────────────────────────────────────────────────────────┐
+      │ is predecessor of                                        │ has as output
+      │ (пассивный: follows(118) (CT_IS_PREDEC_OF_1))            │ (пассивный: is output of(50) (CT_HAS_OUT))
+      ▼                                                          ▼
+[Изготовление из досок табуретки]                            [Доски]
+Function(22) (OT_FUNC)                                   Product/Service(153) (OT_PERF)
+      ▲                                                          │
+      │ carries out                                              │ is used by
+      │ (пассивный: is carried out by(65) (CT_EXEC_1))           │ (пассивный: uses(441) (CT_IS_USED_BY))
+[Цех1]                                                            │
+Organizational unit(43) (OT_ORG_UNIT) ◀───────────────────────────┘
+      │
+      │ has as output
+      │ (пассивный: is output of(50) (CT_HAS_OUT))
+      ▼
+[Табуретка]
+Product/Service(153) (OT_PERF)
+      │
+      │ is used by
+      │ (пассивный: uses(441) (CT_IS_USED_BY))
+      ▼
+[Приемка заказчиком продукции]
+Function(22) (OT_FUNC)
+      ▲
+      │ carries out
+      │ (пассивный: is carried out by(65) (CT_EXEC_1))
+[Заказчик1]
+Organizational unit(43) (OT_ORG_UNIT)
+
+Последовательность функций:
+[Доставка поставщиком досок]
+      │ is predecessor of (пассивный: follows(118) (CT_IS_PREDEC_OF_1))
+      ▼
+[Изготовление из досок табуретки]
+      │ is predecessor of (пассивный: follows(118) (CT_IS_PREDEC_OF_1))
+      ▼
+[Приемка заказчиком продукции]
+```
+
+> Примечание к схеме: на рисунке связь `Цех1 → Изготовление` и связь `Доски → Изготовление` визуально сходятся в одной зоне. Логически это две отдельные связи: `Цех1 --carries out--> Изготовление` и `Доски --is used by--> Изготовление`.
+
+---
+
+## 2. Использованные предикаты (строго по таблице 3.2.128)
+
+| От объекта | К объекту | Активный предикат | Пассивный предикат (номер, API) | Число связей |
+|---|---|---|---|---|
+| `Поставщик1` (Organizational unit(43)) | `Доставка поставщиком досок` (Function(22)) | **carries out** | **is carried out by(65) (CT_EXEC_1)** | Unique |
+| `Доставка поставщиком досок` (Function(22)) | `Доски` (Product/Service(153)) | **has as output** | **is output of(50) (CT_HAS_OUT)** | Unique |
+| `Доставка поставщиком досок` (Function(22)) | `Изготовление из досок табуретки` (Function(22)) | **is predecessor of** | **follows(118) (CT_IS_PREDEC_OF_1)** | Unique |
+| `Доски` (Product/Service(153)) | `Изготовление из досок табуретки` (Function(22)) | **is used by** | **uses(441) (CT_IS_USED_BY)** | Unique |
+| `Цех1` (Organizational unit(43)) | `Изготовление из досок табуретки` (Function(22)) | **carries out** | **is carried out by(65) (CT_EXEC_1)** | Unique |
+| `Изготовление из досок табуретки` (Function(22)) | `Табуретка` (Product/Service(153)) | **has as output** | **is output of(50) (CT_HAS_OUT)** | Unique |
+| `Изготовление из досок табуретки` (Function(22)) | `Приемка заказчиком продукции` (Function(22)) | **is predecessor of** | **follows(118) (CT_IS_PREDEC_OF_1)** | Unique |
+| `Табуретка` (Product/Service(153)) | `Приемка заказчиком продукции` (Function(22)) | **is used by** | **uses(441) (CT_IS_USED_BY)** | Unique |
+| `Заказчик1` (Organizational unit(43)) | `Приемка заказчиком продукции` (Function(22)) | **carries out** | **is carried out by(65) (CT_EXEC_1)** | Unique |
+
+---
+
+## 3. Официально допустимые альтернативные предикаты (та же таблица 3.2.128)
+
+| Связь | Альтернативный активный предикат | Альтернативный пассивный предикат |
+|---|---|---|
+| Function → Product/Service (выход) | **produces** | **is produced by(442) (CT_PROCUCES)** |
+| Product/Service → Function (вход) | **is input for** | **has as input(49) (CT_IS_INP_FOR)** |
+| Product/Service → Function (вход) | **is consumed by** | **consumes(443) (CT_IS_USED_BY_1)** |
+
+---
+
+## 4. Ссылки на источники
+
+```markdown
+[ARIS 10 Method Reference (online)](https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/419262/en/1)
+[ARIS_10-0sr3_Method_Reference.pdf (GitHub)](https://github.com/bpmbpm/doc/blob/main/BPM/ARIS/SCHEER/BASE/ARIS_10-0sr3_Method_Reference.pdf)
+[ARIS 10 Method Manual (PDF)](https://docs.aris.com/latest/yaa-method-guide-en-us.pdf)
+```
+
+Все типы объектов и предикаты соответствуют разделам `3.1.198` и `3.2.128` файла `ARIS_10-0sr3_Method_Reference.pdf` (выписка `VAD_ref1.docx`, стр. 2882–2889).

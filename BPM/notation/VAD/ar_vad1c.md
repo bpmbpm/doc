@@ -1045,3 +1045,5 @@ Organizational unit --carries out--> Function --has as output--> Product/Service
 [ARIS 10 Method Reference (online)](https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/419262/en/1)
 ```
 
+Group - это к Орг-единицам
+

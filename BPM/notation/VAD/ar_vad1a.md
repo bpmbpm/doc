@@ -858,14 +858,13 @@ Technical term(58) (OT_TECH_TRM);is input for;является входом дл
 
 ### Ссылки (Markdown + дублирование для GitHub)
 
-```markdown
-[ARIS 10 Method Reference (online)](https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/419262/en/1)
-[ARIS 10 Method Manual (PDF)](https://docs.aris.com/latest/yaa-method-guide-en-us.pdf)
-[ARIS_10-0sr3_Method_Reference.pdf (GitHub)](https://github.com/bpmbpm/doc/blob/main/BPM/ARIS/SCHEER/BASE/ARIS_10-0sr3_Method_Reference.pdf)
-[ARIS Community — Modeling interfaces](https://ariscommunity.com/modeling-interfaces)
-[ARIS Community — Data Flow](https://ariscommunity.com/data-flow)
-[Учебный источник (mann-ivanov-ferber.ru)](http://www.mann-ivanov-ferber.ru/assets/files/bookparts/the-process-approach-to-management/glava_2.pdf)
-```
+- [ARIS 10 Method Reference (online)](https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/419262/en/1)
+- [ARIS 10 Method Manual (PDF)](https://docs.aris.com/latest/yaa-method-guide-en-us.pdf)
+- [ARIS_10-0sr3_Method_Reference.pdf (GitHub)](https://github.com/bpmbpm/doc/blob/main/BPM/ARIS/SCHEER/BASE/ARIS_10-0sr3_Method_Reference.pdf)
+- [ARIS Community — Modeling interfaces](https://ariscommunity.com/modeling-interfaces)
+- [ARIS Community — Data Flow](https://ariscommunity.com/data-flow)
+- [Учебный источник (mann-ivanov-ferber.ru)](http://www.mann-ivanov-ferber.ru/assets/files/bookparts/the-process-approach-to-management/glava_2.pdf)
+
 
 
 

@@ -532,3 +532,129 @@ Organizational unit(43) (OT_ORG_UNIT)
 ```
 
 Все типы объектов и предикаты соответствуют разделам `3.1.198` и `3.2.128` файла `ARIS_10-0sr3_Method_Reference.pdf` (выписка `VAD_ref1.docx`, стр. 2882–2889).
+
+---
+
+## 6
+Найди где сказано что в ARIS Cluster - это только информационный объект и не может быть техническим (кластер предметов и т.п.). 
+
+## 1. `Cluster/Data model`: информационная природа и обоснование
+
+В ARIS `Cluster/Data model(14) (OT_CLST)` — это **не физический материал и не «кластер предметов»**, а элемент **модели данных / информационной модели**. Это следует из официального определения Method Manual:
+
+> «A Cluster/Data model is the **logical view of multiple entity types and relationship types of a data model** that are required for describing a complex object.»  
+> **Перевод:** «Кластер/модель данных — это **логическое представление множества типов сущностей и типов отношений модели данных**, необходимых для описания сложного объекта».
+
+То есть по определению `Cluster` оперирует **типами сущностей и отношениями данных**, а не физическими объектами. В учебных материалах это разграничение проводится прямо:
+
+> «Для описания **потоков материальных ресурсов и информации** можно воспользоваться объектами типа **Cluster и Technical term, соответственно**.»  
+> **Перевод:** «Для описания потоков материальных ресурсов и информации можно воспользоваться объектами типа Cluster и Technical term соответственно».
+
+> «Информационный поток, отображаемый объектом **Cluster**, является входящим для первого процесса…»  
+> **Перевод:** «Информационный поток, отображаемый объектом Cluster, является входящим для первого процесса…».
+
+Дополнительно в русскоязычном учебном источнике указано:
+
+> «Кластер является совокупностью некоторого количества связанных типов сущностей и предназначен для представления сложных объектов, а также для **указания структуры информации**, изменение которой фиксируется в событии.»  
+> **Перевод:** «Кластер является совокупностью связанных типов сущностей и предназначен для представления сложных объектов, а также для указания структуры информации…».
+
+Таким образом, `Cluster/Data model` в ARIS — это **информационный/логический объект** (данные, сущности, структура информации). Он **не предназначен** для моделирования физических материалов вроде досок или табуреток. Для материальных потоков в VAD используются `Product/Service(153) (OT_PERF)` (включая material types) или, как условный вариант, `Technical term(58) (OT_TECH_TRM)`. Использование `Cluster` для доски было бы семантически неверным: это подменило бы физический материал логической моделью данных.
+
+---
+
+## 2. Схемы VAD в Mermaid: три варианта типизации (Function слева направо)
+
+### Вариант A. `Product/Service(153) (OT_PERF)` — рекомендуемый для материалов
+
+```mermaid
+flowchart LR
+    OU1["Поставщик1<br/>Organizational unit(43) (OT_ORG_UNIT)"]
+    F1["Доставка поставщиком досок<br/>Function(22) (OT_FUNC)"]
+    F2["Изготовление из досок табуретки<br/>Function(22) (OT_FUNC)"]
+    F3["Приемка заказчиком продукции<br/>Function(22) (OT_FUNC)"]
+    OU2["Цех1<br/>Organizational unit(43) (OT_ORG_UNIT)"]
+    OU3["Заказчик1<br/>Organizational unit(43) (OT_ORG_UNIT)"]
+    P1["Доски<br/>Product/Service(153) (OT_PERF)"]
+    P2["Табуретка<br/>Product/Service(153) (OT_PERF)"]
+
+    OU1 -- "carries out / is carried out by(65) (CT_EXEC_1)" --> F1
+    F1 -- "is predecessor of / follows(118) (CT_IS_PREDEC_OF_1)" --> F2
+    F1 -- "has as output / is output of(50) (CT_HAS_OUT)" --> P1
+    P1 -- "is used by / uses(441) (CT_IS_USED_BY)" --> F2
+    OU2 -- "carries out / is carried out by(65) (CT_EXEC_1)" --> F2
+    F2 -- "has as output / is output of(50) (CT_HAS_OUT)" --> P2
+    F2 -- "is predecessor of / follows(118) (CT_IS_PREDEC_OF_1)" --> F3
+    P2 -- "is used by / uses(441) (CT_IS_USED_BY)" --> F3
+    OU3 -- "carries out / is carried out by(65) (CT_EXEC_1)" --> F3
+```
+
+### Вариант B. `Cluster/Data model(14) (OT_CLST)` — информационный объект (не материал)
+
+Этот вариант показывает, как выглядела бы схема, если ошибочно (или для информационного объекта) использовать `Cluster`. Семантически он **не подходит для досок и табуретки как физических материалов**, но технически связи в VAD для `Cluster` с функцией существуют:
+
+```mermaid
+flowchart LR
+    OU1["Поставщик1<br/>Organizational unit(43)"]
+    F1["Доставка поставщиком досок<br/>Function(22)"]
+    F2["Изготовление из досок табуретки<br/>Function(22)"]
+    F3["Приемка заказчиком продукции<br/>Function(22)"]
+    OU2["Цех1<br/>Organizational unit(43)"]
+    OU3["Заказчик1<br/>Organizational unit(43)"]
+    C1["Доски<br/>Cluster/Data model(14) (OT_CLST)"]
+    C2["Табуретка<br/>Cluster/Data model(14) (OT_CLST)"]
+
+    OU1 -- "carries out / is carried out by(65) (CT_EXEC_1)" --> F1
+    F1 -- "is predecessor of / follows(118) (CT_IS_PREDEC_OF_1)" --> F2
+    F1 -- "has as output / is output of(50) (CT_HAS_OUT)" --> C1
+    C1 -- "is input for / has as input(49) (CT_IS_INP_FOR)" --> F2
+    OU2 -- "carries out / is carried out by(65) (CT_EXEC_1)" --> F2
+    F2 -- "has as output / is output of(50) (CT_HAS_OUT)" --> C2
+    F2 -- "is predecessor of / follows(118) (CT_IS_PREDEC_OF_1)" --> F3
+    C2 -- "is input for / has as input(49) (CT_IS_INP_FOR)" --> F3
+    OU3 -- "carries out / is carried out by(65) (CT_EXEC_1)" --> F3
+```
+
+> **Важно:** для `Cluster/Data model` в таблице VAD нет связи `is used by / uses(441)`. Для входа в функцию используется только `is input for / has as input(49) (CT_IS_INP_FOR)`. Это ещё одно подтверждение, что `Cluster` — не полноценный материальный продукт, а информационный объект.
+
+### Вариант C. `Technical term(58) (OT_TECH_TRM)` — условный вариант
+
+```mermaid
+flowchart LR
+    OU1["Поставщик1<br/>Organizational unit(43)"]
+    F1["Доставка поставщиком досок<br/>Function(22)"]
+    F2["Изготовление из досок табуретки<br/>Function(22)"]
+    F3["Приемка заказчиком продукции<br/>Function(22)"]
+    OU2["Цех1<br/>Organizational unit(43)"]
+    OU3["Заказчик1<br/>Organizational unit(43)"]
+    T1["Доски<br/>Technical term(58) (OT_TECH_TRM)"]
+    T2["Табуретка<br/>Technical term(58) (OT_TECH_TRM)"]
+
+    OU1 -- "carries out / is carried out by(65) (CT_EXEC_1)" --> F1
+    F1 -- "is predecessor of / follows(118) (CT_IS_PREDEC_OF_1)" --> F2
+    F1 -- "has as output / is output of(50) (CT_HAS_OUT)" --> T1
+    T1 -- "is input for / has as input(49) (CT_IS_INP_FOR)" --> F2
+    OU2 -- "carries out / is carried out by(65) (CT_EXEC_1)" --> F2
+    F2 -- "has as output / is output of(50) (CT_HAS_OUT)" --> T2
+    F2 -- "is predecessor of / follows(118) (CT_IS_PREDEC_OF_1)" --> F3
+    T2 -- "is input for / has as input(49) (CT_IS_INP_FOR)" --> F3
+    OU3 -- "carries out / is carried out by(65) (CT_EXEC_1)" --> F3
+```
+
+> Для `Technical term(58)` в VAD доступны связи `is input for / has as input(49) (CT_IS_INP_FOR)` и `has as output / is output of(50) (CT_HAS_OUT)`, но нет связей `is used by / uses(441)` или `produces`. Это делает его менее гибким для материальных потоков, чем `Product/Service`.
+
+---
+
+## 3. Итог
+
+- **`Cluster/Data model`** — по официальному определению **логическое представление модели данных** (типы сущностей и отношений), а не физический материал. В учебных материалах он прямо противопоставляется `Technical term` как информационный объект материальному.
+- Для **досок и табуретки** в VAD семантически корректен **`Product/Service(153) (OT_PERF)`** (material types). `Cluster` для них — неверный выбор; `Technical term` — допустимый, но менее точный условный вариант.
+
+### Ссылки
+
+```markdown
+[ARIS 10 Method Manual (PDF)](https://docs.aris.com/latest/yaa-method-guide/en/Method-Manual.pdf)
+[ARIS_10-0sr3_Method_Reference.pdf (GitHub)](https://github.com/bpmbpm/doc/blob/main/BPM/ARIS/SCHEER/BASE/ARIS_10-0sr3_Method_Reference.pdf)
+[ARIS Community — Information element vs Information Carrier](https://ariscommunity.com/users/m3b/2019-04-01-information-element-vs-infomation-carrier-and-documents)
+[Учебный источник — Cluster и Technical term](https://studfile.net/preview/3846338/page:34/)
+```
+

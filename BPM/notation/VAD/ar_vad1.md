@@ -1,3 +1,4 @@
+start https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD/bs_vad1.md
 ## 1
 deepseek.com  
 Создай схему ARIS VAD для процесса Табуретка:

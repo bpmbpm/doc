@@ -18,5 +18,8 @@ https://orgstudio.ru/vad/
 см. Рестайлинг ARIS SmartDesign
 ВРМ. Смарт-инструменты «Таблица -> Схема» для формализации бизнес-процессов. Рестайлинг ARIS SmartDesign https://habr.com/ru/articles/810851/   
    - как выгрузить схему в Excel?  
+- Открыть репозитарий объектов (в VAD) он про architect спрашивает. Есть репозитарий для VAD?
+- Как посмотреть \ выгрузить МетаМодель VAD (все типы связей)
+  
 ## 2 architect
 https://orgstudio.ru/architect1/

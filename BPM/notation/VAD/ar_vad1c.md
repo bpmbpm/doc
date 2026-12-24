@@ -1,3 +1,4 @@
+
 ## 1
 
 Ниже — переработанные Mermaid-схемы VAD с группировкой (`subgraph`), которые визуально ближе к классической диаграмме цепочки добавленной стоимости, а также детальный разбор случая с одновременным использованием нескольких предикатов между одной и той же парой `Function` и `Product/Service`.
@@ -109,6 +110,7 @@ flowchart LR
 [ARIS 10 Method Reference (online)](https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/419262/en/1)
 [ARIS_10-0sr3_Method_Reference.pdf (GitHub)](https://github.com/bpmbpm/doc/blob/main/BPM/ARIS/SCHEER/BASE/ARIS_10-0sr3_Method_Reference.pdf)
 ```
+- https://docs.aris.com/latest/yaa-method-guide-en-us.pdf#1
 
 Технические ограничения на создание связей подтверждены документацией ARIS Designer и обсуждением в ARIS Community; семантические различия предикатов — по справке ARIS и учебным материалам. Таблица связей `Product/Service` — `Function` приведена по разделу 3.2.128 `ARIS_10-0sr3_Method_Reference.pdf`.
 

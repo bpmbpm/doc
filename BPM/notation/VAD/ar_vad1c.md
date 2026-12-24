@@ -997,3 +997,51 @@ Organizational unit --carries out--> Function --has as output--> Product/Service
 [Учебный источник — Technical terms model](https://swsu.ru/sveden/files/Informacionnaya_podderghka_GHCP_4.pdf#1)
 [Учебный источник — EPC / Technical term](https://km.mmf.bsu.by/courses/2015/bp/epc2.pdf#1)
 ```
+
+---
+
+## 9
+Покажи все объекты и соответствующие предикаты (парные т.е. на воде и выходе), которые используются как входящие и одновременно исходящие. Например,  Class (90) как Source object type имеет is input for и как Target object type имеет is output of (50) (CT_HAS_OUT). Сделай обзор и прокоментируй
+
+Объекты, которые в нотации VAD могут выступать **одновременно и как вход, и как выход функции**, немного. В таблице 3.2.128 ARIS Method Reference (раздел Value-added chain diagram) такие объекты определяются наличием у них активных предикатов в обе стороны относительно `Function (22) (OT_FUNC)`.
+
+Ниже — сводный обзор по всем таким объектам с указанием парных предикатов (активный / пассивный), номеров и API-имён. Данные приведены по таблице 3.2.128 из [ARIS_10-0sr3_Method_Reference.pdf (GitHub)](https://github.com/bpmbpm/doc/blob/main/BPM/ARIS/SCHEER/BASE/ARIS_10-0sr3_Method_Reference.pdf).
+
+---
+
+### 1. Объекты, которые могут быть и входом, и выходом функции
+
+| Объект (полный тип) | Как **вход** в функцию (Source → Function) | Как **выход** из функции (Function → Target) |
+| :--- | :--- | :--- |
+| **Class (90) (OT_CLS)** | `is input for` / `has as input(49) (CT_IS_INP_FOR)` | `has as output` / `is output of(50) (CT_HAS_OUT)` |
+| **Cluster/Data model (14) (OT_CLST)** | `is input for` / `has as input(49) (CT_IS_INP_FOR)` | `has as output` / `is output of(50) (CT_HAS_OUT)` |
+| **Package (187) (OT_PACK)** | `is input for` / `has as input(49) (CT_IS_INP_FOR)` | `has as output` / `is output of(50) (CT_HAS_OUT)` |
+| **Technical term (58) (OT_TECH_TRM)** | `is input for` / `has as input(49) (CT_IS_INP_FOR)` | `has as output` / `is output of(50) (CT_HAS_OUT)` |
+| **Product/Service (153) (OT_PERF)** | `is used by` / `uses(441) (CT_IS_USED_BY)`; `is input for` / `has as input(49) (CT_IS_INP_FOR)`; `is consumed by` / `consumes(443) (CT_IS_USED_BY_1)` | `has as output` / `is output of(50) (CT_HAS_OUT)`; `produces` / `is produced by(442) (CT_PROCUCES)` |
+
+---
+
+### 2. Комментарий к обзору
+
+**Первые четыре объекта (`Class`, `Cluster`, `Package`, `Technical term`) имеют симметричный, но ограниченный набор связей.** Они могут быть как входом, так и выходом функции, но только через предикаты `is input for` (вход) и `has as output` (выход). Это означает, что в VAD они рассматриваются как **информационные или описательные сущности**, которые функция может использовать и/или порождать, но без детализации характера потребления (расходуется ресурс или нет).
+
+**`Product/Service` выделяется на их фоне richer-набором предикатов.** Для входа в функцию у него есть три варианта: `is used by` (используется, но не расходуется), `is consumed by` (потребляется, ёмкость уменьшается) и `is input for` (общий вход). Для выхода — два варианта: `has as output` (имеет на выходе) и `produces` (производит). Эта асимметрия отражает то, что `Product/Service` может быть как **материальным ресурсом** (доски), так и **результатом** (табуретка), и для симуляции важно различать, расходуется ресурс или просто требуется.
+
+**Объекты, которые НЕ являются одновременно входом и выходом:** `Organizational unit`, `Group`, `Role`, `Organizational unit type` — они только **выполняют** функцию (`carries out`), но не выступают ни входом, ни выходом. `Application system type`, `Objective`, `Policy`, `Risk`, `Requirement`, `Task`, `Service type`, `Success factor`, `Environment`, `Customer touchpoint`, `Assumption`, `Business rule`, `Gap`, `KPI instance` — каждый из них имеет только один тип связи с функцией (поддержка, влияние, измерение и т.п.) и не может быть одновременно и входом, и выходом. Это подтверждает, что в метамодели VAD роли объектов строго разделены: одни отвечают за поток (вход/выход), другие — за исполнение, поддержку или контекст.
+
+---
+
+### 3. Итог
+
+Пять объектов — `Class`, `Cluster/Data model`, `Package`, `Technical term` и `Product/Service` — могут выступать в VAD как входы и выходы функции. Для первых четырёх набор предикатов минимален и симметричен (`is input for` ↔ `has as output`), для `Product/Service` — расширен и отражает различия между использованием, потреблением и производством.
+
+---
+
+### Итоговый блок ссылок
+
+```markdown
+[ARIS_10-0sr3_Method_Reference.pdf (GitHub)](https://github.com/bpmbpm/doc/blob/main/BPM/ARIS/SCHEER/BASE/ARIS_10-0sr3_Method_Reference.pdf)
+[ARIS 10 Method Manual (PDF)](https://docs.aris.com/latest/yaa-method-guide/en/Method-Manual.pdf)
+[ARIS 10 Method Reference (online)](https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/419262/en/1)
+```
+

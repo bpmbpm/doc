@@ -1047,3 +1047,73 @@ Organizational unit --carries out--> Function --has as output--> Product/Service
 
 Group - это к Орг-единицам
 
+## 9
+
+Вы правы: в предыдущем ответе было прямое противоречие. Нужно различать **синтаксическую допустимость в метамодели VAD** и **семантическую рекомендацию**.
+
+- **Синтаксически (по таблице 3.2.128)** `Technical term (58) (OT_TECH_TRM)` действительно может быть связан с `Function (22) (OT_FUNC)` как через `is input for / has as input(49) (CT_IS_INP_FOR)`, так и через `has as output / is output of(50) (CT_HAS_OUT)`. То есть формально в VAD он может стоять на месте входа и выхода.
+- **Семантически** `Technical term` — это термин предметной области, а не физический или информационный объект процесса. Поэтому его использование как «входа/выхода» — это **условное/проектное соглашение**, а не строгое выражение материального или информационного потока. Моё утверждение «Technical term не может быть входом или выходом» было слишком категоричным: корректнее говорить «метамодель разрешает связь, но семантически это спорно и требует оговорки».
+
+Ниже — Mermaid-схема, которая показывает **все объекты, формально допустимые как вход и выход функции**, и отдельно — семантическую оговорку по `Technical term`.
+
+```mermaid
+flowchart LR
+    subgraph INPUTS["Входы функции (Source → Function)"]
+        C_in["Class(90) (OT_CLS)"]
+        CL_in["Cluster/Data model(14) (OT_CLST)"]
+        PK_in["Package(187) (OT_PACK)"]
+        TT_in["Technical term(58) (OT_TECH_TRM)"]
+        PS_in["Product/Service(153) (OT_PERF)"]
+    end
+
+    F["Function(22) (OT_FUNC)"]
+
+    subgraph OUTPUTS["Выходы функции (Function → Target)"]
+        C_out["Class(90) (OT_CLS)"]
+        CL_out["Cluster/Data model(14) (OT_CLST)"]
+        PK_out["Package(187) (OT_PACK)"]
+        TT_out["Technical term(58) (OT_TECH_TRM)"]
+        PS_out["Product/Service(153) (OT_PERF)"]
+    end
+
+    C_in -->|"is input for / has as input(49) (CT_IS_INP_FOR)"| F
+    CL_in -->|"is input for / has as input(49) (CT_IS_INP_FOR)"| F
+    PK_in -->|"is input for / has as input(49) (CT_IS_INP_FOR)"| F
+    TT_in -->|"is input for / has as input(49) (CT_IS_INP_FOR)"| F
+    PS_in -->|"is used by / uses(441) (CT_IS_USED_BY)"| F
+    PS_in -->|"is input for / has as input(49) (CT_IS_INP_FOR)"| F
+    PS_in -->|"is consumed by / consumes(443) (CT_IS_USED_BY_1)"| F
+
+    F -->|"has as output / is output of(50) (CT_HAS_OUT)"| C_out
+    F -->|"has as output / is output of(50) (CT_HAS_OUT)"| CL_out
+    F -->|"has as output / is output of(50) (CT_HAS_OUT)"| PK_out
+    F -->|"has as output / is output of(50) (CT_HAS_OUT)"| TT_out
+    F -->|"has as output / is output of(50) (CT_HAS_OUT)"| PS_out
+    F -->|"produces / is produced by(442) (CT_PROCUCES)"| PS_out
+
+    NOTE["Семантическая оговорка:<br/>Technical term — это термин,<br/>а не физический/информационный объект.<br/>Связи с Function формально допустимы,<br/>но являются условным соглашением."]
+    TT_in -.-> NOTE
+    TT_out -.-> NOTE
+```
+
+### Комментарий к схеме
+
+1. **`Class`, `Cluster/Data model`, `Package`, `Technical term`** имеют **симметричный минимальный набор**: как вход — только `is input for / has as input(49) (CT_IS_INP_FOR)`, как выход — только `has as output / is output of(50) (CT_HAS_OUT)`.
+
+2. **`Product/Service`** имеет расширенный набор:
+   - вход: `is used by / uses(441) (CT_IS_USED_BY)`, `is input for / has as input(49) (CT_IS_INP_FOR)`, `is consumed by / consumes(443) (CT_IS_USED_BY_1)`;
+   - выход: `has as output / is output of(50) (CT_HAS_OUT)`, `produces / is produced by(442) (CT_PROCUCES)`.
+
+3. **`Technical term`** на схеме показан дважды (`TT_in`, `TT_out`), потому что как вход и как выход это разные позиции одной и той же объектной роли. Пунктирная связь с `NOTE` подчёркивает: **формально метамодель разрешает**, но **семантически это термин, а не объект потока**, поэтому такое использование требует явной оговорки в модели.
+
+### Итоговая формулировка
+
+Корректно говорить так: **в VAD формально допустимы связи `Technical term` с `Function` как через вход, так и через выход; однако семантически `Technical term` — это термин, а не информационный или материальный объект, поэтому его использование в роли входа/выхода является условным соглашением, а не строгим отражением потока.**
+
+### Итоговый блок ссылок
+
+```markdown
+[ARIS_10-0sr3_Method_Reference.pdf (GitHub)](https://github.com/bpmbpm/doc/blob/main/BPM/ARIS/SCHEER/BASE/ARIS_10-0sr3_Method_Reference.pdf)
+[ARIS 10 Method Reference (online)](https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/419262/en/1)
+[ARIS 10 Method Manual (PDF)](https://docs.aris.com/latest/yaa-method-guide/en/Method-Manual.pdf)
+```

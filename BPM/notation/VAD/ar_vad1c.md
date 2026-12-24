@@ -209,4 +209,129 @@ flowchart LR
 [Учебное пособие ЮЗГУ (типы связей VAD)](https://swsu.ru/sveden/files/Informacionnaya_podderghka_GHCP_6.pdf#1)
 ```
 
+## 2
+Рассмотри  
+Organizational unit (43) (OT_ORG_UNIT)	provides	is provided by (399) (CT_PROVIDES)	Cluster/Data model (14) (OT_CLST)  
+и  
+Cluster/Data model (14) (OT_CLST)	is used by	uses (400) (CT_IS_USED_OF)	Organizational unit (43) (OT_ORG_UNIT)  
+с примерами в VAD. Она дополняет или вместо ранее рассмотренных предикатов?
 
+---
+
+Предикаты `provides` / `is provided by` и `is used by` / `uses` для пары **Organizational unit — Cluster/Data model** **не заменяют** ранее рассмотренные связи между `Function` и `Product/Service`, а **дополняют** их, поскольку описывают **другое измерение** модели: не «функция — материальный/информационный продукт», а **«организационная единица — информационный объект (кластер данных)»**.
+
+---
+
+## 1. Что именно говорят эти две строки в ARIS Method Reference
+
+В предоставленной выписке `VAD_ref1.docx` (раздел 3.2.128, стр. 2882–2889) присутствуют обе связи:
+
+| Source object type | Relationship type (active) | Relationship type (passive) | Target object type |
+|---|---|---|---|
+| `Organizational unit(43) (OT_ORG_UNIT)` | **provides** | **is provided by(399) (CT_PROVIDES)** | `Cluster/Data model(14) (OT_CLST)` |
+| `Cluster/Data model(14) (OT_CLST)` | **is used by** | **uses(400) (CT_IS_USED_OF)** | `Organizational unit(43) (OT_ORG_UNIT)` |
+
+В переводе: «Организационная единица **предоставляет** кластер/модель данных (обратное: кластер **предоставляется** организационной единицей)» и «Кластер/модель данных **используется** организационной единицей (обратное: организационная единица **использует** кластер/модель данных)». Эти данные подтверждаются предоставленной выпиской из [ARIS_10-0sr3_Method_Reference.pdf (GitHub)](https://github.com/bpmbpm/doc/blob/main/BPM/ARIS/SCHEER/BASE/ARIS_10-0sr3_Method_Reference.pdf) (раздел 3.2.128).
+
+Важно: **`Cluster/Data model(14) (OT_CLST)` — это не физический материал и не «кластер предметов»**, а **логическое представление данных** (множества типов сущностей и отношений). В [ARIS 10 Method Manual](https://docs.aris.com/latest/yaa-method-guide-en-us.pdf) прямо указано:
+
+> «A Cluster/Data model is the logical view of multiple entity types and relationship types of a data model that are required for describing a complex object.»  
+> **Перевод:** «Кластер/модель данных — это логическое представление множества типов сущностей и типов отношений модели данных, необходимых для описания сложного объекта».
+
+Аналогичное определение на французском в [официальной справке ARIS](https://docs.aris.com/latest/yay-gdpr-conventions-for-aris-accelerators-guide-en-us.pdf) подтверждает: «Le cluster/modèle de données est une vue logique sur plusieurs types d'entités et de relations» («Кластер/модель данных — это логическое представление нескольких типов сущностей и отношений»). В учебной литературе по ARIS VAD также прямо указано, что **`Cluster` используется для описания информации**, а `Technical term` — для материальных потоков: «Для их описания можно воспользоваться объектами типа Cluster (для описания информации) и Technical Term (для описания материальных потоков)». Поэтому связи `provides` и `is used by` в этой паре относятся к **информационному уровню**, а не к материальному потоку «доски → табуретка».
+
+---
+
+## 2. Дополняют или заменяют?
+
+**Дополняют.** Ранее рассмотренные предикаты:
+- `carries out / is carried out by(65) (CT_EXEC_1)` — организационная единица **выполняет** функцию;
+- `is predecessor of / follows(118) (CT_IS_PREDEC_OF_1)` — функция **предшествует** функции;
+- `is used by / uses(441) (CT_IS_USED_BY)` — продукт/услуга **используется** функцией;
+- `has as output / is output of(50) (CT_HAS_OUT)` — функция **имеет на выходе** продукт/услугу.
+
+Новые две связи относятся к другой паре типов:
+- `provides / is provided by(399) (CT_PROVIDES)` — **Organizational unit → Cluster/Data model**;
+- `is used by / uses(400) (CT_IS_USED_OF)` — **Cluster/Data model → Organizational unit**.
+
+Они **не пересекаются** с предикатами «функция — продукт/услуга» ни по source-типу, ни по target-типу. Следовательно, они **не заменяют** их, а позволяют дополнительно показать, **какая организационная единица предоставляет или использует информационный объект (кластер данных)** в рамках VAD. Это согласуется с описанием семантики в академическом источнике: связи `provides` и `is used by` между организационными элементами (`Person Type`, `Position`, `Group`, `Organizational Unit`) и `Cluster` / `Information Carrier` означают, что «организационные элементы **предоставляют** кластер и средства хранения; и что кластеры и средства хранения **используются** такими организационными элементами».
+
+---
+
+## 3. Примеры использования в VAD
+
+### Пример 1. Организационная единица предоставляет кластер данных
+
+Пусть в процессе «Табуретка» есть информационный объект — **кластер данных «Нормативы раскроя досок»**. Его предоставляет отдел технической подготовки (организационная единица `ОТП`), а цех использует его при изготовлении.
+
+В VAD это можно показать так:
+
+```text
+[ОТП] (Organizational unit(43) (OT_ORG_UNIT))
+      │
+      │ provides
+      │ (пассивный: is provided by(399) (CT_PROVIDES))
+      ▼
+[Нормативы раскроя досок] (Cluster/Data model(14) (OT_CLST))
+```
+
+Здесь связь `provides` показывает, что **организационная единица является источником/владельцем информационного объекта**. Это не материальный поток и не выполнение функции — это отношение «предоставления данных». В академическом источнике указано, что отношение `provides` между организационной единицей и кластером означает, что организационная единица предоставляет кластер.
+
+### Пример 2. Организационная единица использует кластер данных
+
+Тот же кластер `Нормативы раскроя досок` используется цехом `Цех1`:
+
+```text
+[Нормативы раскроя досок] (Cluster/Data model(14) (OT_CLST))
+      │
+      │ is used by
+      │ (пассивный: uses(400) (CT_IS_USED_OF))
+      ▼
+[Цех1] (Organizational unit(43) (OT_ORG_UNIT))
+```
+
+Здесь `is used by` показывает, что **организационная единица применяет информационный объект** в своей деятельности. Это также подтверждается академическим источником: кластеры используются организационными элементами.
+
+### Пример 3. Совместное использование с функциями
+
+В полной VAD эти связи могут сосуществовать с функциональными:
+
+```text
+[ОТП] --provides--> [Нормативы раскроя досок] --is used by--> [Цех1]
+       (Organizational unit → Cluster)          (Cluster → Organizational unit)
+
+[Цех1] --carries out--> [Изготовление из досок табуретки] --has as output--> [Табуретка]
+       (Organizational unit → Function)                     (Function → Product/Service)
+```
+
+Таким образом, `provides` и `is used by` **дополняют** картину: они показывают **информационную поддержку** организационных единиц, тогда как `carries out`, `has as output` и `is used by(441)` описывают **выполнение функций и материальные потоки**. В официальных конвенциях ARIS по GDPR также подтверждается, что объекты типов `Organizational unit` и `Cluster/data model` используются совместно для моделирования связей «процессы — данные — организация».
+
+---
+
+## 4. Обратные предикаты и переводы
+
+| Активный предикат | Пассивный (обратный) предикат | Перевод активного | Перевод пассивного |
+|---|---|---|---|
+| **provides** | **is provided by(399) (CT_PROVIDES)** | предоставляет | предоставляется |
+| **is used by** | **uses(400) (CT_IS_USED_OF)** | используется | использует |
+
+Обратите внимание: **`is used by` в этой паре имеет API-имя `CT_IS_USED_OF` (номер 400)**, а не `CT_IS_USED_BY` (номер 441), который используется для пары `Product/Service → Function`. Это два разных типа соединения с разными номерами и разной семантикой: `CT_IS_USED_BY` — для продукта/услуги в функции, `CT_IS_USED_OF` — для кластера данных организационной единицей. Различие API-имён подтверждается предоставленной выпиской из [ARIS_10-0sr3_Method_Reference.pdf (GitHub)](https://github.com/bpmbpm/doc/blob/main/BPM/ARIS/SCHEER/BASE/ARIS_10-0sr3_Method_Reference.pdf) (раздел 3.2.128): для `Product/Service(153) → Function(22)` указано `CT_IS_USED_BY`, а для `Cluster/Data model(14) → Organizational unit(43)` — `CT_IS_USED_OF`.
+
+---
+
+## 5. Итог
+
+Связи `Organizational unit --provides--> Cluster/Data model` и `Cluster/Data model --is used by--> Organizational unit` **дополняют** ранее рассмотренные предикаты, а не заменяют их. Они работают на **информационном уровне** (организация ↔ данные) и могут использоваться в VAD для отображения того, какая организационная единица предоставляет или использует кластер данных. Для материального потока «доски → табуретка» по-прежнему используются `Product/Service` и предикаты `is used by(441)` / `has as output(50)`.
+
+---
+
+## Итоговый блок ссылок
+
+```markdown
+[ARIS 10 Method Reference (online)](https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/419262/en/1)
+[ARIS_10-0sr3_Method_Reference.pdf (GitHub)](https://github.com/bpmbpm/doc/blob/main/BPM/ARIS/SCHEER/BASE/ARIS_10-0sr3_Method_Reference.pdf)
+[ARIS 10 Method Manual (PDF)](https://docs.aris.com/latest/yaa-method-guide-en-us.pdf)
+[ARIS — GDPR Conventions for ARIS Accelerators](https://docs.aris.com/latest/yay-gdpr-conventions-for-aris-accelerators-guide-en-us.pdf)
+[Учебный источник — Cluster и Technical term в VAD](http://www.mann-ivanov-ferber.ru/assets/files/bookparts/the-process-approach-to-management/glava_2.pdf)
+[Академический источник — семантика provides / is used by](https://repositorio.ufes.br/server/api/core/bitstreams/38332129-1bb4-40a9-bcb7-8adb875cce70/content)
+```

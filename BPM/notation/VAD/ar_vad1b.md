@@ -215,3 +215,102 @@
 
 Цитаты о категориях `Product/Service` и `Object state` приведены по ARIS 10 Method Manual и ARIS Community; таблица связей — по предоставленной выписке `VAD_ref1.docx` (разделы 3.1.198 и 3.2.128).
 
+## 3
+Поэтому утверждение «у Technical term только is input for» верно для таблицы 3.2.128; has as output там отсутствует.  
+Разве ты не видишь там:  
+Function (22) (OT_FUNC)	has as output	is output of (50) (CT_HAS_OUT)	Technical term (58) (OT_TECH_TRM)
+
+---
+
+Вы абсолютно правы — я пропустил эту строку в таблице. В вашей выписке `VAD_ref1.docx` (раздел 3.2.128, стр. 3–4) действительно есть:
+
+> `Function(22) (OT_FUNC) | has as output | is output of(50) (CT_HAS_OUT) | Technical term(58) (OT_TECH_TRM) | Unique`  
+> **Перевод:** «Функция(22) | имеет на выходе | является выходом для(50) | Технический термин(58) | Уникальная».
+
+Поэтому моё утверждение «у `Technical term` нет `has as output`» **неверно**. Правильная формулировка: **связь `has as output` отсутствует как активный предикат, исходящий от `Technical term`**, но она **есть как активный предикат от `Function` к `Technical term`**. В обратном прочтении это даёт `Technical term → Function` пассивный предикат **`is output of(50) (CT_HAS_OUT)`**.
+
+---
+
+## 1. Как правильно читать направление связи
+
+В таблице ARIS Method Reference связи задаются от **Source object type** к **Target object type**:
+
+| Source | Active | Passive | Target |
+|---|---|---|---|
+| `Function(22) (OT_FUNC)` | **`has as output`** | **`is output of(50) (CT_HAS_OUT)`** | `Technical term(58) (OT_TECH_TRM)` |
+| `Technical term(58) (OT_TECH_TRM)` | **`is input for`** | **`has as input(49) (CT_IS_INP_FOR)`** | `Function(22) (OT_FUNC)` |
+
+Отсюда:
+
+- **`Technical term` как выход функции:** `Function --has as output--> Technical term`; обратное чтение — `Technical term --is output of(50)--> Function`.
+- **`Technical term` как вход функции:** `Technical term --is input for--> Function`; обратное чтение — `Function --has as input(49)--> Technical term`.
+
+То есть `Technical term` **может быть и входом, и выходом функции**, но набор предикатов у него беднее, чем у `Product/Service`.
+
+---
+
+## 2. Исправленная сводная таблица связей с `Function(22) (OT_FUNC)`
+
+| Тип объекта | Как вход в функцию (Source → Function) | Как выход из функции (Function → Target) |
+|---|---|---|
+| **`Product/Service(153) (OT_PERF)`** | `is consumed by` / `consumes(443) (CT_IS_USED_BY_1)`; `is input for` / `has as input(49) (CT_IS_INP_FOR)`; `is used by` / `uses(441) (CT_IS_USED_BY)` | `has as output` / `is output of(50) (CT_HAS_OUT)`; `produces` / `is produced by(442) (CT_PROCUCES)` |
+| **`Technical term(58) (OT_TECH_TRM)`** | `is input for` / `has as input(49) (CT_IS_INP_FOR)` | `has as output` / `is output of(50) (CT_HAS_OUT)` |
+| **`Class(90) (OT_CLS)`** | `is input for` / `has as input(49) (CT_IS_INP_FOR)` | `has as output` / `is output of(50) (CT_HAS_OUT)` |
+| **`Package(187) (OT_PACK)`** | `contains` / `is contained by(421) (CT_CONTAINS)`; `is input for` / `has as input(49) (CT_IS_INP_FOR)` | `has as output` / `is output of(50) (CT_HAS_OUT)` |
+| **`Group(128) (OT_GRP)`** | организационные связи: `carries out`, `accepts`, `decides on`, `contributes to` и др. | **нет** связи «выход» с функцией |
+
+> Важно: `Class`, `Package`, `Technical term` тоже могут быть **выходом** функции через `has as output / is output of(50)`. Ранее я ошибочно свёл это только к `Product/Service`. Но семантика от этого не меняется: `Class` — класс данных, `Package` — контейнер группировки, `Technical term` — термин; только `Product/Service` является полноценным товаром/услугой, включая material types.
+
+---
+
+## 3. Подчёркивание: `Product/Service` — это и вход, и выход
+
+Название «Product» может создать обманчивое впечатление, что объект всегда является **выходом**. Это не так. В таблице 3.2.128 для `Product/Service(153)` официально разрешены **пять** связей с функцией:
+
+**Вход в функцию (`Product/Service → Function`):**
+- `is consumed by` / `consumes(443) (CT_IS_USED_BY_1)`
+- `is input for` / `has as input(49) (CT_IS_INP_FOR)`
+- `is used by` / `uses(441) (CT_IS_USED_BY)`
+
+**Выход из функции (`Function → Product/Service`):**
+- `has as output` / `is output of(50) (CT_HAS_OUT)`
+- `produces` / `is produced by(442) (CT_PROCUCES)`
+
+Поэтому для процесса «Табуретка»:
+- **«Доски»** — вход функции «Изготовление»: `Доски --is used by--> Изготовление` (или `is input for`, или `is consumed by`).
+- **«Табуретка»** — выход функции «Изготовление»: `Изготовление --has as output--> Табуретка` (или `produces`).
+
+---
+
+## 4. Сравнительная таблица: «Доска» и «Накладная» в разных типах (исправленная)
+
+| Критерий | `Product/Service(153) (OT_PERF)` | `Technical term(58) (OT_TECH_TRM)` | `Class(90) (OT_CLS)` | `Package(187) (OT_PACK)` | `Group(128) (OT_GRP)` |
+|---|---|---|---|---|---|
+| **Семантика** | Товар/услуга, включая material types | Термин предметной области | Класс/тип данных | Контейнер группировки | Организационная группа/роль |
+| **Вход в функцию** | `is used by(441)`, `is input for(49)`, `is consumed by(443)` | `is input for(49)` | `is input for(49)` | `is input for(49)`, `contains(421)` | организационные связи, не вход |
+| **Выход из функции** | `has as output(50)`, `produces(442)` | `has as output(50)` | `has as output(50)` | `has as output(50)` | **нет** |
+| **«Доска» как вход** | **Да, рекомендуется** | Условно (только `is input for`) | Семантически неверно | Нет | Нет |
+| **«Доска» как выход** | **Да** | Условно (как термин-выход) | Семантически неверно | Нет | Нет |
+| **«Накладная» как вход** | **Да** (как информационная услуга) | Условно (как термин-вход) | Условно (как данные) | Нет | Нет |
+| **«Накладная» как выход** | **Да** | Условно (как термин-выход) | Условно (как данные) | Нет | Нет |
+| **Поддержка `Object state`** | **Да** (символ внутри `Product/Service`) | Нет | Нет | Нет | Нет |
+
+### Практический вывод
+
+- **«Доска»** → **`Product/Service(153) (OT_PERF)`**: вход в «Изготовление» через `is used by` / `uses(441) (CT_IS_USED_BY)` или `is input for` / `has as input(49) (CT_IS_INP_FOR)`.
+- **«Табуретка»** → **`Product/Service(153) (OT_PERF)`**: выход из «Изготовление» через `has as output` / `is output of(50) (CT_HAS_OUT)` или `produces` / `is produced by(442)`.
+- **«Накладная»** → **`Product/Service(153) (OT_PERF)`** как информационная услуга — если она вход или выход функции. `Technical term(58)` допустим как термин-вход/выход, но с ограниченным набором предикатов. `Class(90)` — только как данные, `Package(187)` — как контейнер, `Group(128)` — организационный элемент; для документа они менее точны.
+
+---
+
+## 5. Ссылки
+
+```markdown
+[ARIS 10 Method Reference (online)](https://docs.aris.com/10.0.27.0/yay-method-reference/en/#/home/419262/en/1)
+[ARIS_10-0sr3_Method_Reference.pdf (GitHub)](https://github.com/bpmbpm/doc/blob/main/BPM/ARIS/SCHEER/BASE/ARIS_10-0sr3_Method_Reference.pdf)
+[ARIS 10 Method Manual (PDF)](https://docs.aris.com/latest/yaa-method-guide-en-us.pdf)
+[ARIS Community (корень для поиска)](https://ariscommunity.com/)
+```
+
+Таблица связей приведена по вашей выписке `VAD_ref1.docx` (раздел 3.2.128, стр. 2882–2889 файла `ARIS_10-0sr3_Method_Reference.pdf`). Ошибка с отсутствием `has as output` для `Technical term` исправлена: эта связь есть в направлении `Function → Technical term`.
+

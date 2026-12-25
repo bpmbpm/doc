@@ -11,8 +11,10 @@
   - Важный факт о происхождении самого термина TQM: сам термин «Total Quality Management» был введён в оборот Командованием военно-морских авиационных систем США (Naval Air Systems Command) в середине 1980-х годов для описания японского подхода к управлению качеством, применённого к военным закупкам, и лишь к концу 1980-х годов закрепился как общепризнанный термин в языке специалистов по качеству. При этом ни Деминг, ни Джуран, ни Исикава — признанные основоположники философии, лежащей в основе TQM, — сами термин «TQM» не использовали в своих ключевых работах.
 
 ## best
-- https://orgdevtools.ru/methods/sipoc-suppliers-inputs-process-outputs-customers
-
+- https://orgdevtools.ru/methods/sipoc-suppliers-inputs-process-outputs-customers  
+Process step
+- Process step https://projectmanagers.net/15-free-sipoc-template-examples/
+- 
 ## 1
 SIPOC — это высокоуровневая таблица-карта процесса из пяти колонок: **S**uppliers → **I**nputs → **P**rocess → **O**utputs → **C**ustomers. Инструмент описания процесса «с высоты птичьего полёта»: фиксирует границы, кто что даёт и кто получает результат. По классификации это инструмент *описания и определения границ процесса* (scoping), а не блок-схема и не карта потока — он отвечает «что мы рассматриваем», а не «как это движется». [```5```](https://orgdevtools.ru/methods/sipoc-suppliers-inputs-process-outputs-customers)[```26```](https://elma365.com/ru/baza-znaniy/sipoc/)
 

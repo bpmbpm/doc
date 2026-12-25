@@ -169,6 +169,17 @@ https://iphras.ru/uplfile/histsc/books/Measure_of_Things_2015.pdf#7 Мера В�
 
 Это различие — «само по себе» vs «в другом» — является прямым аристотелевским и не требует ни слова «субстанция», ни кантовской проблематики «вещи в себе».
 
+## 5
+Первая и главная категория в системе Аристотеля — это сущность (субстанция), по-древнегречески — οὐσία (уси́я). Она отвечает на вопрос «что это такое?» и служит фундаментом для всех остальных девяти категорий (количества, качества, отношения, места, времени и др.), так как свойства не могут существовать сами по себе без носителя. [1](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D0%B8_(%D0%90%D1%80%D0%B8%D1%81%D1%82%D0%BE%D1%82%D0%B5%D0%BB%D1%8C)), [2](https://magisteria.ru/aristotle-intro/ontologiya-aristotelya-kategorii), [3](https://essayai.ru/blog/kategorii-aristotelya/), [4](https://studfile.net/preview/16747034/page:3/)
+В трактате «Категории» Аристотель делит её на два уровня: [1](https://azbyka.ru/otechnik/filosofija/antichnaja-filosofija-entsiklopedicheskij-slovar/183), [2](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D0%B8_(%D0%90%D1%80%D0%B8%D1%81%D1%82%D0%BE%D1%82%D0%B5%D0%BB%D1%8C))
+- Первая сущность. Это конкретная, единичная, индивидуальная вещь, существующая самостоятельно. В логическом предложении она всегда выступает только подлежащим (субъектом) и никогда — сказуемым. Примеры: «этот конкретный человек», «Сократ», «эта лошадь». [1] (https://magisteria.ru/aristotle-intro/ontologiya-aristotelya-kategorii), [2](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D0%B8_(%D0%90%D1%80%D0%B8%D1%81%D1%82%D0%BE%D1%82%D0%B5%D0%BB%D1%8C)), [3](https://azbyka.ru/otechnik/filosofija/antichnaja-filosofija-entsiklopedicheskij-slovar/183), [4] (https://studfile.net/preview/16747034/page:3/)
+- Вторая сущность. Это общие понятия — виды и роды, к которым принадлежат единичные вещи. Вторая сущность может быть сказуемым (предикатом) по отношению к первой сущности. Примеры: «человек» (вид), «живое существо» (род) в суждении «Сократ есть человек». [1](https://books.yandex.ru/books/kategorii-ZZ2AGu80/read-online), [2](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D0%B8_(%D0%90%D1%80%D0%B8%D1%81%D1%82%D0%BE%D1%82%D0%B5%D0%BB%D1%8C)), [3] (https://magisteria.ru/aristotle-intro/ontologiya-aristotelya-kategorii), [4](https://azbyka.ru/otechnik/filosofija/antichnaja-filosofija-entsiklopedicheskij-slovar/183), [5](https://studfile.net/preview/16747034/page:3/)
+Главный принцип: без первых сущностей не существовало бы ничего другого — ни вторых сущностей, ни каких-либо качеств или действий. Этим Аристотель напрямую полемизировал с Платоном, утверждая, что первична реальная единичная вещь, а не отвлеченная общая идея. [1](https://magisteria.ru/aristotle-intro/ontologiya-aristotelya-kategorii), [2] (https://studfile.net/preview/16747034/page:3/)
+Хотите, чтобы я подробнее разобрал:
+Остальные девять категорий с примерами?Разницу между сущностью у Аристотеля и идеей у Платона?Логические критерии сущности (почему она не имеет противоположности и не допускает степеней)?
+
+## 6
+
 
 
 

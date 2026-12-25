@@ -15,6 +15,7 @@
 Process step
 - Process step https://projectmanagers.net/15-free-sipoc-template-examples/
 - https://www.managementstudyguide.com/sipoc-matrix.htm
+- 14. Visual Paradigm Online SIPOC Diagram Template https://projectmanagers.net/15-free-sipoc-template-examples/
 
 ## 
 - классический (одна строка)

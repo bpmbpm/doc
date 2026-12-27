@@ -77,3 +77,75 @@
 
 Если потребуется более детально разобрать какой-либо из элементов или найти примеры для конкретной отрасли, дайте знать.
 
+## 3
+где упоминаются Process Model, Process Worksheet, Turtle Diagram. Желательно где все три одновременно. Также перечисли все работы Кросби с этими терминами. Покажи какие схожие термины и как связаны с ними.
+
+Ниже — перечень работ, в которых упоминаются **Process Model**, **Process Worksheet** и **Turtle Diagram** (или их прямые эквиваленты), а также обзор работ Филипа Кросби и связанных с ними терминов. Важное наблюдение: **работ, где все три термина встречаются одновременно в явном виде, практически нет**. Чаще всего авторы связывают попарно «Process Worksheet + Turtle Diagram» либо «Process Model + Turtle Diagram», а третий термин присутствует имплицитно — через описание SIPOC или процессного подхода.
+
+---
+
+### 📚 Работы, где упоминаются Process Worksheet и Turtle Diagram (наиболее тесная пара)
+
+1. **«Turtle Diagrams – A Misconception»** (Systems Thinking Works, 2020) — ключевая статья, прямо связывающая оба термина: «The Turtle Diagram was first introduced by Philip Crosby… Crosby’s Process Worksheet builds on the traditional SIPOC Diagram… by adding performance requirements… as well as Training, Equipment and Procedures» [6†L7-L12](https://systemsthinking.works/turtle-diagrams/#1). Автор подчёркивает, что Turtle Diagram — это **концепция для аудита**, а не форма для разработки процедур: «The Turtle Diagram was never meant to be intended as a document for development of processes or procedures» [6†L20-L21](https://systemsthinking.works/turtle-diagrams/#1).
+
+2. **Диссертация Университета Тлемсена** (Baba Ahmed Djaoued & Baba Ahmed Nihel) — в работе многократно используется термин **«Crosby’s Turtle Process»** и «Crosby’s Turtle Diagram» как инструмент визуализации этапов энергоаудита [7†L19-L27](http://dspace.univ-tlemcen.dz/bitstream/112/23319/1/THE_INITIAL_ASSESMENT_FOR_THE_IMPLEMENTATION_OF_AN_ISO_50001_COMPLIANT_ENERGY_MANAGEMENT_SYSTEM_A_CASE_STUDY.pdf#5). Process Worksheet здесь не назван напрямую, но методологически работа опирается на ту же модель Кросби.
+
+3. **«How to implement a Crosby Turtle?»** (ELEMATE, 2024) — описывает Crosby Turtle как «visual support document», позволяющий «efficiently diagram a complex logic» процесса [5†L42-L44](https://www.elemate.co/). Хотя термин Process Worksheet не используется, работа относится к той же концептуальной линии визуализации процесса по Кросби.
+
+---
+
+### 📚 Работы, где упоминаются Process Model и Turtle Diagram
+
+4. **«Pro-Nursing Process Mapping Methodology»** (European Commission) — документ содержит раздел «What is a Process Model?» и **Figure 9 «Turtle Diagram»** [12†L4-L10](https://ec.europa.eu/). Это пример совместного использования терминов в одном методологическом руководстве.
+
+5. **«Process-based Auditing: A one day seminar»** (AuditGuy.net) — в программе семинара заявлены «Process models (simple four-box, six universal affecters, and turtle diagram)» [12†L36-L37](https://www.auditguy.net/). Здесь Process Model и Turtle Diagram рассматриваются как взаимодополняющие инструменты описания процессов.
+
+6. **«Turtle Diagram: Simplifying Your QMS Processes»** (Certainty Software) — статья прямо утверждает, что Turtle Diagram — это «simple yet effective method **developed by Philip Crosby**» [10†L20-L22](https://www.certaintysoftware.com/turtle-diagram/#1). Process Model в явном виде не назван, но контекст процессного подхода присутствует.
+
+7. **«Le diagramme de la Tortue»** (Quentic, 2022) — французский источник называет инструмент **«Tortue de Crosby»** и описывает его как «représentation graphique des résultats de l’analyse et de la définition du processus» [0†L30-L33](https://www.quentic.fr/). Это ещё одно подтверждение связи Turtle Diagram с процессным моделированием Кросби.
+
+---
+
+### 📚 Работы, где встречаются все три термина (или их прямые эквиваленты)
+
+Полных совпадений очень мало, но к ним можно отнести:
+
+8. **Учебные материалы «过程作业模式» (Process Model Worksheet, PMW) на китайском языке** — в этих презентациях термин **«Process Model Worksheet»** используется как обозначение **«过程模式作业表»**, то есть рабочего листа, построенного на Process Model Кросби [13†L5-L8](https://www.renrendoc.com/). Материалы демонстрируют, как Process Model и Process Worksheet соотносятся друг с другом в учебной практике. Turtle Diagram в них может не называться явно, но концептуальная связь прослеживается.
+
+9. **«Create an ISO 9001 process map – process descriptions, turtle, KPIs»** (QM-Guru) — курс, в котором «the turtle (input, output, with what, who, how, KPI) is a thinking aid; the course’s **process sheet contains the same fields as a table**» [16†L8-L10](https://qm-guru.de/). Здесь фактически утверждается эквивалентность содержания Turtle Diagram и Process Worksheet (process sheet), хотя термины используются в разных контекстах.
+
+10. **«SHEQ software – Phronesys»** — описание функциональности ПО: «Manage your processes using “**Turtle Diagrams**” and visualize the interactions between processes using an overarching **process model**» [16†L38-L39](https://phronesys.eu/). Это пример совместного использования терминов в одном продукте, хотя Process Worksheet отдельно не назван.
+
+---
+
+### 📚 Работы Филипа Кросби с этими терминами
+
+Кросби **не опубликовал отдельной книги или статьи**, которая называлась бы «Turtle Diagram» или «Process Worksheet». Эти термины либо введены в его работах описательно, либо закрепились за его концепциями позже, в том числе через учебные материалы Philip Crosby Associates.
+
+11. **«Quality Is Free» (1979)** — основополагающая работа, в которой Кросби изложил философию «нулевых дефектов» [14†L6-L9](https://shodhganga.inflibnet.ac.in/). Согласно источникам, **компоненты, лёгшие в основу Turtle Diagram, были представлены Кросби ещё в 1979 году** [6†L7-L8](https://systemsthinking.works/turtle-diagrams/#1). Прямого термина «Turtle Diagram» в книге нет, но концептуальные элементы (ресурсы, методы, показатели) уже присутствуют.
+
+12. **«Quality Without Tears» (1984)** — работа, развивающая идеи Кросби. Именно с ней связывают дальнейшее оформление его **Process Model** как графической схемы. В одном из обзоров указано: «Then he introduces the **process model worksheet**, which helps us to analyze our work processes to identify areas for improvement» [15†L28-L29](https://abrachan.wordpress.com/2007/06/04/june-2007/). Это прямое упоминание Process Worksheet в контексте идей Кросби, хотя сам термин мог закрепиться в учебных материалах его школы.
+
+13. **«Quality Improvement Through Defect Prevention: The Individual’s Role»** — в этой работе Кросби описывает процесс как «a series of actions or operations conducted to produce a desired result» и суммирует эту идею диаграммой с блоками **Supplier → Process → Requirements** [13†L21-L27](https://core.ac.uk/). Это прямое описание **Process Model**, которое позже легло в основу Process Worksheet.
+
+14. **Учебные и корпоративные материалы Philip Crosby Associates** — именно в этих материалах, по-видимому, впервые появился термин **«Process Worksheet»** как обозначение рабочего листа, расширяющего SIPOC за счёт добавления обучения, оборудования и процедур. Форумные источники подтверждают: «Turtles were ‘invented’ by Phil Crosby, in the ‘good old days’ of TQM» [21†L8-L9](https://elsmar.com/elsmarqualityforum/threads/please-critique-my-plant-turtle-maps.23088/page-2#1), а сама диаграмма первоначально называлась **«Spider Diagram»** внутри Philip Crosby Associates [9†L19-L20](https://elsmar.com/elsmarqualityforum/threads/where-do-turtle-diagrams-come-from.33205/#1).
+
+---
+
+### 🔗 Схожие термины и их связь
+
+| Термин | Связь с Process Model / Process Worksheet / Turtle Diagram |
+| :--- | :--- |
+| **SIPOC** | **Упрощённая версия Process Model Кросби**. В Wikipedia (норвежская версия) прямо сказано: «The SIPOC is a simplification of a tool that author and quality guru, Philip Crosby called a **Process Model**. The Process Model had additional parts, but the center of the process model was in fact a SIPOC» [13†L30-L33](https://no.wikipedia.org/wiki/SIPOC). Русскоязычный источник подтверждает: «SIPOC — упрощённая версия инструмента, который Филип Кросби называл моделью процесса (Process Model)» [8†L10-L12](https://orgdevtools.ru/methods/sipoc-suppliers-inputs-process-outputs-customers#1). Process Worksheet Кросби, в свою очередь, **строится на SIPOC**, добавляя к нему обучение, оборудование и процедуры [6†L9-L12](https://systemsthinking.works/turtle-diagrams/#1). |
+| **Process Model Worksheet (PMW) / «过程模式作业表»** | **Прямой синоним Process Worksheet** в китайскоязычной учебной литературе. Обозначает рабочий лист, основанный на Process Model Кросби [13†L5-L8](https://www.renrendoc.com/). |
+| **Crosby’s Turtle / Tortue de Crosby** | **Синоним Turtle Diagram**, подчёркивающий авторство Кросби. Используется во французских и некоторых англоязычных источниках [0†L30-L31](https://www.quentic.fr/); [7†L19-L20](http://dspace.univ-tlemcen.dz/bitstream/112/23319/1/THE_INITIAL_ASSESMENT_FOR_THE_IMPLEMENTATION_OF_AN_ISO_50001_COMPLIANT_ENERGY_MANAGEMENT_SYSTEM_A_CASE_STUDY.pdf#5). |
+| **Turtle Method / Turtle Model / 8W Method** | **Альтернативные названия Turtle Diagram**, отражающие её использование как метода анализа процесса через восемь вопросов (With whom? With what? How? How much? и т.д.). Wikipedia перечисляет эти варианты как синонимы: «Turtle diagram (also turtle method, turtle model, 8W method)» [16†L20-L21](https://en.wikipedia.org/wiki/Business_process_modeling). |
+| **Spider Diagram** | По данным форумов, именно так Turtle Diagram называлась внутри **Philip Crosby Associates** [9†L19-L20](https://elsmar.com/elsmarqualityforum/threads/where-do-turtle-diagrams-come-from.33205/#1). Это ещё одно указание на происхождение инструмента из окружения Кросби. |
+| **Process Approach Audit** | **Область применения Turtle Diagram**. Согласно ключевой статье, «Sometime around the year 2000 as the automotive QS 9000 standard was being replaced by TS 16949, certified registration auditors were taught the use of the Turtle Diagram as an auditing tool» [6†L15-L18](https://systemsthinking.works/turtle-diagrams/#1). |
+
+---
+
+### 💎 Резюме
+
+**Process Model** — это концептуальная рамка Кросби (цепочка «поставщик → вход → процесс → выход → клиент», ядром которой является SIPOC). **Process Worksheet** — её практическая форма, расширяющая SIPOC за счёт обучения, оборудования и процедур. **Turtle Diagram** — визуальная концепция, выросшая из той же логики, но предназначенная прежде всего для **аудита** (как «идея в голове аудитора»), а не для разработки процедур. Работ, где все три термина встречаются одновременно в явном виде, практически нет, однако связь между ними прослеживается через общий источник — модель процесса Кросби и её практические производные.
+

@@ -137,6 +137,9 @@ upload.wikimedia.org
 
 [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File%3AStandard_Symbols_for_Process_Charts_%282%29%2C_1921.jpg?utm_source=chatgpt.com)
 
+
+![ris](https://github.com/bpmbpm/doc/upload/main/BPM/notation/SIPOC/pic/fig3.jpg)
+
 **Рисунок 3 — Standard Symbols for Process Charts** («Стандартные обозначения для диаграмм процессов»). Авторы предложили систему условных графических обозначений, позволяющих описывать различные операции. [Оригинальный документ, рисунок 3](https://archive.org/download/processcharts01gilb/processcharts01gilb.pdf?utm_source=chatgpt.com).&#x20;
 
 [image](https://www.google.com/s2/favicons?domain=https://upload.wikimedia.org\&sz=32)

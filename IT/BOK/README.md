@@ -31,8 +31,8 @@ Business Technology Architecture Body of Knowledge
 - EA/BizArch https://github.com/bpmbpm/doc/tree/main/EA/BizArch
 - ITIL https://github.com/bpmbpm/doc/tree/main/IT/CIO/ITIL
 - PM_BA https://github.com/bpmbpm/doc/blob/main/PM_BA/README.md
-- https://github.com/bpmbpm/bpm-tensor/tree/main/info/organization
-- https://github.com/bpmbpm/doc/blob/main/BPM/technology/readme.md
-
+  
 ## also 
 - https://github.com/bpmbpm/doc/tree/main/IT/standardization
+- https://github.com/bpmbpm/doc/blob/main/BPM/theory/readme.md
+- https://github.com/bpmbpm/bpm-tensor/tree/main/info/organization

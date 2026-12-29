@@ -90,4 +90,65 @@
 
 Если полезно, могу собрать это в таблицу-хронологию «ревизия ISO 9000 → терминология → источники идей» для вашей базы знаний.
 
+## 2
+В TQM \ СМК происходило поэтапное замещение «системное» на «процессное» и до 9000:2000. Покажи это в цитатах.
+
+Да, это как раз тот случай, где хронологию видно буквально по формулировкам. Собрал по этапам — с оригинальными цитатами.
+
+---
+
+### Этап 1. 1950–1960-е: всё «системное», процессов нет вообще
+
+Фейгенбаум вводит TQC и определяет его целиком через «систему»:
+
+> «Total quality control is **an effective system** for integrating the quality development, quality maintenance, and quality improvement efforts of the various groups in an organization…» — «Всеобщий контроль качества — это эффективная **система**, объединяющая усилия разных групп организации по развитию, поддержанию и улучшению качества» [```26```](https://en.wikiquote.org/wiki/Armand_V._Feigenbaum)[```28```](https://www.feigenbaumfoundation.org/about/dr-armand-v-feigenbaum/)
+
+Показательно, что даже его собственное определение «total quality system» (шаг 16 из его же 40 шагов) строится на структуре и процедурах — процесс в определении не упоминается вовсе:
+
+> «A total quality system… **the operating work structure, documented in effective, integrated technical and managerial procedures**, for guiding the coordinated actions of the people, the machines, and the information…» [```29```](http://www.jdunman.com/ww/Business/TQM/Feigenbaums%2040%20steps%20to%20Quality%20Control.htm)
+
+### Этап 2. 1987–1994: стандарт — о «системе качества», процесс — лишь один из 20 элементов
+
+В ISO 9001:1987/1994 базовый термин — **quality system**. Процесс появляется ровно один раз — как элемент 4.9 «Process control»:
+
+> «4.9 PROCESS CONTROL. The supplier shall identify and plan the production, installation and servicing **processes** which directly affect quality and shall ensure that these processes are carried out under controlled conditions» — «Поставщик должен идентифицировать и планировать процессы производства, монтажа и обслуживания… и обеспечить их выполнение в управляемых условиях» [```21```](https://law.resource.org/pub/us/cfr/ibr/002/asqc.q9001.1994.pdf)[```23```](https://snip.ruscable.ru/Data1/5/5823/)
+
+То есть процесс — это объект контроля внутри системы, а не способ её описания.
+
+### Этап 3. ISO 8402:1994: процесс уже *внутри* определения системы
+
+Словарь 1994 года впервые включает процессы в само определение, но в подчинённом положении:
+
+> «A quality system was defined as **the organization structure, procedures, processes and resources** needed to implement quality management — clearly not a set of documents» [```24```](https://pqm-online.com/assets/files/lib/books/holye2.pdf)
+
+Система по-прежнему главная сущность; процесс — перечисленный компонент наравне со структурой и ресурсами.
+
+### Этап 4. ISO 9000-1:1994: руководство уже говорит языком процессов
+
+Пока обязательный стандарт жил «системой элементов», параллельный руководящий стандарт ISO 9000-1:1994 уже провозглашает процесс первоосновой — это самый явный переломный документ до 2000 года:
+
+> «**All work is accomplished by a process**» (п. 4.6) — «Вся работа выполняется процессом» [```24```](https://pqm-online.com/assets/files/lib/books/holye2.pdf)
+>
+> «Every organization exists to accomplish value-adding work. The work is accomplished **through a network of processes**» (п. 4.7) — «Работа выполняется через сеть процессов» [```24```](https://pqm-online.com/assets/files/lib/books/holye2.pdf)
+
+Дэвид Хойл в «ISO 9000 Quality Systems Handbook» прямо фиксирует контраст: редкция 1994 года «характеризуется фокусом на процедурах» и породила представление, что система качества — это документы, хотя её определение говорит об обратном. [```24```](https://pqm-online.com/assets/files/lib/books/holye2.pdf)
+
+### Этап 5. 1997: в проекте принципов «процессное» и «системное» ещё сосуществуют
+
+В первом биллотированном варианте восьми принципов (ISO/TC 176/SC 2/N 351B, переработан в N 130/132) это два **отдельных** принципа:
+
+> «**Principle 4 — Process Approach**: "A desired result is achieved more efficiently when related resources and activities are managed as a process"» [```34```](http://neumann.hec.ca/sites/cours/6-510-96/Documentation/Principesqualite.PDF)
+>
+> «**Principle 5 — System Approach to Management**» [```34```](http://neumann.hec.ca/sites/cours/6-510-96/Documentation/Principesqualite.PDF)
+
+### Этап 6. 2000: процессное поглощает системное
+
+В ISO 9000:2000 структура из 20 элементов заменена процессной моделью, «quality system» переименовано в **quality management system**, а в ревизии 2015 года «системный подход» исчез как отдельный принцип — его влили в процессный. [```31```](https://pqm-online.com/assets/files/lib/books/tricker.pdf)[```32```](https://www.dqsglobal.com/en/explore/blog/history-iso-9001-a-success-story)
+
+---
+
+Итого линия читается так: **система, в которой контролируются процессы → система, в определении которой перечислены процессы → сеть процессов как основа работы → два конкурирующих принципа → единый процессный подход**. Замещение шло не революцией, а снизу вверх: сначала процессы тихо заняли руководящий стандарт 1994 года, а в 2000-м «доехали» до обязательного.
+
+Если захотите, могу сверить формулировки ISO 9000-1:1994 напрямую с текстом стандарта, чтобы получить дословные цитаты из первоисточника для базы знаний.
+
 

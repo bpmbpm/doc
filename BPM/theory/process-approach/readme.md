@@ -10,3 +10,6 @@ https://pix.ru/upload/files/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D1%87%D0%B5%D1%
 
 ## 1
 - https://trim.ru/sites/default/files/files/pdf/process.pdf
+
+## also
+- https://github.com/bpmbpm/doc/tree/main/IT/BOK/TQM

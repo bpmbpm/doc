@@ -1,7 +1,10 @@
 ## 1
 - https://grokipedia.com/page/Philip_B._Crosby
 - https://vk.ru/@-200942348-istoriya-upravleniya-kachestvom-v-licah-filipp-krosbi?ysclid=my7d6c2y7r273704789
-- https://cyberleninka.ru/article/n/kachestvo-bez-slez-i-bez-poter Саратовская система 
+- https://cyberleninka.ru/article/n/kachestvo-bez-slez-i-bez-poter Саратовская система
+  
+## also
+- https://github.com/bpmbpm/doc/blob/main/BPM/notation/SIPOC/readme.md
   
 ## 2
 Figure 3: Crosby’s Process Model for Requirements Что в ней означает Firsy Activity и Last Activity

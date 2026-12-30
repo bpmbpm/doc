@@ -24,3 +24,6 @@
 
 ### SIPOC
 - https://github.com/bpmbpm/doc/blob/main/BPM/notation/SIPOC
+
+## best
+- https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD/ar_vad2a.md 

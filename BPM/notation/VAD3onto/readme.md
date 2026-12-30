@@ -27,3 +27,4 @@
 
 ## best
 - https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD/ar_vad2a.md 
+- https://github.com/bpmbpm/doc/blob/main/BPM/notation/VAD3onto/aiVAD/ver1b.md
